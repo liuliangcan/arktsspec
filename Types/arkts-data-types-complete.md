@@ -1,17 +1,28 @@
 # ArkTS 静态语言数据类型完整参考
 
+> 严格遵循 ArkTS 静态语言规范
+> 对应示例代码：[arkts-data-types-complete.ets](./arkts-data-types-complete.ets)
+
 ## 目录
 
 1. [类型分类](#类型分类)
-2. [预定义类型](#预定义类型)
-3. [特殊类型](#特殊类型)
-4. [用户定义类型](#用户定义类型)
-5. [复合类型](#复合类型)
-6. [标准库类型](#标准库类型)
-7. [类型转换](#类型转换)
-8. [类型关系](#类型关系)
-9. [类型推断](#类型推断)
-10. [默认值](#默认值)
+2. [预定义数值类型](#预定义数值类型)
+3. [布尔类型](#布尔类型)
+4. [字符串类型](#字符串类型)
+5. [字符类型（实验性）](#字符类型实验性)
+6. [特殊类型](#特殊类型)
+7. [数组类型](#数组类型)
+8. [联合类型](#联合类型)
+9. [交集类型](#交集类型)
+10. [枚举类型](#枚举类型)
+11. [接口类型](#接口类型)
+12. [类类型](#类类型)
+13. [类型别名](#类型别名)
+14. [泛型类型](#泛型类型)
+15. [类型转换](#类型转换)
+16. [类型推断](#类型推断)
+17. [默认值](#默认值)
+18. [类型总结速查表](#类型总结速查表)
 
 ---
 
@@ -21,39 +32,57 @@ ArkTS 类型系统分为以下几类：
 
 | 分类 | 说明 | 示例 |
 |------|------|------|
-| **预定义类型** | 语言内置的基本类型 | `number`, `string`, `boolean` |
-| **特殊类型** | 具有特殊用途的类型 | `void`, `null`, `never` |
-| **用户定义类型** | 开发者自定义的类型 | `class`, `interface`, `enum` |
-| **复合类型** | 由其他类型组合而成 | `Array<T>`, `T \| U`, `T & U` |
-| **标准库类型** | 标准库提供的类型 | `Map<K,V>`, `Set<T>`, `Date` |
+| **预定义数值类型** | 语言内置的数值类型 | `byte`, `short`, `int`, `long`, `float`, `double`, `number`, `bigint` |
+| **布尔类型** | 布尔值 | `boolean` |
+| **字符串类型** | 文本数据 | `string` |
+| **字符类型** | 单个字符（实验性） | `char` |
+| **特殊类型** | 具有特殊用途的类型 | `void`, `null`, `undefined`, `never` |
+| **数组类型** | 集合类型 | `Array<T>`, `FixedArray<T>`, `readonly T[]`, 元组 |
+| **复合类型** | 由其他类型组合而成 | `T \| U`, `T & U` |
+| **用户定义类型** | 开发者自定义的类型 | `class`, `interface`, `enum`, `type` |
+| **泛型类型** | 参数化类型 | `<T>` |
+
+⚠️ **重要：ArkTS 不支持的类型**
+- `any` - 不支持，必须使用具体类型
+- `unknown` - 不支持，必须使用具体类型
 
 ---
 
-## 预定义类型
+## 预定义数值类型
 
-### 数值类型
+### 数值类型一览表
 
 | 类型 | 描述 | 大小 | 范围 | 示例 |
 |------|------|------|------|------|
-| `byte` | 8 位有符号整数 | 8 bits | -128 到 127 | `let b: byte = 42` |
-| `short` | 16 位有符号整数 | 16 bits | -32,768 到 32,767 | `let s: short = 1000` |
-| `int` | 32 位有符号整数 | 32 bits | -2³¹ 到 2³¹-1 | `let i: int = 100000` |
-| `long` | 64 位有符号整数 | 64 bits | -2⁶³ 到 2⁶³-1 | `let l: long = 9000000000` |
-| `float` | 32 位浮点数 | 32 bits | IEEE 754 | `let f: float = 3.14f` |
-| `double` | 64 位浮点数 | 64 bits | IEEE 754 | `let d: double = 3.14159` |
-| `number` | `double` 的别名 | 64 bits | IEEE 754 | `let n: number = 3.14` |
-| `bigint` | 任意精度整数 | 无限制 | N/A | `let big: bigint = 9007199254740993n` |
+| `byte` | 8 位有符号整数 | 8 bits | -128 到 127 (-2^7 到 2^7-1) | `let b: byte = 42` |
+| `short` | 16 位有符号整数 | 16 bits | -32,768 到 32,767 (-2^15 到 2^15-1) | `let s: short = 1000` |
+| `int` | 32 位有符号整数 | 32 bits | -2,147,483,648 到 2,147,483,647 (-2^31 到 2^31-1) | `let i: int = 100000` |
+| `long` | 64 位有符号整数 | 64 bits | -9,223,372,036,854,775,808 到 9,223,372,036,854,775,807 (-2^63 到 2^63-1) | `let l: long = 9000000000n` |
+| `float` | 32 位 IEEE 754 浮点数 | 32 bits | 约 ±3.4 × 10^38 | `let f: float = 3.14f` |
+| `double` | 64 位 IEEE 754 浮点数 | 64 bits | 约 ±1.8 × 10^308 | `let d: double = 3.14159` |
+| `number` | `double` 的类型别名 | 64 bits | 同 `double` | `let n: number = 3.14` |
+| `bigint` | 任意精度整数 | 无限制 | 无限制 | `let big: bigint = 9007199254740993n` |
 
-#### 数值类型特点
+### 数值类型特点
 
-**整数字面量默认类型**：
-- 如果值适合 `int`，默认为 `int`
-- 如果值超出 `int` 范围，需要 `long`
+**整数字面量默认类型推断规则**：
+
+| 字面量 | TypeScript | ArkTS |
+|--------|-----------|-------|
+| `1` | `number` | `int` |
+| `1.0` | `number` | `double` |
+| `2147483647` | `number` | `int` |
+| `2147483648` | `number` | `long` |
 
 ```typescript
 let a: int = 42              // OK
-let b: int = 0x7FFF_FFFF     // OK (max int)
-let c: long = 0x8000_0000    // 需要 long
+let b: int = 0x7FFF_FFFF     // OK (max int: 2147483647)
+let c: long = 0x8000_0000n   // 需要 long (超出 int 范围)
+
+// 类型推断
+let inferredInt = 42           // 推断为 int
+let inferredDouble = 3.14      // 推断为 double
+let inferredLong = 2147483648  // 推断为 long (超出 int 范围)
 ```
 
 **浮点数字面量**：
@@ -62,63 +91,72 @@ let c: long = 0x8000_0000    // 需要 long
 
 ```typescript
 let pi: double = 3.14159     // double
-let e: float = 2.718f        // float
+let e: float = 2.718f        // float (必须有 f 后缀)
 ```
 
----
-
-### 布尔类型
-
-| 类型 | 描述 | 可能值 | 示例 |
-|------|------|--------|------|
-| `boolean` | 布尔值 | `true`, `false` | `let flag: boolean = true` |
+**数值语义差异**：
 
 ```typescript
-let isTrue: boolean = true
-let isFalse: boolean = false
-
-// 布尔运算
-let and: boolean = true && false   // false
-let or: boolean = true || false    // true
-let not: boolean = !true            // false
+let n = 1
+console.log(n / 2)
+// TypeScript: 输出 0.5（浮点除法）
+// ArkTS: 输出 0（整数除法）
 ```
 
 ---
 
-### 字符串类型
+## 布尔类型
 
-| 类型 | 描述 | 示例 |
-|------|------|------|
-| `string` | 文本数据 | `let name: string = "ArkTS"` |
+| 类型 | 描述 | 可能值 | 默认值 | 示例 |
+|------|------|--------|--------|------|
+| `boolean` | 布尔值 | `true`, `false` | `false` | `let flag: boolean = true` |
+
+```typescript
+let boolTrue: boolean = true
+let boolFalse: boolean = false
+let boolFromExpr: boolean = 1 < 2
+let boolFromEquality: boolean = 5 === 5
+let boolFromLogic: boolean = true && false
+```
+
+---
+
+## 字符串类型
+
+| 类型 | 描述 | 默认值 | 示例 |
+|------|------|--------|------|
+| `string` | 文本数据 | `""` (空字符串) | `let name: string = "ArkTS"` |
 
 ```typescript
 // 单行字符串
-let name: string = "ArkTS"
+let stringDoubleQuotes: string = "Hello, ArkTS!"
+let stringSingleQuotes: string = 'Single quotes also work'
 
-// 多行字符串
-let multiline: string = `Line 1
+// 多行字符串（模板字面量）
+let stringMultiline: string = `Line 1
 Line 2
 Line 3`
 
-// 字符串拼接
-let greeting: string = "Hello, " + "World"
+// 转义字符
+let stringEscape: string = "Line1\nLine2\tTabbed\"Quote\\Backslash"
 
-// 模板字符串
-let age: number = 30
-let message: string = `I'm ${age} years old`
+// 模板字符串（带插值）
+let name: string = "World"
+let stringTemplate: string = `Hello, ${name}!`
+let stringTemplateExpr: string = `1 + 2 = ${1 + 2}`
 ```
 
 ---
 
-### 字符类型（实验性）
+## 字符类型（实验性）
 
 | 类型 | 描述 | 范围 | 状态 |
 |------|------|------|------|
 | `char` | 32 位 Unicode 码点 | U+0000 到 U+10FFFF | 实验性 |
 
-#### ⚠️ 重要：字符字面量语法
+### ⚠️ 重要：字符字面量语法
 
-**字符字面量必须使用 `c'...'` 语法**，不能使用普通字符串字面量。
+**字符字面量必须使用 `c'...'` 语法**，不能使用普通字符串字面量 `'...'`。
 
 ```typescript
 // ✅ 正确
@@ -128,7 +166,7 @@ let ch: char = c'A'
 let ch: char = 'A'
 ```
 
-#### 字符类型特点
+### 字符类型特点
 
 - **32 位 Unicode 码点**：支持所有 Unicode 字符
 - **类类型**：`char` 是类类型，是 `Object` 的子类型
@@ -136,29 +174,21 @@ let ch: char = 'A'
 - **只支持相等运算符**：`==`, `===`, `!=`, `!==`
 
 ```typescript
-// 字符字面量
-let letter: char = c'A'
-let newline: char = c'\n'
-let tab: char = c'\t'
-let hex: char = c'\x7F'
-let unicode: char = c'\u0000'
+// 基本字符
+let charA: char = c'A'
+let charChinese: char = c'中'
 
-// 使用构造函数
-let a_char = new char
-a_char = c'B'
+// 转义字符
+let charNewline: char = c'\n'
+let charTab: char = c'\t'
+let charBackslash: char = c'\\'
+let charNull: char = c'\0'
 
-// 相等比较
-let a: char = c'a'
-let b: char = c'a'
-console.log(a == b)   // true
-console.log(a === b)  // true
+// 十六进制转义
+let charHex7F: char = c'\x7F'
 
-// ❌ 错误：不支持关系运算符
-// a < b  // 编译错误
-
-// ❌ 错误：不能与 number 比较
-let x: number = 1
-// a == x  // 编译错误
+// Unicode 转义
+let charUnicode0041: char = c'\u0041'  // 字母 A
 ```
 
 ---
@@ -170,12 +200,12 @@ let x: number = 1
 **用途**：表示函数没有返回值
 
 ```typescript
-function log(message: string): void {
-  console.log(message)
+function voidFunction(): void {
+    console.log("This function returns void")
 }
 
-function process(): void {
-  // 不返回任何值
+function doNothing(): void {
+    // 无返回值
 }
 ```
 
@@ -183,72 +213,24 @@ function process(): void {
 
 ### null
 
-**用途**：表示空引用
+**用途**：表示空引用，通常与联合类型一起使用表示可空类型
 
 ```typescript
-let nullable: string | null = null
-
-// 可空类型
-function getName(): string | null {
-  return null
-}
-
-let name: string | null = getName()
-if (name !== null) {
-  console.log(name)  // 使用 name
-}
+let nullableString: string | null = null
+let nullableNumber: number | null = null
+nullableString = "now has value"
 ```
 
 ---
 
 ### undefined
 
-**用途**：表示未定义的值
+**用途**：表示未定义的值，通常与联合类型一起使用表示可选类型
 
 ```typescript
-let optional: string | undefined = undefined
-
-// 可选属性
-interface Config {
-  required: string
-  optional?: number  // 相当于 number | undefined
-}
-```
-
----
-
-### any
-
-**用途**：顶层类型，可以持有任何值
-
-⚠️ **不推荐使用**：`any` 会绕过类型检查，应避免使用
-
-```typescript
-let data: any = 42
-data = "hello"
-data = { x: 1 }
-
-// ⚠️ 避免使用 any
-function process(value: any): void {
-  // 没有类型安全
-}
-```
-
----
-
-### unknown
-
-**用途**：类型安全的 `any` 替代品
-
-```typescript
-function process(value: unknown): void {
-  // 类型收窄
-  if (typeof value === "string") {
-    console.log(value.toUpperCase())  // value 在这里是 string
-  } else if (typeof value === "number") {
-    console.log(value.toFixed(2))     // value 在这里是 number
-  }
-}
+let optionalString: string | undefined = undefined
+let optionalNumber: number | undefined = undefined
+optionalString = "now defined"
 ```
 
 ---
@@ -258,15 +240,41 @@ function process(value: unknown): void {
 **用途**：底层类型，用于永不返回的函数
 
 ```typescript
-function throwError(message: string): never {
-  throw new Error(message)
+function neverFunction(message: string): never {
+    throw new Error(message)
 }
 
 function infiniteLoop(): never {
-  while (true) {
-    // 永不退出
-  }
+    while (true) {
+        // 无限循环，永不返回
+    }
 }
+
+function assertNever(value: never): never {
+    throw new Error(`Unexpected value: ${value}`)
+}
+```
+
+---
+
+### ⚠️ 不支持的类型：any 和 unknown
+
+**ArkTS 不支持 `any` 和 `unknown` 类型**，以下代码会导致编译错误：
+
+```typescript
+// ❌ 错误：any 不支持
+let anyValue: any = 42
+
+// ❌ 错误：unknown 不支持
+let unknownValue: unknown = 42
+```
+
+必须使用具体类型替代：
+
+```typescript
+// ✅ 正确：使用具体类型
+let value: number = 42
+let text: string = "hello"
 ```
 
 ---
