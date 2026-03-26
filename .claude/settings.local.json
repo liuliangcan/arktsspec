@@ -7,7 +7,10 @@
       "Bash(python3:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(find \"C:\\\\Users\\\\x00886684\\\\Desktop\\\\spec\" -type d -name \"*arkts*\" -o -type d -name \"*static*\" 2>/dev/null | head -20)",
+      "Bash(find \"C:\\\\Users\\\\x00886684\\\\Desktop\" -type d -name \"*arkts*static*\" 2>/dev/null | head -10)",
+      "Bash(cd \"C:\\\\Users\\\\x00886684\\\\Desktop\\\\spec\\\\SEMANTICS\" && ls *.ets | head -30)"
     ]
   }
 }
