@@ -10,7 +10,10 @@
       "Bash(git push:*)",
       "Bash(find \"C:\\\\Users\\\\x00886684\\\\Desktop\\\\spec\" -type d -name \"*arkts*\" -o -type d -name \"*static*\" 2>/dev/null | head -20)",
       "Bash(find \"C:\\\\Users\\\\x00886684\\\\Desktop\" -type d -name \"*arkts*static*\" 2>/dev/null | head -10)",
-      "Bash(cd \"C:\\\\Users\\\\x00886684\\\\Desktop\\\\spec\\\\SEMANTICS\" && ls *.ets | head -30)"
+      "Bash(cd \"C:\\\\Users\\\\x00886684\\\\Desktop\\\\spec\\\\SEMANTICS\" && ls *.ets | head -30)",
+      "Bash(where hdc:*)",
+      "Bash(hdc list:*)",
+      "Bash(/d/DevEco Studio/sdk/default/openharmony/toolchains/hdc.exe list:*)"
     ]
   }
 }
