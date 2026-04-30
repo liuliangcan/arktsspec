@@ -1,0 +1,6 @@
+// Expected: compile fail
+enum DoubleIntegerValuesImplicitEnum {
+  A = 1.0,
+  B = 2.0,
+  C = 3.0
+}

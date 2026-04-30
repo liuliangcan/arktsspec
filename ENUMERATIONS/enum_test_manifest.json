@@ -1,0 +1,165 @@
+{
+  "topic": "ArkTS Enumerations",
+  "spec_sources": [
+    "spec/enums.md",
+    "spec/conversions.md",
+    "spec/expressions.md"
+  ],
+  "artifacts": [
+    {
+      "path": "arkts_enumerations_test_design_mindmap.md",
+      "type": "mindmap_markdown"
+    },
+    {
+      "path": "arkts_enumerations_test_case_catalog.md",
+      "type": "test_catalog_markdown"
+    }
+  ],
+  "groups": [
+    {
+      "id": "compile-pass",
+      "cases": [
+        "ENUM_PASS_001",
+        "ENUM_PASS_002",
+        "ENUM_PASS_003",
+        "ENUM_PASS_004",
+        "ENUM_PASS_005",
+        "ENUM_PASS_006",
+        "ENUM_PASS_007",
+        "ENUM_PASS_008",
+        "ENUM_PASS_009",
+        "ENUM_PASS_010",
+        "ENUM_PASS_011",
+        "ENUM_PASS_012",
+        "ENUM_PASS_013",
+        "ENUM_PASS_014",
+        "ENUM_PASS_015",
+        "ENUM_PASS_016",
+        "ENUM_PASS_017",
+        "ENUM_PASS_018",
+        "ENUM_PASS_019",
+        "ENUM_PASS_020",
+        "ENUM_PASS_021",
+        "ENUM_PASS_022",
+        "ENUM_PASS_023",
+        "ENUM_PASS_024",
+        "ENUM_PASS_025",
+        "ENUM_PASS_026",
+        "ENUM_PASS_027",
+        "ENUM_PASS_028",
+        "ENUM_PASS_029",
+        "ENUM_PASS_030",
+        "ENUM_PASS_031"
+      ]
+    },
+    {
+      "id": "compile-fail",
+      "cases": [
+        "ENUM_FAIL_001",
+        "ENUM_FAIL_002",
+        "ENUM_FAIL_003",
+        "ENUM_FAIL_004",
+        "ENUM_FAIL_005",
+        "ENUM_FAIL_006",
+        "ENUM_FAIL_007",
+        "ENUM_FAIL_008",
+        "ENUM_FAIL_009",
+        "ENUM_FAIL_010",
+        "ENUM_FAIL_011",
+        "ENUM_FAIL_012",
+        "ENUM_FAIL_013",
+        "ENUM_FAIL_014",
+        "ENUM_FAIL_015"
+      ]
+    },
+    {
+      "id": "compile-warn",
+      "cases": [
+        "ENUM_WARN_001",
+        "ENUM_WARN_002",
+        "ENUM_WARN_003"
+      ]
+    },
+    {
+      "id": "runtime",
+      "cases": [
+        "ENUM_RT_001",
+        "ENUM_RT_002",
+        "ENUM_RT_003",
+        "ENUM_RT_004",
+        "ENUM_RT_005",
+        "ENUM_RT_006",
+        "ENUM_RT_007",
+        "ENUM_RT_008",
+        "ENUM_RT_009",
+        "ENUM_RT_010",
+        "ENUM_RT_011",
+        "ENUM_RT_012",
+        "ENUM_RT_013",
+        "ENUM_RT_014",
+        "ENUM_RT_015",
+        "ENUM_RT_016",
+        "ENUM_RT_017",
+        "ENUM_RT_018",
+        "ENUM_RT_019",
+        "ENUM_RT_020",
+        "ENUM_RT_021"
+      ]
+    }
+  ],
+  "priority": {
+    "p0": [
+      "ENUM_FAIL_001",
+      "ENUM_FAIL_002",
+      "ENUM_FAIL_003",
+      "ENUM_FAIL_010",
+      "ENUM_FAIL_012",
+      "ENUM_PASS_007",
+      "ENUM_PASS_017",
+      "ENUM_RT_010",
+      "ENUM_RT_011",
+      "ENUM_RT_013",
+      "ENUM_RT_019"
+    ],
+    "p1": [
+      "ENUM_PASS_011",
+      "ENUM_PASS_012",
+      "ENUM_PASS_013",
+      "ENUM_PASS_014",
+      "ENUM_PASS_015",
+      "ENUM_PASS_016",
+      "ENUM_PASS_027",
+      "ENUM_PASS_028",
+      "ENUM_PASS_029",
+      "ENUM_PASS_030",
+      "ENUM_FAIL_004",
+      "ENUM_FAIL_005",
+      "ENUM_FAIL_006",
+      "ENUM_FAIL_007",
+      "ENUM_FAIL_008",
+      "ENUM_FAIL_009",
+      "ENUM_RT_001",
+      "ENUM_RT_002",
+      "ENUM_RT_003",
+      "ENUM_RT_004",
+      "ENUM_RT_005",
+      "ENUM_RT_006",
+      "ENUM_RT_007",
+      "ENUM_RT_008",
+      "ENUM_RT_009",
+      "ENUM_RT_014",
+      "ENUM_RT_015",
+      "ENUM_RT_016",
+      "ENUM_RT_017",
+      "ENUM_RT_018",
+      "ENUM_RT_020",
+      "ENUM_RT_021"
+    ],
+    "p2": [
+      "ENUM_WARN_001",
+      "ENUM_WARN_002",
+      "ENUM_WARN_003",
+      "ENUM_PASS_031"
+    ]
+  }
+}
