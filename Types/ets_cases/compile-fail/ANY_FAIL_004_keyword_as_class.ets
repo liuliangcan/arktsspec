@@ -1,2 +1,2 @@
-// Expected: compile fail
+// @expect-error: ESY0295 Any is a predefined type, cannot be used as an identifier
 class Any {}
