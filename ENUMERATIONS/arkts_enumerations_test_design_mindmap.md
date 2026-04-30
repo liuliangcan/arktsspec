@@ -33,7 +33,7 @@
 ## 3. 脑图主干
 
 ```mermaid
-flowchart TB
+flowchart LR
   A["ArkTS Enum 测试设计"]
   A --> B["1. 声明语法"]
   B --> C["2. 成员访问"]

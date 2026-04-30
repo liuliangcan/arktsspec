@@ -25,7 +25,7 @@
 ## 2. 测试设计脑图
 
 ```mermaid
-flowchart TB
+flowchart LR
   A["ArkTS Any 测试设计"]
   A --> B["1. 词法与命名"]
   B --> C["2. 基础类型语义"]
