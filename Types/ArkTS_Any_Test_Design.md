@@ -25,87 +25,99 @@
 ## 2. 测试设计脑图
 
 ```mermaid
-mindmap
-  root((ArkTS Any 测试设计))
-    1. 词法与命名
-      hard keyword
-        Any 不能作为标识符名
-        type/class/interface/var/function 参数名均应拒绝
-      大小写区分
-        Any 是语言类型名
-        any 是运行时 primitive 标识
-        二者不可混淆
-    2. 基础类型语义
-      顶类型
-        所有类型都应可赋给 Any
-        基本类型到 Any
-        引用类型到 Any
-        null 到 Any
-        undefined 到 Any
-        never 到 Any
-      nullish 属性
-        Any 可承载 null
-        Any 可承载 undefined
-      成员能力
-        Any 无字段
-        Any 无方法
-        Any 上成员访问应拒绝
-        Any 上方法调用应拒绝
-    3. 与 Object 的差异
-      Object <: Any
-      null 或 undefined 到 Any
-      null 或 undefined 不到 Object
-      Object 有 Object 成员
-      Any 无成员
-    4. 赋值与子类型
-      正向赋值
-        任意 S 到 Any
-      反向赋值
-        Any 到具体类型需单独验证
-      边界
-        Any 与 never
-        Any 与 union
-        Any 与 Object
-    5. 泛型
-      默认约束
-        T 等价 extends Any
-      无约束 T 的限制
-        不兼容 Object
-        无字段可用
-        无方法可用
-      显式约束对比
-        T
-        T extends Any
-    6. Effective Type
-      Any 的 effective type 仍为 Any
-      函数参数 effective type 实例化为 Any
-      rest 参数 effective type 实例化为 Any
-      类型参数 effective type 为其约束
-    7. 表达式与上下文
-      数组字面量上下文为 Any
-      数组字面量上下文为 Object
-      await 任意类型
-      Awaited 推导
-    8. 工具类型
-      NonNullable<Any>
-      ReturnType<Function> = Any
-    9. Tuple
-      unsafeGet 返回 Any
-      越界触发 runtime error
-    10. 异步并发
-      async Promise<T> 中 T <: Any
-      await Promise
-      await 非 Promise
-    11. 运行时表示
-      Any 是 runtime top type
-      Any 对应 FQN Y
-      与 primitive any 区分
-    12. 组合回归
-      Any + union
-      Any + generic
-      Any + function type
-      Any + tuple
-      Any + async
+flowchart TB
+  A["ArkTS Any 测试设计"]
+  A --> B["1. 词法与命名"]
+  A --> C["2. 基础类型语义"]
+  A --> D["3. 与 Object 的差异"]
+  A --> E["4. 赋值与子类型"]
+  A --> F["5. 泛型"]
+  A --> G["6. Effective Type"]
+  A --> H["7. 表达式与上下文"]
+  A --> I["8. 工具类型"]
+  A --> J["9. Tuple"]
+  A --> K["10. 异步并发"]
+  A --> L["11. 运行时表示"]
+  A --> M["12. 组合回归"]
+
+  B --> B1["hard keyword"]
+  B1 --> B11["Any 不能作为标识符名"]
+  B1 --> B12["type/class/interface/var/function 参数名均应拒绝"]
+  B --> B2["大小写区分"]
+  B2 --> B21["Any 是语言类型名"]
+  B2 --> B22["any 是运行时 primitive 标识"]
+  B2 --> B23["二者不可混淆"]
+
+  C --> C1["顶类型"]
+  C1 --> C11["所有类型都应可赋给 Any"]
+  C1 --> C12["基本类型到 Any"]
+  C1 --> C13["引用类型到 Any"]
+  C1 --> C14["null 到 Any"]
+  C1 --> C15["undefined 到 Any"]
+  C1 --> C16["never 到 Any"]
+  C --> C2["nullish 属性"]
+  C2 --> C21["Any 可承载 null"]
+  C2 --> C22["Any 可承载 undefined"]
+  C --> C3["成员能力"]
+  C3 --> C31["Any 无字段"]
+  C3 --> C32["Any 无方法"]
+  C3 --> C33["Any 上成员访问应拒绝"]
+  C3 --> C34["Any 上方法调用应拒绝"]
+
+  D --> D1["Object <: Any"]
+  D --> D2["null/undefined 到 Any"]
+  D --> D3["null/undefined 不到 Object"]
+  D --> D4["Object 有 Object 成员"]
+  D --> D5["Any 无成员"]
+
+  E --> E1["正向赋值"]
+  E1 --> E11["任意 S 到 Any"]
+  E --> E2["反向赋值"]
+  E2 --> E21["Any 到具体类型需单独验证"]
+  E --> E3["边界"]
+  E3 --> E31["Any 与 never"]
+  E3 --> E32["Any 与 union"]
+  E3 --> E33["Any 与 Object"]
+
+  F --> F1["默认约束"]
+  F1 --> F11["T 等价 extends Any"]
+  F --> F2["无约束 T 的限制"]
+  F2 --> F21["不兼容 Object"]
+  F2 --> F22["无字段可用"]
+  F2 --> F23["无方法可用"]
+  F --> F3["显式约束对比"]
+  F3 --> F31["T"]
+  F3 --> F32["T extends Any"]
+
+  G --> G1["Any 的 effective type 仍为 Any"]
+  G --> G2["函数参数 effective type 实例化为 Any"]
+  G --> G3["rest 参数 effective type 实例化为 Any"]
+  G --> G4["类型参数 effective type 为其约束"]
+
+  H --> H1["数组字面量上下文为 Any"]
+  H --> H2["数组字面量上下文为 Object"]
+  H --> H3["await Any"]
+  H --> H4["Awaited 推导"]
+
+  I --> I1["NonNullable<Any>"]
+  I --> I2["ReturnType<Function> = Any"]
+
+  J --> J1["unsafeGet 返回 Any"]
+  J --> J2["越界触发 runtime error"]
+
+  K --> K1["async Promise<Any>"]
+  K --> K2["await Any"]
+  K --> K3["Promise<Any> 返回多种值"]
+
+  L --> L1["Any 是 runtime top type"]
+  L --> L2["Any 对应 FQN Y"]
+  L --> L3["与 primitive any 区分"]
+
+  M --> M1["Any + union"]
+  M --> M2["Any + generic"]
+  M --> M3["Any + function type"]
+  M --> M4["Any + tuple"]
+  M --> M5["Any + async"]
 ```
 
 ## 3. 可执行测试点清单表
