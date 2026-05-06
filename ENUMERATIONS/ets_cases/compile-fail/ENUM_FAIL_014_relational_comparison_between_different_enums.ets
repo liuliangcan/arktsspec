@@ -1,4 +1,4 @@
-// Expected: compile fail
+// @expect-error: Bad operand type, the types of the operands must be numeric, same enumeration, or boolean type.
 enum Direction {
   Left,
   Right

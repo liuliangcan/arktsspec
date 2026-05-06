@@ -1,4 +1,4 @@
-// Expected: compile fail
+// @expect-error: Unresolved reference Red
 enum Color {
   Red,
   Green
