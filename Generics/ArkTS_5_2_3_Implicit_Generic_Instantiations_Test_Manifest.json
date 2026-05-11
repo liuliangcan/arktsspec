@@ -1,0 +1,107 @@
+{
+  "suite": "ArkTS 5.2.3 Implicit Generic Instantiations",
+  "spec_chapter": "5.2.3 Implicit Generic Instantiations",
+  "source": "C:\\Users\\Administrator\\.codex\\skills\\arkts-static-spec\\spec\\generics.md",
+  "groups": [
+    {
+      "name": "compile-pass",
+      "cases": [
+        {
+          "id": "IGI_PASS_001",
+          "name": "basic_function_infer_same_args",
+          "expected": "compile-pass",
+          "priority": "P0"
+        },
+        {
+          "id": "IGI_PASS_002",
+          "name": "infer_arg_and_callback_return",
+          "expected": "compile-pass",
+          "priority": "P0"
+        },
+        {
+          "id": "IGI_PASS_003",
+          "name": "infer_single_parameter_from_literal",
+          "expected": "compile-pass",
+          "priority": "P2"
+        },
+        {
+          "id": "IGI_PASS_004",
+          "name": "infer_method_parameter_from_argument",
+          "expected": "compile-pass",
+          "priority": "P1"
+        },
+        {
+          "id": "IGI_PASS_005",
+          "name": "method_default_fallback_to_enclosing_type",
+          "expected": "compile-pass",
+          "priority": "P0"
+        },
+        {
+          "id": "IGI_PASS_006",
+          "name": "method_inference_overrides_default",
+          "expected": "compile-pass",
+          "priority": "P1"
+        },
+        {
+          "id": "IGI_PASS_007",
+          "name": "explicit_method_instantiation_override_default",
+          "expected": "compile-pass",
+          "priority": "P1"
+        },
+        {
+          "id": "IGI_PASS_008",
+          "name": "infer_from_array_argument",
+          "expected": "compile-pass",
+          "priority": "P2"
+        }
+      ]
+    },
+    {
+      "name": "compile-fail",
+      "cases": [
+        {
+          "id": "IGI_FAIL_001",
+          "name": "function_no_inference_source",
+          "expected": "compile-fail",
+          "priority": "P0"
+        },
+        {
+          "id": "IGI_FAIL_002",
+          "name": "method_no_inference_source_no_default",
+          "expected": "compile-fail",
+          "priority": "P0"
+        },
+        {
+          "id": "IGI_FAIL_003",
+          "name": "conflicting_inputs_same_type_variable",
+          "expected": "compile-fail",
+          "priority": "P2"
+        },
+        {
+          "id": "IGI_FAIL_004",
+          "name": "assume_implicit_class_instantiation_from_constructor_only",
+          "expected": "confirm",
+          "priority": "P2",
+          "note": "skill 文档未明确说明，待使用者自行确认"
+        }
+      ]
+    },
+    {
+      "name": "differential",
+      "cases": [
+        {
+          "id": "IGI_DIFF_001",
+          "name": "implicit_vs_explicit_same_method_result",
+          "expected": "semantic-equivalent",
+          "priority": "P1"
+        },
+        {
+          "id": "IGI_DIFF_002",
+          "name": "default_fallback_only_when_no_information",
+          "expected": "semantic-differentiation",
+          "priority": "P1"
+        }
+      ]
+    }
+  ]
+}
