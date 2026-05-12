@@ -1,0 +1,50 @@
+{
+  "suite": "ArkTS Generic Constraints and 5.2.3 Implicit Generic Instantiations",
+  "source": "C:\\Users\\Administrator\\.codex\\skills\\arkts-static-spec\\spec\\generics.md",
+  "groups": [
+    {
+      "name": "compile-pass",
+      "cases": [
+        { "id": "GC_PASS_001", "name": "unconstrained_passthrough", "priority": "P1" },
+        { "id": "GC_PASS_002", "name": "base_constraint_accepts_base", "priority": "P0" },
+        { "id": "GC_PASS_003", "name": "base_constraint_accepts_derived", "priority": "P0" },
+        { "id": "GC_PASS_004", "name": "union_constraint_accepts_branch", "priority": "P1" },
+        { "id": "GC_PASS_005", "name": "literal_constraint_accepts_member", "priority": "P1" },
+        { "id": "GC_PASS_006", "name": "keyof_constraint_accepts_key", "priority": "P0" },
+        { "id": "GC_PASS_007", "name": "dependent_type_parameter_valid", "priority": "P0" },
+        { "id": "GC_PASS_008", "name": "implicit_function_instantiation_with_constraint", "priority": "P0" },
+        { "id": "GC_PASS_009", "name": "method_default_fallback_under_constraint", "priority": "P0" },
+        { "id": "GC_PASS_010", "name": "method_inference_overrides_default", "priority": "P0" },
+        { "id": "GC_PASS_011", "name": "unconstrained_equals_extends_any", "priority": "P0" },
+        { "id": "GC_PASS_012", "name": "union_constraint_accepts_other_branch", "priority": "P1" },
+        { "id": "GC_PASS_013", "name": "literal_constraint_accepts_second_member", "priority": "P1" },
+        { "id": "GC_PASS_014", "name": "keyof_constraint_accepts_keyof_alias", "priority": "P0" },
+        { "id": "GC_PASS_015", "name": "dependent_type_parameter_same_type", "priority": "P1" },
+        { "id": "GC_PASS_016", "name": "multi_level_dependency_valid", "priority": "P0" },
+        { "id": "GC_PASS_017", "name": "explicit_instantiation_constraint_satisfied", "priority": "P0" },
+        { "id": "GC_PASS_018", "name": "generic_method_explicit_type_argument_satisfied", "priority": "P0" }
+      ]
+    },
+    {
+      "name": "compile-fail",
+      "cases": [
+        { "id": "GC_FAIL_001", "name": "unconstrained_no_field_access", "priority": "P0" },
+        { "id": "GC_FAIL_002", "name": "base_constraint_rejects_unrelated_type", "priority": "P0" },
+        { "id": "GC_FAIL_003", "name": "literal_constraint_rejects_invalid_literal", "priority": "P1" },
+        { "id": "GC_FAIL_004", "name": "keyof_constraint_rejects_unknown_key", "priority": "P0" },
+        { "id": "GC_FAIL_005", "name": "dependent_type_parameter_invalid", "priority": "P0" },
+        { "id": "GC_FAIL_006", "name": "direct_circular_constraint", "priority": "P0" },
+        { "id": "GC_FAIL_007", "name": "indirect_circular_constraint", "priority": "P0" },
+        { "id": "GC_FAIL_008", "name": "implicit_instantiation_no_inference_source", "priority": "P0" },
+        { "id": "GC_FAIL_009", "name": "unconstrained_no_method_call", "priority": "P0" },
+        { "id": "GC_FAIL_010", "name": "explicit_instantiation_too_few_arguments", "priority": "P0" },
+        { "id": "GC_FAIL_011", "name": "explicit_instantiation_too_many_arguments", "priority": "P0" },
+        { "id": "GC_FAIL_012", "name": "union_constraint_rejects_unrelated_type", "priority": "P1" },
+        { "id": "GC_FAIL_013", "name": "multi_level_dependency_invalid", "priority": "P0" },
+        { "id": "GC_FAIL_014", "name": "union_indirect_circular_constraint", "priority": "P0" },
+        { "id": "GC_FAIL_015", "name": "generic_method_explicit_type_argument_rejected", "priority": "P0" },
+        { "id": "GC_FAIL_016", "name": "generic_method_no_inference_source", "priority": "P0" }
+      ]
+    }
+  ]
+}
