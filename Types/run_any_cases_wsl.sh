@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set +e
 
-SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Types/ets_cases"
+SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Types/ets_cases/Any"
 DST="/home/xhl/arkcompiler/test/any_ets_cases"
 ROOT="/home/xhl/arkcompiler/test"
 SUMMARY="$DST/any_run_summary.tsv"
@@ -14,7 +14,7 @@ cd "$ROOT" || exit 2
 
 printf 'group\tfile\texpected\tactual\trc\tmatch\n' > "$SUMMARY"
 
-find "$DST" -type f -name '*.ets' | sort | while read -r f; do
+find "$DST/compile-pass" "$DST/compile-fail" "$DST/runtime" -type f -name '*.ets' | sort | while read -r f; do
   rel="${f#$DST/}"
   group="${rel%%/*}"
   base="$(basename "$f")"

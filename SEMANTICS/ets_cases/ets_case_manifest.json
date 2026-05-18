@@ -1,0 +1,30 @@
+{
+  "root": "ets_cases",
+  "counts": {
+    "compile-pass": 6,
+    "compile-fail": 2,
+    "runtime": 6
+  },
+  "groups": {
+    "compile-pass": [
+      "compile-pass/SEM_PASS_001_null_selects_inherited_generic_method.ets",
+      "compile-pass/SEM_PASS_002_undefined_selects_inherited_generic_method.ets",
+      "compile-pass/SEM_PASS_003_explicit_null_generic_selects_parent.ets",
+      "compile-pass/SEM_PASS_004_object_selects_child_overload.ets",
+      "compile-pass/SEM_PASS_005_parent_static_type_keeps_parent_generic.ets",
+      "compile-pass/SEM_PASS_006_parent_static_type_null_keeps_parent_generic.ets"
+    ],
+    "compile-fail": [
+      "compile-fail/SEM_FAIL_001_object_method_reject_null.ets",
+      "compile-fail/SEM_FAIL_002_object_method_reject_undefined.ets"
+    ],
+    "runtime": [
+      "runtime/SEM_RT_001_null_selects_inherited_generic_method.ets",
+      "runtime/SEM_RT_002_undefined_selects_inherited_generic_method.ets",
+      "runtime/SEM_RT_003_explicit_null_generic_selects_parent.ets",
+      "runtime/SEM_RT_004_object_selects_child_overload.ets",
+      "runtime/SEM_RT_005_parent_static_type_keeps_parent_generic.ets",
+      "runtime/SEM_RT_006_parent_static_type_null_keeps_parent_generic.ets"
+    ]
+  }
+}
