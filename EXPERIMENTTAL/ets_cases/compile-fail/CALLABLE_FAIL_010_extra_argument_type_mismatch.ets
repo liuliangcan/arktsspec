@@ -1,0 +1,9 @@
+class CallableFail010 {
+  static $_instantiate(factory: () => CallableFail010, name: string): CallableFail010 {
+    return factory()
+  }
+}
+
+function main(): void {
+  CallableFail010(1)
+}

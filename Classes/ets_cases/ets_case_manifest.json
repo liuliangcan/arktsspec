@@ -1,0 +1,37 @@
+{
+  "root": "ets_cases",
+  "counts": {
+    "compile-pass": 8,
+    "compile-fail": 9,
+    "runtime": 4
+  },
+  "groups": {
+    "compile-pass": [
+      "compile-pass/STATIC_PASS_001_base_static_method_access.ets",
+      "compile-pass/STATIC_PASS_002_base_static_field_access.ets",
+      "compile-pass/STATIC_PASS_003_base_static_accessor_access.ets",
+      "compile-pass/STATIC_PASS_004_child_declares_own_static_method.ets",
+      "compile-pass/STATIC_PASS_005_child_static_method_no_base_overload.ets",
+      "compile-pass/STATIC_PASS_006_leaf_explicit_root_static_access.ets",
+      "compile-pass/STATIC_PASS_007_child_instance_method_explicit_base_static_access.ets",
+      "compile-pass/STATIC_PASS_008_child_static_method_explicit_base_static_access.ets"
+    ],
+    "compile-fail": [
+      "compile-fail/STATIC_FAIL_001_child_cannot_call_base_static_method.ets",
+      "compile-fail/STATIC_FAIL_002_child_cannot_access_base_static_field.ets",
+      "compile-fail/STATIC_FAIL_003_child_cannot_access_base_static_accessor.ets",
+      "compile-fail/STATIC_FAIL_004_leaf_cannot_call_root_static_method.ets",
+      "compile-fail/STATIC_FAIL_005_child_static_no_fallback_to_base_signature.ets",
+      "compile-fail/STATIC_FAIL_006_static_overload_set_excludes_base.ets",
+      "compile-fail/STATIC_FAIL_007_static_override_modifier_forbidden.ets",
+      "compile-fail/STATIC_FAIL_008_static_method_cannot_use_this.ets",
+      "compile-fail/STATIC_FAIL_009_static_method_cannot_use_super.ets"
+    ],
+    "runtime": [
+      "runtime/STATIC_RT_001_base_static_method_access.ets",
+      "runtime/STATIC_RT_002_child_own_static_method_access.ets",
+      "runtime/STATIC_RT_003_child_explicit_base_static_access.ets",
+      "runtime/STATIC_RT_004_leaf_explicit_root_static_access.ets"
+    ]
+  }
+}

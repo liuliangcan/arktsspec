@@ -1,0 +1,48 @@
+{
+  "root": "ets_cases",
+  "counts": {
+    "compile-pass": 11,
+    "compile-fail": 13,
+    "runtime": 8
+  },
+  "groups": {
+    "compile-pass": [
+      "compile-pass/CALLABLE_PASS_001_instantiate_no_args.ets",
+      "compile-pass/CALLABLE_PASS_002_explicit_instantiate_call.ets",
+      "compile-pass/CALLABLE_PASS_003_instantiate_with_extra_arg.ets",
+      "compile-pass/CALLABLE_PASS_004_instantiate_returns_string.ets",
+      "compile-pass/CALLABLE_PASS_005_overloaded_instantiate.ets",
+      "compile-pass/CALLABLE_PASS_006_optional_factory_default.ets",
+      "compile-pass/CALLABLE_PASS_007_no_default_ctor_optional_factory.ets",
+      "compile-pass/CALLABLE_PASS_008_explicit_factory_for_no_default_ctor.ets",
+      "compile-pass/CALLABLE_PASS_009_instance_instantiate_method_regular_call.ets",
+      "compile-pass/CALLABLE_PASS_010_new_expression_uses_constructor.ets",
+      "compile-pass/CALLABLE_PASS_011_child_declares_own_instantiate.ets"
+    ],
+    "compile-fail": [
+      "compile-fail/CALLABLE_FAIL_001_non_callable_class_type_call.ets",
+      "compile-fail/CALLABLE_FAIL_002_invoke_and_instantiate_both_defined.ets",
+      "compile-fail/CALLABLE_FAIL_003_wrong_factory_first_parameter.ets",
+      "compile-fail/CALLABLE_FAIL_004_factory_returns_other_type.ets",
+      "compile-fail/CALLABLE_FAIL_005_no_default_constructor_auto_factory.ets",
+      "compile-fail/CALLABLE_FAIL_006_same_params_different_return.ets",
+      "compile-fail/CALLABLE_FAIL_007_instance_instantiate_not_callable.ets",
+      "compile-fail/CALLABLE_FAIL_008_generic_class_instantiate_forbidden.ets",
+      "compile-fail/CALLABLE_FAIL_009_missing_extra_argument.ets",
+      "compile-fail/CALLABLE_FAIL_010_extra_argument_type_mismatch.ets",
+      "compile-fail/CALLABLE_FAIL_011_explicit_call_missing_factory.ets",
+      "compile-fail/CALLABLE_FAIL_012_factory_with_parameter.ets",
+      "compile-fail/CALLABLE_FAIL_013_child_does_not_inherit_base_instantiate.ets"
+    ],
+    "runtime": [
+      "runtime/CALLABLE_RT_001_auto_factory_creates_instance.ets",
+      "runtime/CALLABLE_RT_002_optional_factory_default_used.ets",
+      "runtime/CALLABLE_RT_003_extra_argument_sets_field.ets",
+      "runtime/CALLABLE_RT_004_explicit_instantiate_call.ets",
+      "runtime/CALLABLE_RT_005_new_uses_constructor_not_instantiate.ets",
+      "runtime/CALLABLE_RT_006_overloaded_instantiate.ets",
+      "runtime/CALLABLE_RT_007_instantiate_returns_string.ets",
+      "runtime/CALLABLE_RT_008_base_and_child_own_instantiate.ets"
+    ]
+  }
+}
