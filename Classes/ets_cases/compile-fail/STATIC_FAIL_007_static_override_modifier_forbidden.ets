@@ -1,3 +1,4 @@
+// @expect-error: Static method cannot be marked override; class static methods never override superclass methods
 class StaticFail007Base {
   static foo(): int {
     return 1

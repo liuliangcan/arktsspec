@@ -1,3 +1,4 @@
+// @expect-error: Unresolved static field value in StaticFail002Child; static fields are not inherited from superclasses
 class StaticFail002Base {
   static value: int = 2
 }

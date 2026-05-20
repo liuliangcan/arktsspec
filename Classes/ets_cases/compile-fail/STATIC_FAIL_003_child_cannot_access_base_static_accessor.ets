@@ -1,3 +1,4 @@
+// @expect-error: Unresolved static accessor value in StaticFail003Child; static accessors are not inherited from superclasses
 class StaticFail003Base {
   private static raw: int = 3
 

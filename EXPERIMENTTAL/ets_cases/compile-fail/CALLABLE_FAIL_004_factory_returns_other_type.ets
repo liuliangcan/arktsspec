@@ -1,3 +1,4 @@
+// @expect-error: Wrong $_instantiate factory return type; factory must return the declaring class type CallableFail004
 class CallableFail004Other {}
 
 class CallableFail004 {

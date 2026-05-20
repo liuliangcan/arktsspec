@@ -1,3 +1,4 @@
+// @expect-error: Unresolved static method foo in StaticFail004Leaf; static methods are not inherited through superclass chains
 class StaticFail004Root {
   static foo(): int {
     return 4

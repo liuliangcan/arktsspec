@@ -1,3 +1,4 @@
+// @expect-error: Keyword super cannot be used inside a static method
 class StaticFail009Base {
   static foo(): int {
     return 9
