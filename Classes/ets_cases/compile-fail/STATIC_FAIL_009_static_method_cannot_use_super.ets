@@ -1,4 +1,4 @@
-// @expect-error: Keyword super cannot be used inside a static method
+// @expect-error: ESE0202 'super' cannot be referenced from a static context
 class StaticFail009Base {
   static foo(): int {
     return 9

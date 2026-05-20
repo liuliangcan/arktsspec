@@ -1,4 +1,4 @@
-// @expect-error: Unresolved static field value in StaticFail002Child; static fields are not inherited from superclasses
+// @expect-error: ESE696291 Class static member value must be accessed with the class name StaticFail002Base qualification only.
 class StaticFail002Base {
   static value: int = 2
 }

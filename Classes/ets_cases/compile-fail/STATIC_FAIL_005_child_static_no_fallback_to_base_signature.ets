@@ -1,4 +1,4 @@
-// @expect-error: No matching call signature for foo(); static methods are not inherited from superclasses (known issue: current toolchain compiles successfully)
+// @expect-error: Expected no matching call signature for foo(); static methods are not inherited from superclasses. Known issue: current toolchain compiles successfully, pending developer feedback.
 class StaticFail005Base {
   static foo(): int {
     return 1

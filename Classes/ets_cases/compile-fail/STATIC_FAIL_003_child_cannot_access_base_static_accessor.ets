@@ -1,4 +1,4 @@
-// @expect-error: Unresolved static accessor value in StaticFail003Child; static accessors are not inherited from superclasses
+// @expect-error: ESE696291 Class static member value must be accessed with the class name StaticFail003Base qualification only.
 class StaticFail003Base {
   private static raw: int = 3
 

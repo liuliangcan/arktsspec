@@ -1,4 +1,4 @@
-// @expect-error: Class cannot declare both static $_invoke and static $_instantiate
+// @expect-error: ESE0221 Static $_invoke method and static $_instantiate method both exist in class/interface CallableFail002 is not allowed.
 class CallableFail002 {
   static $_invoke(): int {
     return 1

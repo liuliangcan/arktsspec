@@ -1,4 +1,4 @@
-// @expect-error: Static method cannot be marked override; class static methods never override superclass methods
+// @expect-error: ESE0077 Invalid method modifier(s): a static method can't have abstract, final or override modifier.
 class StaticFail007Base {
   static foo(): int {
     return 1

@@ -1,4 +1,4 @@
-// @expect-error: Explicit call of $_instantiate requires explicit factory argument
+// @expect-error: ESE0124 Expected 1 arguments, got 0.
 class CallableFail011 {
   static $_instantiate(factory: () => CallableFail011): CallableFail011 {
     return factory()

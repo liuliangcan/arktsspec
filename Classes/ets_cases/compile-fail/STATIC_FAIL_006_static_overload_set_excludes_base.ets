@@ -1,4 +1,4 @@
-// @expect-error: No matching call signature for foo(Int); static method overload set must exclude superclass static methods (known issue: current toolchain compiles successfully)
+// @expect-error: Expected no matching call signature for foo(Int); static method overload set must exclude superclass static methods. Known issue: current toolchain compiles successfully, pending developer feedback.
 class StaticFail006Base {
   static foo(p: int): int {
     return p

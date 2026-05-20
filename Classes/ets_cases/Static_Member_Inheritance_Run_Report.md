@@ -48,7 +48,7 @@ STATIC_FAIL_005_child_static_no_fallback_to_base_signature.ets
 已在用例文件首行添加：
 
 ```ts
-// @expect-error: No matching call signature for foo(); static methods are not inherited from superclasses (known issue: current toolchain compiles successfully)
+// @expect-error: Expected no matching call signature for foo(); static methods are not inherited from superclasses. Known issue: current toolchain compiles successfully, pending developer feedback.
 ```
 
 ```text
@@ -62,5 +62,30 @@ STATIC_FAIL_006_static_overload_set_excludes_base.ets
 已在用例文件首行添加：
 
 ```ts
-// @expect-error: No matching call signature for foo(Int); static method overload set must exclude superclass static methods (known issue: current toolchain compiles successfully)
+// @expect-error: Expected no matching call signature for foo(Int); static method overload set must exclude superclass static methods. Known issue: current toolchain compiles successfully, pending developer feedback.
 ```
+
+## WSL 实际报错信息
+
+以下信息来自 `/home/xhl/arkcompiler/test/static_member_ets_cases/compile-fail/*.ets.log`：
+
+| 用例 | WSL 实际结果 / 报错信息 |
+| --- | --- |
+| `STATIC_FAIL_001_child_cannot_call_base_static_method.ets` | `ESE696291 Class static member foo must be accessed with the class name StaticFail001Base qualification only.` |
+| `STATIC_FAIL_002_child_cannot_access_base_static_field.ets` | `ESE696291 Class static member value must be accessed with the class name StaticFail002Base qualification only.` |
+| `STATIC_FAIL_003_child_cannot_access_base_static_accessor.ets` | `ESE696291 Class static member value must be accessed with the class name StaticFail003Base qualification only.` |
+| `STATIC_FAIL_004_leaf_cannot_call_root_static_method.ets` | `ESE696291 Class static member foo must be accessed with the class name StaticFail004Root qualification only.` |
+| `STATIC_FAIL_005_child_static_no_fallback_to_base_signature.ets` | 预期编译失败，实际编译运行成功。已标记 known issue，待反馈开发。 |
+| `STATIC_FAIL_006_static_overload_set_excludes_base.ets` | 预期编译失败，实际编译运行成功。已标记 known issue，待反馈开发。 |
+| `STATIC_FAIL_007_static_override_modifier_forbidden.ets` | `ESE0077 Invalid method modifier(s): a static method can't have abstract, final or override modifier.` |
+| `STATIC_FAIL_008_static_method_cannot_use_this.ets` | `ESE0202 'this' cannot be referenced from a static context` |
+| `STATIC_FAIL_009_static_method_cannot_use_super.ets` | `ESE0202 'super' cannot be referenced from a static context` |
+
+## 当前待反馈开发
+
+```text
+STATIC_FAIL_005_child_static_no_fallback_to_base_signature.ets
+STATIC_FAIL_006_static_overload_set_excludes_base.ets
+```
+
+这两个用例均属于“预期编译失败，实际编译成功”，因此没有 WSL 实际编译错误信息。用例首行已使用 `Known issue: current toolchain compiles successfully, pending developer feedback.` 标记。

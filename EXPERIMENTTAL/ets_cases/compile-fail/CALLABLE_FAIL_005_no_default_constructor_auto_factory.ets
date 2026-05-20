@@ -1,4 +1,4 @@
-// @expect-error: No parameterless constructor for automatically generated $_instantiate factory
+// @expect-error: ESE0127 No matching construct signature for CallableFail005()
 class CallableFail005 {
   constructor(value: int) {}
 

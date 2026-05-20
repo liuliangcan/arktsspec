@@ -1,4 +1,4 @@
-// @expect-error: Unresolved static method foo in StaticFail004Leaf; static methods are not inherited through superclass chains
+// @expect-error: ESE696291 Class static member foo must be accessed with the class name StaticFail004Root qualification only.
 class StaticFail004Root {
   static foo(): int {
     return 4

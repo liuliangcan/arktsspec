@@ -1,4 +1,4 @@
-// @expect-error: Type CallableFail013Child is not callable; static $_instantiate is not inherited from superclass (known issue: current toolchain compiles successfully)
+// @expect-error: Expected CallableFail013Child is not callable; static $_instantiate is not inherited from superclass. Known issue: current toolchain compiles successfully, pending developer feedback.
 class CallableFail013Base {
   static $_instantiate(factory: () => CallableFail013Base): CallableFail013Base {
     return factory()

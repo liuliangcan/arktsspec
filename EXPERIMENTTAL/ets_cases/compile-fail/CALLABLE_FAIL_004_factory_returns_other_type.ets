@@ -1,4 +1,4 @@
-// @expect-error: Wrong $_instantiate factory return type; factory must return the declaring class type CallableFail004
+// @expect-error: ESE0091 Type 'CallableFail004' is not compatible with the enclosing method's return type 'CallableFail004Other'
 class CallableFail004Other {}
 
 class CallableFail004 {

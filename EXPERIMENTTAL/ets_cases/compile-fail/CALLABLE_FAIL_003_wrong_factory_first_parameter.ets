@@ -1,4 +1,4 @@
-// @expect-error: Wrong $_instantiate first parameter; factory must be a parameterless function returning CallableFail003
+// @expect-error: ESE0127 No matching call signature for $_instantiate((() => CallableFail003))
 class CallableFail003 {
   static $_instantiate(factory: string): CallableFail003 {
     return new CallableFail003()
