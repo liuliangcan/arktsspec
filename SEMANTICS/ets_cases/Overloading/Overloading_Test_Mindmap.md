@@ -58,6 +58,17 @@ ArkTS重载全面测试设计
 └─ 10. 函数 with receiver 与 overload
    ├─ PASS：receiver function 可作为普通函数 overload 调用
    └─ FAIL：显式 overload 不能使用 receiver method-call 语法调用
+├─ 11. 脱离TypeScript语义的overload-equivalent签名
+│  ├─ PASS：参数个数不同，不构成 overload-equivalent，可正常重载
+│  ├─ PASS：显式 overload 中不同名称实体即使签名擦除后等价，也不触发重复声明错误
+│  ├─ PASS：generic 与 non-generic 隐式重载擦除后等价时，不报重复声明，按文本顺序选择
+│  ├─ PASS：generic class method 实例化后与 non-generic method 等价时，按文本顺序选择
+│  ├─ FAIL：function type 参数签名擦除后等价，返回类型差异不影响等价性
+│  ├─ FAIL：tuple 同长度但元素类型不同，effective signature type 等价
+│  ├─ FAIL：实例方法 Array<T> 类型实参擦除后等价
+│  ├─ FAIL：静态方法 Array<T> 类型实参擦除后等价
+│  ├─ FAIL：构造器 Array<T> 类型实参擦除后等价
+│  └─ FAIL：ambient function Array<T> 类型实参擦除后等价
 ```
 
 ## 用例组织

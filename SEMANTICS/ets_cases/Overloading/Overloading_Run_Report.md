@@ -8,7 +8,14 @@
 
 ## 正向用例
 
-`compile-pass` 目录下 13 个 `.ets/.d.ets` 文件均编译通过。
+`compile-pass` 目录下 17 个 `.ets/.d.ets` 文件均编译通过。
+
+本次补充并验证通过的正向用例：
+
+- `OVERLOAD_PASS_013_different_arity_not_equivalent.ets`
+- `OVERLOAD_PASS_014_explicit_equivalent_signatures_allowed.ets`
+- `OVERLOAD_PASS_015_generic_plain_equivalent_textual_order.ets`
+- `OVERLOAD_PASS_016_generic_class_method_equivalent_textual_order.ets`
 
 ## 负向用例结果
 
@@ -32,7 +39,18 @@
 - `OVERLOAD_FAIL_016_ambient_missing_overload_target.d.ets`：`ESE0143 Unresolved reference overloadFail016Missing`
 - `OVERLOAD_FAIL_017_union_common_member_overloaded.ets`：`ESE0391 Overload declaration cannot be called by union.`
 - `OVERLOAD_FAIL_018_receiver_overload_method_call.ets`：`ESE0087 Property 'overloadFail018Call' does not exist on type 'OverloadFail018Receiver'`
+- `OVERLOAD_FAIL_019_function_type_parameters_erased_equivalent.ets`：`ESE0131 Function overloadFail019Value with this assembly signature already declared.`
+- `OVERLOAD_FAIL_020_tuple_same_arity_erased_equivalent.ets`：`ESE0131 Function overloadFail020Value with this assembly signature already declared.`
+- `OVERLOAD_FAIL_021_method_array_type_args_erased_equivalent.ets`：`ESE0131 Function read with this assembly signature already declared.`
+- `OVERLOAD_FAIL_022_static_method_array_type_args_erased_equivalent.ets`：`ESE0131 Function read with this assembly signature already declared.`
+- `OVERLOAD_FAIL_023_constructor_array_type_args_erased_equivalent.ets`：`ESE0131 Function constructor with this assembly signature already declared.`
+
+## KNOWN_ISSUE
+
+以下用例按 ArkTS 静态规范应编译失败，但当前 WSL 编译通过，已在用例中以 `KNOWN_ISSUE` 标记：
+
+- `OVERLOAD_FAIL_024_ambient_function_array_type_args_erased_equivalent.d.ets`：规范说明 ambient overload function declaration 与普通显式 overload 语法和语义一致，`Array<string>` 与 `Array<int>` 的 effective signature type 等价时应报重复签名错误；当前编译器只输出 `W0022 Function overloadFail024Value with this assembly signature already declared.`，退出码为 0。
 
 ## 结论
 
-本轮新增重载专项中，正向用例全部编译通过，负向用例全部按规范预期编译失败，未发现需要标记 `KNOWN_ISSUE` 的场景。
+本轮新增重载专项中，正向用例全部编译通过；普通函数、函数类型参数、tuple、实例方法、静态方法、构造器的 overload-equivalent 负向用例均按规范失败。ambient function 等价签名当前仅产生 warning 并编译通过，已标记 `KNOWN_ISSUE`。
