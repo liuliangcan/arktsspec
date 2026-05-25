@@ -1,6 +1,6 @@
 # Ambient Const No Initializer Cases
 
-本目录覆盖 ArkTS 静态规范中声明文件、ambient const/let/class field 禁止 initializer 的场景。
+本目录覆盖 ArkTS 静态规范中声明文件、ambient const/let/class field 禁止 initializer 的场景，并补充 ambient function/class/interface/enum/namespace/callable/indexer、`.ets` 中 declare 使用和 ambient 上下文限制。
 
 目录：
 

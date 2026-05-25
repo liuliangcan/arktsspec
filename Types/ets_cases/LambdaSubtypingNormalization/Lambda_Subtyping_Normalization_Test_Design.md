@@ -51,3 +51,32 @@ Lambda子类型规范化
 - `compile-pass`：编译通过，包含必要运行断言。
 - `compile-fail`：编译失败，`@expect-error` 后续按 WSL 实际日志回填。
 - 如果编译器行为与规范不一致，标记 `KNOWN_ISSUE` 并写入运行报告。
+
+## 补充覆盖点
+
+本次针对 lambda/function type 子类型规范化继续补充以下 5 类场景：
+
+1. 函数类型变量赋值
+   - `LAMBDA_SUBTYPE_PASS_010_function_type_variable_assignment.ets`
+   - `LAMBDA_SUBTYPE_FAIL_010_function_type_variable_assignment_reverse.ets`
+   - 覆盖变量到变量赋值时的参数逆变、返回值协变，而不是只覆盖 lambda 字面量赋值。
+
+2. 嵌套函数类型返回值
+   - `LAMBDA_SUBTYPE_PASS_011_nested_function_return_type.ets`
+   - `LAMBDA_SUBTYPE_FAIL_011_nested_function_return_type_reverse.ets`
+   - 覆盖外层函数返回值协变时，返回类型本身仍需按 function type 子类型规则递归检查。
+
+3. 嵌套 callback 参数
+   - `LAMBDA_SUBTYPE_PASS_012_nested_callback_parameter_type.ets`
+   - `LAMBDA_SUBTYPE_FAIL_012_nested_callback_parameter_type_reverse.ets`
+   - 覆盖外层参数逆变叠加内层 callback 参数逆变/返回协变的组合场景。
+
+4. rest 元素类型边界
+   - `LAMBDA_SUBTYPE_PASS_013_rest_element_type_contravariant.ets`
+   - `LAMBDA_SUBTYPE_FAIL_013_rest_element_type_not_contravariant.ets`
+   - 覆盖 rest 参数共同出现时的兼容性，以及 rest 元素类型不兼容时的失败行为。
+
+5. generic function type 与 union function subtype 归一化边界
+   - `LAMBDA_SUBTYPE_PASS_014_generic_function_type_alias_variance.ets`
+   - `LAMBDA_SUBTYPE_FAIL_014_union_function_subtype_not_narrowed.ets`
+   - 覆盖泛型 function type alias 实例化后的协变/逆变，以及 union 中存在 function subtype 关系时不应直接窄化为更具体函数类型。
