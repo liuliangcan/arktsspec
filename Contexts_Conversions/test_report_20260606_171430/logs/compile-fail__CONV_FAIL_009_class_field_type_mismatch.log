@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_009_class_field_type_mismatch.ets...
+[CONV_FAIL_009_class_field_type_mismatch.ets:3:12] Semantic error ESE0318: Type '"wrong"' cannot be assigned to type 'Int'
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_009_class_field_type_mismatch.ets 失败，退出。

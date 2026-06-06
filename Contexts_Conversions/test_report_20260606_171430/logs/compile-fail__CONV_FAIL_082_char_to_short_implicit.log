@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_082_char_to_short_implicit.ets...
+[CONV_FAIL_082_char_to_short_implicit.ets:3:16] Semantic error ESE0318: Type 'Char' cannot be assigned to type 'Short'
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_082_char_to_short_implicit.ets 失败，退出。

@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_030_symbol_plus_string.ets...
+[CONV_FAIL_030_symbol_plus_string.ets:2:22] Semantic error ESE0143: Unresolved reference Symbol
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_030_symbol_plus_string.ets 失败，退出。

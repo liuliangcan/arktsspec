@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_015_function_arg_too_few.ets...
+[CONV_FAIL_015_function_arg_too_few.ets:3:1] Semantic error ESE0124: Expected 2 arguments, got 1.
+[CONV_FAIL_015_function_arg_too_few.ets:3:1] Semantic error ESE0127: No matching call signature for foo(Int)
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_015_function_arg_too_few.ets 失败，退出。

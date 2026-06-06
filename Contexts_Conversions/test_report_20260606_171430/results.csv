@@ -1,0 +1,270 @@
+group,case,expected,exit_code,compiled,result,log
+compile-pass,compile-pass/CONV_PASS_001_variable_decl_number.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_001_variable_decl_number.log
+compile-pass,compile-pass/CONV_PASS_002_const_decl_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_002_const_decl_string.log
+compile-pass,compile-pass/CONV_PASS_003_class_field_init.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_003_class_field_init.log
+compile-pass,compile-pass/CONV_PASS_004_variable_decl_boolean.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_004_variable_decl_boolean.log
+compile-pass,compile-pass/CONV_PASS_005_variable_decl_char.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_005_variable_decl_char.log
+compile-pass,compile-pass/CONV_PASS_010_same_type_assignment.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_010_same_type_assignment.log
+compile-pass,compile-pass/CONV_PASS_011_object_field_assignment.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_011_object_field_assignment.log
+compile-pass,compile-pass/CONV_PASS_012_array_element_assignment.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_012_array_element_assignment.log
+compile-pass,compile-pass/CONV_PASS_020_function_call_same_type.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_020_function_call_same_type.log
+compile-pass,compile-pass/CONV_PASS_021_generic_function_inference.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_021_generic_function_inference.log
+compile-pass,compile-pass/CONV_PASS_022_method_call_param.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_022_method_call_param.log
+compile-pass,compile-pass/CONV_PASS_023_constructor_call_param.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_023_constructor_call_param.log
+compile-pass,compile-pass/CONV_PASS_030_function_return_same_type.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_030_function_return_same_type.log
+compile-pass,compile-pass/CONV_PASS_031_method_return_enum_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_031_method_return_enum_to_int.log
+compile-pass,compile-pass/CONV_PASS_040_array_literal_same_type.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_040_array_literal_same_type.log
+compile-pass,compile-pass/CONV_PASS_041_object_literal_match.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_041_object_literal_match.log
+compile-pass,compile-pass/CONV_PASS_050_int_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_050_int_plus_string.log
+compile-pass,compile-pass/CONV_PASS_051_string_plus_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_051_string_plus_int.log
+compile-pass,compile-pass/CONV_PASS_052_int_first_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_052_int_first_plus_string.log
+compile-pass,compile-pass/CONV_PASS_053_bigint_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_053_bigint_plus_string.log
+compile-pass,compile-pass/CONV_PASS_054_null_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_054_null_plus_string.log
+compile-pass,compile-pass/CONV_PASS_055_undefined_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_055_undefined_plus_string.log
+compile-pass,compile-pass/CONV_PASS_056_true_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_056_true_plus_string.log
+compile-pass,compile-pass/CONV_PASS_057_false_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_057_false_plus_string.log
+compile-pass,compile-pass/CONV_PASS_058_float_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_058_float_plus_string.log
+compile-pass,compile-pass/CONV_PASS_059_string_enum_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_059_string_enum_plus_string.log
+compile-pass,compile-pass/CONV_PASS_060_nullish_null_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_060_nullish_null_plus_string.log
+compile-pass,compile-pass/CONV_PASS_061_ref_type_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_061_ref_type_plus_string.log
+compile-pass,compile-pass/CONV_PASS_062_int_enum_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_062_int_enum_plus_string.log
+compile-pass,compile-pass/CONV_PASS_063_char_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_063_char_plus_string.log
+compile-pass,compile-pass/CONV_PASS_064_long_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_064_long_plus_string.log
+compile-pass,compile-pass/CONV_PASS_065_byte_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_065_byte_plus_string.log
+compile-pass,compile-pass/CONV_PASS_066_short_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_066_short_plus_string.log
+compile-pass,compile-pass/CONV_PASS_067_float_var_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_067_float_var_plus_string.log
+compile-pass,compile-pass/CONV_PASS_068_double_var_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_068_double_var_plus_string.log
+compile-pass,compile-pass/CONV_PASS_069_infinity_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_069_infinity_plus_string.log
+compile-pass,compile-pass/CONV_PASS_070_nan_plus_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_070_nan_plus_string.log
+compile-pass,compile-pass/CONV_PASS_080_byte_plus_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_080_byte_plus_int.log
+compile-pass,compile-pass/CONV_PASS_081_short_plus_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_081_short_plus_long.log
+compile-pass,compile-pass/CONV_PASS_082_int_multiply_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_082_int_multiply_double.log
+compile-pass,compile-pass/CONV_PASS_083_float_minus_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_083_float_minus_double.log
+compile-pass,compile-pass/CONV_PASS_084_unary_negate_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_084_unary_negate_byte.log
+compile-pass,compile-pass/CONV_PASS_085_int_pow_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_085_int_pow_double.log
+compile-pass,compile-pass/CONV_PASS_086_shift_expression.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_086_shift_expression.log
+compile-pass,compile-pass/CONV_PASS_087_bitwise_or_byte_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_087_bitwise_or_byte_short.log
+compile-pass,compile-pass/CONV_PASS_088_enum_numeric_context.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_088_enum_numeric_context.log
+compile-pass,compile-pass/CONV_PASS_089_byte_multiply_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_089_byte_multiply_short.log
+compile-pass,compile-pass/CONV_PASS_100_int_less_than_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_100_int_less_than_long.log
+compile-pass,compile-pass/CONV_PASS_101_long_less_than_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_101_long_less_than_int.log
+compile-pass,compile-pass/CONV_PASS_102_byte_less_than_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_102_byte_less_than_int.log
+compile-pass,compile-pass/CONV_PASS_103_float_greater_than_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_103_float_greater_than_double.log
+compile-pass,compile-pass/CONV_PASS_104_int_equal_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_104_int_equal_double.log
+compile-pass,compile-pass/CONV_PASS_105_int_not_equal_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_105_int_not_equal_long.log
+compile-pass,compile-pass/CONV_PASS_106_byte_less_equal_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_106_byte_less_equal_short.log
+compile-pass,compile-pass/CONV_PASS_107_long_greater_equal_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_107_long_greater_equal_float.log
+compile-pass,compile-pass/CONV_PASS_108_enum_less_than_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_108_enum_less_than_int.log
+compile-pass,compile-pass/CONV_PASS_109_byte_greater_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_109_byte_greater_byte.log
+compile-pass,compile-pass/CONV_PASS_120_char_less_than_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_120_char_less_than_byte.log
+compile-pass,compile-pass/CONV_PASS_121_char_less_than_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_121_char_less_than_int.log
+compile-pass,compile-pass/CONV_PASS_122_char_less_than_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_122_char_less_than_long.log
+compile-pass,compile-pass/CONV_PASS_123_char_less_than_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_123_char_less_than_double.log
+compile-pass,compile-pass/CONV_PASS_124_char_equal_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_124_char_equal_byte.log
+compile-pass,compile-pass/CONV_PASS_125_char_equal_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_125_char_equal_int.log
+compile-pass,compile-pass/CONV_PASS_126_char_greater_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_126_char_greater_long.log
+compile-pass,compile-pass/CONV_PASS_127_char_less_equal_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_127_char_less_equal_float.log
+compile-pass,compile-pass/CONV_PASS_128_char_less_than_char.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_128_char_less_than_char.log
+compile-pass,compile-pass/CONV_PASS_129_char_greater_equal_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_129_char_greater_equal_double.log
+compile-pass,compile-pass/CONV_PASS_140_byte_to_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_140_byte_to_short.log
+compile-pass,compile-pass/CONV_PASS_141_byte_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_141_byte_to_int.log
+compile-pass,compile-pass/CONV_PASS_142_byte_to_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_142_byte_to_long.log
+compile-pass,compile-pass/CONV_PASS_143_byte_to_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_143_byte_to_float.log
+compile-pass,compile-pass/CONV_PASS_144_byte_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_144_byte_to_double.log
+compile-pass,compile-pass/CONV_PASS_145_short_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_145_short_to_int.log
+compile-pass,compile-pass/CONV_PASS_146_short_to_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_146_short_to_long.log
+compile-pass,compile-pass/CONV_PASS_147_short_to_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_147_short_to_float.log
+compile-pass,compile-pass/CONV_PASS_148_short_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_148_short_to_double.log
+compile-pass,compile-pass/CONV_PASS_149_int_to_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_149_int_to_long.log
+compile-pass,compile-pass/CONV_PASS_150_int_to_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_150_int_to_float.log
+compile-pass,compile-pass/CONV_PASS_151_int_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_151_int_to_double.log
+compile-pass,compile-pass/CONV_PASS_152_long_to_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_152_long_to_float.log
+compile-pass,compile-pass/CONV_PASS_153_long_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_153_long_to_double.log
+compile-pass,compile-pass/CONV_PASS_154_float_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_154_float_to_double.log
+compile-pass,compile-pass/CONV_PASS_155_byte_to_double_param.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_155_byte_to_double_param.log
+compile-pass,compile-pass/CONV_PASS_156_int_to_long_param.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_156_int_to_long_param.log
+compile-pass,compile-pass/CONV_PASS_160_literal_infer_to_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_160_literal_infer_to_union.log
+compile-pass,compile-pass/CONV_PASS_161_subtype_match_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_161_subtype_match_union.log
+compile-pass,compile-pass/CONV_PASS_162_short_widen_to_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_162_short_widen_to_union.log
+compile-pass,compile-pass/CONV_PASS_163_short_widen_to_union_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_163_short_widen_to_union_long.log
+compile-pass,compile-pass/CONV_PASS_164_float_widen_to_union_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_164_float_widen_to_union_double.log
+compile-pass,compile-pass/CONV_PASS_165_byte_literal_to_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_165_byte_literal_to_union.log
+compile-pass,compile-pass/CONV_PASS_170_int_enum_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_170_int_enum_to_int.log
+compile-pass,compile-pass/CONV_PASS_171_int_enum_to_number.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_171_int_enum_to_number.log
+compile-pass,compile-pass/CONV_PASS_172_int_enum_to_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_172_int_enum_to_long.log
+compile-pass,compile-pass/CONV_PASS_173_int_enum_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_173_int_enum_to_double.log
+compile-pass,compile-pass/CONV_PASS_174_double_enum_to_double.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_174_double_enum_to_double.log
+compile-pass,compile-pass/CONV_PASS_175_enum_to_union_numeric.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_175_enum_to_union_numeric.log
+compile-pass,compile-pass/CONV_PASS_180_string_enum_to_string.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_180_string_enum_to_string.log
+compile-pass,compile-pass/CONV_PASS_181_string_enum_to_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_181_string_enum_to_union.log
+compile-pass,compile-pass/CONV_PASS_182_string_enum_different_member.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_182_string_enum_different_member.log
+compile-pass,compile-pass/CONV_PASS_183_string_enum_to_string_null_union.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_183_string_enum_to_string_null_union.log
+compile-pass,compile-pass/CONV_PASS_190_double_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_190_double_to_int.log
+compile-pass,compile-pass/CONV_PASS_191_double_to_long.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_191_double_to_long.log
+compile-pass,compile-pass/CONV_PASS_192_double_to_float.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_192_double_to_float.log
+compile-pass,compile-pass/CONV_PASS_193_double_to_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_193_double_to_byte.log
+compile-pass,compile-pass/CONV_PASS_194_double_to_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_194_double_to_short.log
+compile-pass,compile-pass/CONV_PASS_195_int_to_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_195_int_to_byte.log
+compile-pass,compile-pass/CONV_PASS_196_int_to_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_196_int_to_short.log
+compile-pass,compile-pass/CONV_PASS_197_long_to_int.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_197_long_to_int.log
+compile-pass,compile-pass/CONV_PASS_198_long_to_short.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_198_long_to_short.log
+compile-pass,compile-pass/CONV_PASS_199_long_to_byte.ets,success,0,yes,PASS,logs/compile-pass__CONV_PASS_199_long_to_byte.log
+compile-fail,compile-fail/CONV_FAIL_001_number_assign_string.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_001_number_assign_string.log
+compile-fail,compile-fail/CONV_FAIL_002_string_assign_number.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_002_string_assign_number.log
+compile-fail,compile-fail/CONV_FAIL_003_int_to_byte_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_003_int_to_byte_implicit.log
+compile-fail,compile-fail/CONV_FAIL_004_long_to_int_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_004_long_to_int_implicit.log
+compile-fail,compile-fail/CONV_FAIL_005_double_to_float_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_005_double_to_float_implicit.log
+compile-fail,compile-fail/CONV_FAIL_006_double_to_int_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_006_double_to_int_implicit.log
+compile-fail,compile-fail/CONV_FAIL_007_boolean_to_number.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_007_boolean_to_number.log
+compile-fail,compile-fail/CONV_FAIL_008_number_to_boolean.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_008_number_to_boolean.log
+compile-fail,compile-fail/CONV_FAIL_009_class_field_type_mismatch.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_009_class_field_type_mismatch.log
+compile-fail,compile-fail/CONV_FAIL_010_assign_long_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_010_assign_long_to_int.log
+compile-fail,compile-fail/CONV_FAIL_011_assign_number_to_string.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_011_assign_number_to_string.log
+compile-fail,compile-fail/CONV_FAIL_012_assign_to_const.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_012_assign_to_const.log
+compile-fail,compile-fail/CONV_FAIL_013_function_arg_type_mismatch.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_013_function_arg_type_mismatch.log
+compile-fail,compile-fail/CONV_FAIL_014_function_arg_narrowing.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_014_function_arg_narrowing.log
+compile-fail,compile-fail/CONV_FAIL_015_function_arg_too_few.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_015_function_arg_too_few.log
+compile-fail,compile-fail/CONV_FAIL_016_function_arg_too_many.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_016_function_arg_too_many.log
+compile-fail,compile-fail/CONV_FAIL_017_return_type_mismatch.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_017_return_type_mismatch.log
+compile-fail,compile-fail/CONV_FAIL_018_return_narrowing.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_018_return_narrowing.log
+compile-fail,compile-fail/CONV_FAIL_019_return_double_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_019_return_double_to_int.log
+compile-fail,compile-fail/CONV_FAIL_020_array_literal_element_mismatch.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_020_array_literal_element_mismatch.log
+compile-fail,compile-fail/CONV_FAIL_021_object_literal_field_mismatch.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_021_object_literal_field_mismatch.log
+compile-fail,compile-fail/CONV_FAIL_030_symbol_plus_string.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_030_symbol_plus_string.log
+compile-fail,compile-fail/CONV_FAIL_040_string_arithmetic.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_040_string_arithmetic.log
+compile-fail,compile-fail/CONV_FAIL_041_boolean_arithmetic.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_041_boolean_arithmetic.log
+compile-fail,compile-fail/CONV_FAIL_042_string_enum_numeric_context.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_042_string_enum_numeric_context.log
+compile-fail,compile-fail/CONV_FAIL_043_null_numeric_context.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_043_null_numeric_context.log
+compile-fail,compile-fail/CONV_FAIL_050_string_less_than_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_050_string_less_than_int.log
+compile-fail,compile-fail/CONV_FAIL_051_boolean_greater_than_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_051_boolean_greater_than_int.log
+compile-fail,compile-fail/CONV_FAIL_052_string_enum_less_than_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_052_string_enum_less_than_int.log
+compile-fail,compile-fail/CONV_FAIL_053_null_equal_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_053_null_equal_int.log
+compile-fail,compile-fail/CONV_FAIL_060_char_less_than_string.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_060_char_less_than_string.log
+compile-fail,compile-fail/CONV_FAIL_061_char_equal_boolean.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_061_char_equal_boolean.log
+compile-fail,compile-fail/CONV_FAIL_062_char_equal_null.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_062_char_equal_null.log
+compile-fail,compile-fail/CONV_FAIL_063_char_less_than_object.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_063_char_less_than_object.log
+compile-fail,compile-fail/CONV_FAIL_070_short_to_byte.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_070_short_to_byte.log
+compile-fail,compile-fail/CONV_FAIL_071_int_to_byte.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_071_int_to_byte.log
+compile-fail,compile-fail/CONV_FAIL_072_int_to_short.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_072_int_to_short.log
+compile-fail,compile-fail/CONV_FAIL_073_long_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_073_long_to_int.log
+compile-fail,compile-fail/CONV_FAIL_074_long_to_short.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_074_long_to_short.log
+compile-fail,compile-fail/CONV_FAIL_075_long_to_byte.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_075_long_to_byte.log
+compile-fail,compile-fail/CONV_FAIL_076_float_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_076_float_to_int.log
+compile-fail,compile-fail/CONV_FAIL_077_float_to_long.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_077_float_to_long.log
+compile-fail,compile-fail/CONV_FAIL_078_double_to_float.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_078_double_to_float.log
+compile-fail,compile-fail/CONV_FAIL_079_double_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_079_double_to_int.log
+compile-fail,compile-fail/CONV_FAIL_080_double_to_long.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_080_double_to_long.log
+compile-fail,compile-fail/CONV_FAIL_081_char_to_byte_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_081_char_to_byte_implicit.log
+compile-fail,compile-fail/CONV_FAIL_082_char_to_short_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_082_char_to_short_implicit.log
+compile-fail,compile-fail/CONV_FAIL_083_char_to_string_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_083_char_to_string_implicit.log
+compile-fail,compile-fail/CONV_FAIL_084_string_to_char_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_084_string_to_char_implicit.log
+compile-fail,compile-fail/CONV_FAIL_085_int_to_char_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_085_int_to_char_implicit.log
+compile-fail,compile-fail/CONV_FAIL_090_int_to_byte_short_union.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_090_int_to_byte_short_union.log
+compile-fail,compile-fail/CONV_FAIL_091_long_to_byte_short_union.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_091_long_to_byte_short_union.log
+compile-fail,compile-fail/CONV_FAIL_092_string_to_byte_int_union.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_092_string_to_byte_int_union.log
+compile-fail,compile-fail/CONV_FAIL_093_union_multiple_larger_types.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_093_union_multiple_larger_types.log
+compile-fail,compile-fail/CONV_FAIL_100_int_enum_to_string.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_100_int_enum_to_string.log
+compile-fail,compile-fail/CONV_FAIL_101_int_enum_to_boolean.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_101_int_enum_to_boolean.log
+compile-fail,compile-fail/CONV_FAIL_102_enum_to_byte_narrowing.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_102_enum_to_byte_narrowing.log
+compile-fail,compile-fail/CONV_FAIL_103_double_enum_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_103_double_enum_to_int.log
+compile-fail,compile-fail/CONV_FAIL_104_string_enum_to_number.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_104_string_enum_to_number.log
+compile-fail,compile-fail/CONV_FAIL_105_string_enum_to_boolean.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_105_string_enum_to_boolean.log
+compile-fail,compile-fail/CONV_FAIL_106_string_enum_to_int.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_106_string_enum_to_int.log
+compile-fail,compile-fail/CONV_FAIL_107_string_enum_to_char.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_107_string_enum_to_char.log
+compile-fail,compile-fail/CONV_FAIL_108_int_enum_to_char.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_108_int_enum_to_char.log
+compile-fail,compile-fail/CONV_FAIL_109_string_enum_to_non_string_union.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_109_string_enum_to_non_string_union.log
+compile-fail,compile-fail/CONV_FAIL_110_int_enum_to_string_implicit.ets,compile fail,1,no,PASS,logs/compile-fail__CONV_FAIL_110_int_enum_to_string_implicit.log
+compile-warn,compile-warn/CONV_WARN_001_union_widening_single_target.ets,success,0,yes,PASS,logs/compile-warn__CONV_WARN_001_union_widening_single_target.log
+compile-warn,compile-warn/CONV_WARN_002_float_to_int_precision_loss.ets,success,0,yes,PASS,logs/compile-warn__CONV_WARN_002_float_to_int_precision_loss.log
+compile-warn,compile-warn/CONV_WARN_003_char_implicit_widen_compare.ets,success,0,yes,PASS,logs/compile-warn__CONV_WARN_003_char_implicit_widen_compare.log
+runtime,runtime/CONV_RT_001_int_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_001_int_concat_string.log
+runtime,runtime/CONV_RT_002_string_concat_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_002_string_concat_int.log
+runtime,runtime/CONV_RT_003_int_first_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_003_int_first_concat_string.log
+runtime,runtime/CONV_RT_004_null_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_004_null_concat_string.log
+runtime,runtime/CONV_RT_005_undefined_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_005_undefined_concat_string.log
+runtime,runtime/CONV_RT_006_true_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_006_true_concat_string.log
+runtime,runtime/CONV_RT_007_false_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_007_false_concat_string.log
+runtime,runtime/CONV_RT_008_float_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_008_float_concat_string.log
+runtime,runtime/CONV_RT_009_bigint_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_009_bigint_concat_string.log
+runtime,runtime/CONV_RT_010_string_enum_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_010_string_enum_concat_string.log
+runtime,runtime/CONV_RT_011_nullish_null_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_011_nullish_null_concat.log
+runtime,runtime/CONV_RT_012_nullish_undefined_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_012_nullish_undefined_concat.log
+runtime,runtime/CONV_RT_013_negative_int_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_013_negative_int_concat.log
+runtime,runtime/CONV_RT_014_zero_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_014_zero_concat.log
+runtime,runtime/CONV_RT_015_multi_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_015_multi_concat.log
+runtime,runtime/CONV_RT_016_int_then_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_016_int_then_string.log
+runtime,runtime/CONV_RT_017_infinity_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_017_infinity_concat.log
+runtime,runtime/CONV_RT_018_nan_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_018_nan_concat.log
+runtime,runtime/CONV_RT_019_ref_toString_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_019_ref_toString_concat.log
+runtime,runtime/CONV_RT_020_int_enum_toString_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_020_int_enum_toString_concat.log
+runtime,runtime/CONV_RT_021_char_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_021_char_concat_string.log
+runtime,runtime/CONV_RT_022_char_var_concat.ets,success,0,yes,PASS,logs/runtime__CONV_RT_022_char_var_concat.log
+runtime,runtime/CONV_RT_023_byte_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_023_byte_concat_string.log
+runtime,runtime/CONV_RT_024_short_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_024_short_concat_string.log
+runtime,runtime/CONV_RT_025_long_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_025_long_concat_string.log
+runtime,runtime/CONV_RT_026_float_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_026_float_concat_string.log
+runtime,runtime/CONV_RT_027_double_concat_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_027_double_concat_string.log
+runtime,runtime/CONV_RT_030_byte_plus_int_result.ets,success,0,yes,PASS,logs/runtime__CONV_RT_030_byte_plus_int_result.log
+runtime,runtime/CONV_RT_031_int_multiply_double_result.ets,success,0,yes,PASS,logs/runtime__CONV_RT_031_int_multiply_double_result.log
+runtime,runtime/CONV_RT_032_enum_plus_numeric_result.ets,success,0,yes,PASS,logs/runtime__CONV_RT_032_enum_plus_numeric_result.log
+runtime,runtime/CONV_RT_033_byte_multiply_short_result.ets,success,0,yes,PASS,logs/runtime__CONV_RT_033_byte_multiply_short_result.log
+runtime,runtime/CONV_RT_040_int_less_than_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_040_int_less_than_long.log
+runtime,runtime/CONV_RT_041_float_greater_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_041_float_greater_double.log
+runtime,runtime/CONV_RT_042_int_equal_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_042_int_equal_double.log
+runtime,runtime/CONV_RT_043_enum_less_than_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_043_enum_less_than_int.log
+runtime,runtime/CONV_RT_050_char_less_than_byte.ets,success,0,yes,PASS,logs/runtime__CONV_RT_050_char_less_than_byte.log
+runtime,runtime/CONV_RT_051_char_less_than_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_051_char_less_than_int.log
+runtime,runtime/CONV_RT_052_char_less_than_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_052_char_less_than_long.log
+runtime,runtime/CONV_RT_053_char_less_than_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_053_char_less_than_double.log
+runtime,runtime/CONV_RT_054_char_equal_byte.ets,success,0,yes,PASS,logs/runtime__CONV_RT_054_char_equal_byte.log
+runtime,runtime/CONV_RT_055_char_less_than_char.ets,success,0,yes,PASS,logs/runtime__CONV_RT_055_char_less_than_char.log
+runtime,runtime/CONV_RT_056_char_greater_equal_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_056_char_greater_equal_double.log
+runtime,runtime/CONV_RT_060_byte_127_to_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_060_byte_127_to_long.log
+runtime,runtime/CONV_RT_061_byte_neg128_to_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_061_byte_neg128_to_double.log
+runtime,runtime/CONV_RT_062_int_max_to_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_062_int_max_to_long.log
+runtime,runtime/CONV_RT_063_int_to_float_precision.ets,success,0,yes,PASS,logs/runtime__CONV_RT_063_int_to_float_precision.log
+runtime,runtime/CONV_RT_064_short_max_to_double.ets,success,0,yes,PASS,logs/runtime__CONV_RT_064_short_max_to_double.log
+runtime,runtime/CONV_RT_065_negative_widen_chain.ets,success,0,yes,PASS,logs/runtime__CONV_RT_065_negative_widen_chain.log
+runtime,runtime/CONV_RT_066_int_to_float_large.ets,success,0,yes,PASS,logs/runtime__CONV_RT_066_int_to_float_large.log
+runtime,runtime/CONV_RT_070_literal_union_instanceof.ets,success,0,yes,PASS,logs/runtime__CONV_RT_070_literal_union_instanceof.log
+runtime,runtime/CONV_RT_071_subtype_union.ets,success,0,yes,PASS,logs/runtime__CONV_RT_071_subtype_union.log
+runtime,runtime/CONV_RT_072_short_widen_union.ets,success,0,yes,PASS,logs/runtime__CONV_RT_072_short_widen_union.log
+runtime,runtime/CONV_RT_080_int_enum_to_int_value.ets,success,0,yes,PASS,logs/runtime__CONV_RT_080_int_enum_to_int_value.log
+runtime,runtime/CONV_RT_081_int_enum_to_double_value.ets,success,0,yes,PASS,logs/runtime__CONV_RT_081_int_enum_to_double_value.log
+runtime,runtime/CONV_RT_082_double_enum_to_double_value.ets,success,0,yes,PASS,logs/runtime__CONV_RT_082_double_enum_to_double_value.log
+runtime,runtime/CONV_RT_083_string_enum_to_string_value.ets,success,0,yes,PASS,logs/runtime__CONV_RT_083_string_enum_to_string_value.log
+runtime,runtime/CONV_RT_084_string_enum_to_union_value.ets,success,0,yes,PASS,logs/runtime__CONV_RT_084_string_enum_to_union_value.log
+runtime,runtime/CONV_RT_090_double_to_int_positive.ets,success,0,yes,PASS,logs/runtime__CONV_RT_090_double_to_int_positive.log
+runtime,runtime/CONV_RT_091_double_to_int_negative.ets,success,0,yes,PASS,logs/runtime__CONV_RT_091_double_to_int_negative.log
+runtime,runtime/CONV_RT_092_double_to_int_whole.ets,success,0,yes,PASS,logs/runtime__CONV_RT_092_double_to_int_whole.log
+runtime,runtime/CONV_RT_093_double_to_long_normal.ets,success,0,yes,PASS,logs/runtime__CONV_RT_093_double_to_long_normal.log
+runtime,runtime/CONV_RT_094_nan_to_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_094_nan_to_int.log
+runtime,runtime/CONV_RT_095_nan_to_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_095_nan_to_long.log
+runtime,runtime/CONV_RT_096_inf_to_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_096_inf_to_int.log
+runtime,runtime/CONV_RT_097_neg_inf_to_int.ets,success,0,yes,PASS,logs/runtime__CONV_RT_097_neg_inf_to_int.log
+runtime,runtime/CONV_RT_098_inf_to_long.ets,success,0,yes,PASS,logs/runtime__CONV_RT_098_inf_to_long.log
+runtime,runtime/CONV_RT_099_nan_to_float.ets,success,0,yes,PASS,logs/runtime__CONV_RT_099_nan_to_float.log
+runtime,runtime/CONV_RT_100_inf_to_float.ets,success,0,yes,PASS,logs/runtime__CONV_RT_100_inf_to_float.log
+runtime,runtime/CONV_RT_101_neg_inf_to_float.ets,success,0,yes,PASS,logs/runtime__CONV_RT_101_neg_inf_to_float.log
+runtime,runtime/CONV_RT_102_double_to_byte_normal.ets,success,0,yes,PASS,logs/runtime__CONV_RT_102_double_to_byte_normal.log
+runtime,runtime/CONV_RT_103_double_to_short_normal.ets,success,0,yes,PASS,logs/runtime__CONV_RT_103_double_to_short_normal.log
+runtime,runtime/CONV_RT_104_nan_to_byte.ets,success,0,yes,PASS,logs/runtime__CONV_RT_104_nan_to_byte.log
+runtime,runtime/CONV_RT_105_nan_to_short.ets,success,0,yes,PASS,logs/runtime__CONV_RT_105_nan_to_short.log
+runtime,runtime/CONV_RT_110_int_to_byte_65.ets,success,0,yes,PASS,logs/runtime__CONV_RT_110_int_to_byte_65.log
+runtime,runtime/CONV_RT_111_int_to_byte_255.ets,success,0,yes,PASS,logs/runtime__CONV_RT_111_int_to_byte_255.log
+runtime,runtime/CONV_RT_112_int_to_byte_256.ets,success,0,yes,PASS,logs/runtime__CONV_RT_112_int_to_byte_256.log
+runtime,runtime/CONV_RT_113_int_to_byte_128.ets,success,0,yes,PASS,logs/runtime__CONV_RT_113_int_to_byte_128.log
+runtime,runtime/CONV_RT_114_int_to_byte_neg1.ets,success,0,yes,PASS,logs/runtime__CONV_RT_114_int_to_byte_neg1.log
+runtime,runtime/CONV_RT_115_int_to_short_32768.ets,success,0,yes,PASS,logs/runtime__CONV_RT_115_int_to_short_32768.log
+runtime,runtime/CONV_RT_116_long_to_int_truncate.ets,success,0,yes,PASS,logs/runtime__CONV_RT_116_long_to_int_truncate.log
+runtime,runtime/CONV_RT_117_int_to_byte_127.ets,success,0,yes,PASS,logs/runtime__CONV_RT_117_int_to_byte_127.log
+runtime,runtime/CONV_RT_118_int_to_byte_neg128.ets,success,0,yes,PASS,logs/runtime__CONV_RT_118_int_to_byte_neg128.log
+runtime,runtime/CONV_RT_119_byte_int_roundtrip.ets,success,0,yes,PASS,logs/runtime__CONV_RT_119_byte_int_roundtrip.log
+runtime,runtime/CONV_RT_120_short_int_roundtrip.ets,success,0,yes,PASS,logs/runtime__CONV_RT_120_short_int_roundtrip.log
+runtime,runtime/CONV_RT_121_int_to_byte_sign_flip_pos.ets,success,0,yes,PASS,logs/runtime__CONV_RT_121_int_to_byte_sign_flip_pos.log
+runtime,runtime/CONV_RT_122_int_to_byte_sign_flip_neg.ets,success,0,yes,PASS,logs/runtime__CONV_RT_122_int_to_byte_sign_flip_neg.log
+runtime,runtime/CONV_RT_130_assign_widen_string.ets,success,0,yes,PASS,logs/runtime__CONV_RT_130_assign_widen_string.log
+runtime,runtime/CONV_RT_131_enum_string_union.ets,success,0,yes,PASS,logs/runtime__CONV_RT_131_enum_string_union.log
+runtime,runtime/CONV_RT_132_cast_then_compare.ets,success,0,yes,PASS,logs/runtime__CONV_RT_132_cast_then_compare.log
+runtime,runtime/CONV_RT_133_array_widen_return.ets,success,0,yes,PASS,logs/runtime__CONV_RT_133_array_widen_return.log
+runtime,runtime/CONV_RT_134_char_compare_assign.ets,success,0,yes,PASS,logs/runtime__CONV_RT_134_char_compare_assign.log

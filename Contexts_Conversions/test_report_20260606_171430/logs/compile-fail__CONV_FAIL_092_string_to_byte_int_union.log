@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_092_string_to_byte_int_union.ets...
+[CONV_FAIL_092_string_to_byte_int_union.ets:2:21] Semantic error ESE0318: Type '"hello"' cannot be assigned to type 'Byte|Int'
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_092_string_to_byte_int_union.ets 失败，退出。
