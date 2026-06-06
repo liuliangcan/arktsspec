@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_080_double_to_long.ets...
+[CONV_FAIL_080_double_to_long.ets:3:15] Semantic error ESE0318: Type 'Double' cannot be assigned to type 'Long'
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_080_double_to_long.ets 失败，退出。

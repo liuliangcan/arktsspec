@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_007_boolean_to_number.ets...
+[CONV_FAIL_007_boolean_to_number.ets:2:17] Semantic error ESE0318: Type 'Boolean' cannot be assigned to type 'Double'
+编译 /mnt/d/work/spec/lsl6/ets_cases/compile-fail/CONV_FAIL_007_boolean_to_number.ets 失败，退出。
