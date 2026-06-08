@@ -1,0 +1,10 @@
+{
+  "feature": "TypeSafeFieldInheritance",
+  "root": "ets_cases/TypeSafeFieldInheritance",
+  "groups": {
+    "compile-pass": "Positive compile-time cases",
+    "compile-fail": "Negative compile-time cases",
+    "runtime": "Runtime semantic cases"
+  }
+}
+
