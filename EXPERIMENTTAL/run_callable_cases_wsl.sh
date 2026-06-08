@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set +e
 
-SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/EXPERIMENTTAL/ets_cases"
+SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/EXPERIMENTTAL/ets_cases/CallableInstantiate"
 DST="/home/xhl/arkcompiler/test/callable_ets_cases"
 ROOT="/home/xhl/arkcompiler/test"
 SUMMARY="$DST/callable_run_summary.tsv"

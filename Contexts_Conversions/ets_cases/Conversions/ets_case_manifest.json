@@ -1,5 +1,5 @@
 {
-  "root": "ets_cases",
+  "root": "ets_cases/Conversions",
   "counts": {
     "compile-pass": 110,
     "compile-fail": 65,

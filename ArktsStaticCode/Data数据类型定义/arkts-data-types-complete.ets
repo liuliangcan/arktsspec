@@ -5,7 +5,7 @@
  * 可直接编译的完整类型示例代码
  *
  * ⚠️ 重要提示：
- * 1. ArkTS 不支持 any 和 unknown 类型
+ * 1. ArkTS 不支持 TypeScript 小写 any 和 unknown；ArkTS 支持预定义大写 Any
  * 2. char 类型必须使用 c'...' 语法
  * 3. 整数字面量默认推断为 int，超出范围则推断为 long
  * 4. 不支持交集类型 (&)，使用接口继承代替
@@ -798,8 +798,17 @@ let personObj: PersonType = {
 }
 
 // ============================================================================
-// 第十六部分：对象类型 (Object Types)
+// 第十六部分：预定义引用类型与对象类型 (Any / Object / Function / Tuple)
 // ============================================================================
+
+/**
+ * Any 类型 - ArkTS 预定义 nullish 顶层类型
+ * 注意：Any 没有字段和方法，不能按 TypeScript any 使用。
+ */
+let anyFromInt: Any = 42
+let anyFromString: Any = "hello"
+let anyFromNull: Any = null
+let anyFromUndefined: Any = undefined
 
 /**
  * Object 类型 - 所有对象的基类型
@@ -818,6 +827,25 @@ interface KeyValue {
 
 let classObj: KeyValue = { key: "value" }
 
+/**
+ * Function 类型 - 任意函数类型的直接超接口
+ * Function 类型变量不能直接调用，具体调用需使用函数类型或 unsafeCall。
+ */
+function functionTypeFactorSource(value: int): int {
+    return value + 1
+}
+
+let functionAsObject: Function = functionTypeFactorSource
+let callableFunctionType: (value: int) => int = functionTypeFactorSource
+let callableFunctionResult: int = callableFunctionType(1)
+
+/**
+ * Tuple 类型 - 任意 tuple 类型的抽象超类
+ */
+let emptyTupleFactor: [] = []
+let tupleAsTuple: Tuple = tuple2
+let readonlyTupleFactor: readonly [number, string] = [1, "readonly"]
+
 // ============================================================================
 // 第十七部分：函数类型 (Function Types)
 // ============================================================================
@@ -835,8 +863,92 @@ let multiply: MathOperation = (a: number, b: number): number => {
     return a * b
 }
 
+type OptionalParamFunction = (value?: int) => int
+let optionalParamFunction: OptionalParamFunction = (value?: int): int => {
+    if (value === undefined) {
+        return 0
+    }
+    return value
+}
+
+type RestParamFunction = (...items: int[]) => int
+let restParamFunction: RestParamFunction = (...items: int[]): int => {
+    return items.length
+}
+
+function genericIdentityFunction<T>(value: T): T {
+    return value
+}
+
+let genericIdentityInt: int = genericIdentityFunction<int>(1)
+
+/**
+ * lambda 表达式作为类型来源因子
+ * lambda 的静态类型是 function type，可以组合到变量、参数、返回值、数组元素和 union 中。
+ */
+type LambdaIntToInt = (value: int) => int
+
+let lambdaAsVariable: LambdaIntToInt = (value: int): int => {
+    return value + 1
+}
+
+function lambdaAsParameter(callback: LambdaIntToInt, value: int): int {
+    return callback(value)
+}
+
+function lambdaAsReturn(): LambdaIntToInt {
+    return (value: int): int => {
+        return value * 2
+    }
+}
+
+let lambdaArray: Array<LambdaIntToInt> = [
+    (value: int): int => { return value + 1 },
+    (value: int): int => { return value * 2 }
+]
+
+type LambdaOrNull = LambdaIntToInt | null
+let lambdaUnionValue: LambdaOrNull = lambdaAsVariable
+
+let lambdaFactorResult1: int = lambdaAsParameter(lambdaAsVariable, 1)
+let lambdaFactorResult2: int = lambdaAsReturn()(2)
+let lambdaFactorResult3: int = lambdaArray[0](3)
+
 // ============================================================================
-// 第十八部分：Promise 类型 (异步类型)
+// 第十八部分：keyof 类型和 Utility Types
+// ============================================================================
+
+class KeyofTypeFactor {
+    name: string = ""
+    age: int = 0
+}
+
+let keyofName: keyof KeyofTypeFactor = "name"
+let stringLiteralTypeFactor: "arkts" = "arkts"
+
+interface UtilityIssue {
+    title?: string
+    count: int
+}
+
+type AwaitedString = Awaited<Promise<string>>
+type NonNullableString = NonNullable<string | null | undefined>
+type PartialIssue = Partial<UtilityIssue>
+type RequiredIssue = Required<UtilityIssue>
+type ReadonlyIssue = Readonly<UtilityIssue>
+type RecordDirection = Record<"left" | "right", int>
+type FunctionReturnType = ReturnType<() => int>
+
+let awaitedStringValue: AwaitedString = "done"
+let nonNullableStringValue: NonNullableString = "value"
+let partialIssueValue: PartialIssue = { title: "optional" }
+let requiredIssueValue: RequiredIssue = { title: "required", count: 1 }
+let readonlyIssueValue: ReadonlyIssue = { title: "readonly", count: 2 }
+let recordDirectionValue: RecordDirection = { "left": 1, "right": 2 }
+let returnTypeValue: FunctionReturnType = 3
+
+// ============================================================================
+// 第十九部分：Promise 类型 (异步类型)
 // ============================================================================
 
 /**
@@ -856,7 +968,7 @@ async function callAsync(): Promise<void> {
 }
 
 // ============================================================================
-// 第十九部分：Map 和 Set 类型
+// 第二十部分：Map 和 Set 类型
 // ============================================================================
 
 /**
@@ -897,8 +1009,11 @@ numberSet.add(1)  // 重复值被忽略
  * 12. 类型别名: type
  * 13. 泛型类型: <T>
  * 14. 函数类型: (params) => ReturnType
- * 15. Promise 类型: Promise<T>
- * 16. Map 和 Set 类型: Map<K,V>, Set<T>
+ * 15. 预定义引用类型: Any, Object, Function, Tuple
+ * 16. keyof 类型和字面量类型
+ * 17. Utility Types: Awaited, NonNullable, Partial, Required, Readonly, Record, ReturnType
+ * 18. Promise 类型: Promise<T>
+ * 19. Map 和 Set 类型: Map<K,V>, Set<T>
  *
  * 所有类型都遵循 ArkTS 静态强类型规范，确保类型安全。
  */

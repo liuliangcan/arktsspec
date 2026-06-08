@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set +e
 
-SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Classes/ets_cases"
+SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Classes/ets_cases/StaticMemberInheritance"
 DST="/home/xhl/arkcompiler/test/static_member_ets_cases"
 ROOT="/home/xhl/arkcompiler/test"
 SUMMARY="$DST/static_member_run_summary.tsv"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC=/mnt/d/work/spec/lsl9/ets_cases
+SRC=/mnt/c/Users/Administrator/Desktop/arkts-spec/Expressions/ets_cases/GeneralExpressions
 DST=/home/ubuntu/arkcompiler/lsl9/ets_cases
 RUN_SH=/home/ubuntu/arkcompiler/test/run.sh
 RESULT_ROOT=/home/ubuntu/arkcompiler/lsl9/test_results

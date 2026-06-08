@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="/mnt/d/work/spec/lsl6"
-CASES="$ROOT/ets_cases"
+CASES="$ROOT/ets_cases/Conversions"
 RUN="/home/ubuntu/arkcompiler/test/run.sh"
 TS="$(date +%Y%m%d_%H%M%S)"
 REPORT_DIR="$ROOT/test_report_$TS"

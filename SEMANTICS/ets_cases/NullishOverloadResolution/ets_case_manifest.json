@@ -1,5 +1,5 @@
 {
-  "root": "ets_cases",
+  "root": "ets_cases/NullishOverloadResolution",
   "counts": {
     "compile-pass": 6,
     "compile-fail": 2,

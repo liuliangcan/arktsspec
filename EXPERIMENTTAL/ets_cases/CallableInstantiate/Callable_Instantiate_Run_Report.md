@@ -2,7 +2,7 @@
 
 ## 验证环境
 
-- 用例目录：`EXPERIMENTTAL/ets_cases`
+- 用例目录：`EXPERIMENTTAL/ets_cases/CallableInstantiate`
 - WSL 拷贝目录：`/home/xhl/arkcompiler/test/callable_ets_cases`
 - 执行脚本：`EXPERIMENTTAL/run_callable_cases_wsl.sh`
 - 汇总文件：`/home/xhl/arkcompiler/test/callable_ets_cases/callable_run_summary.tsv`

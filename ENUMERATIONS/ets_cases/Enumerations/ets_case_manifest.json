@@ -1,5 +1,5 @@
 {
-  "root": "ets_cases",
+  "root": "ets_cases/Enumerations",
   "counts": {
     "compile-pass": 31,
     "compile-fail": 39,

@@ -1,5 +1,5 @@
 ﻿{
-    "root":  "ets_cases",
+    "root":  "ets_cases/GeneralExpressions",
     "groups":  {
                    "runtime":  [
                                    "runtime/EXPR_RT_001_array_out_of_bounds.ets",

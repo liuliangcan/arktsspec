@@ -28,7 +28,16 @@
 
 ## 类型分类
 
-ArkTS 类型系统分为以下几类：
+本文件中的“类型全集”不只表示 `spec/types.md` 中的类型语法项，也表示后续测试中可以作为“类型因子”的静态类型来源。也就是说，除了 `number`、`class`、`interface` 这类显式类型声明，lambda 表达式、函数声明、对象字面量上下文、`new C()` 创建的实例、import/declare 引入的实体，也都应抽象为可组合测试因子。
+
+ArkTS 类型因子可按两层理解：
+
+| 层级 | 含义 | 示例 |
+|------|------|------|
+| **类型语法因子** | 可以直接写在类型注解、类型别名、泛型实参等位置的类型 | `int`, `Object`, `T[]`, `[number, string]`, `(p: int) => string`, `T \| U`, `keyof C` |
+| **类型来源因子** | 表达式、声明或导入实体经过静态类型分析后得到的类型，可作为赋值、参数、返回值、field、泛型推断等组合因子 | lambda 表达式、函数声明、方法引用、对象字面量、类实例、枚举成员、import/declare 类型 |
+
+### 类型语法因子
 
 | 分类 | 说明 | 示例 |
 |------|------|------|
@@ -36,15 +45,33 @@ ArkTS 类型系统分为以下几类：
 | **布尔类型** | 布尔值 | `boolean` |
 | **字符串类型** | 文本数据 | `string` |
 | **字符类型** | 单个字符（实验性） | `char` |
-| **特殊类型** | 具有特殊用途的类型 | `void`, `null`, `undefined`, `never` |
+| **特殊类型** | 具有特殊用途的类型 | `Any`, `Object`, `Function`, `Tuple`, `void`, `null`, `undefined`, `never` |
 | **数组类型** | 集合类型 | `Array<T>`, `FixedArray<T>`, `readonly T[]`, 元组 |
-| **复合类型** | 由其他类型组合而成 | `T \| U`, `T & U` |
+| **复合类型** | 由其他类型组合而成 | `T \| U`, `[T1, T2]`, 函数类型, `keyof T` |
 | **用户定义类型** | 开发者自定义的类型 | `class`, `interface`, `enum`, `type` |
-| **泛型类型** | 参数化类型 | `<T>` |
+| **泛型/工具类型** | 参数化类型与规范内置 utility types | `<T>`, `NonNullable<T>`, `Partial<T>`, `Required<T>`, `Readonly<T>`, `Record<K,V>`, `ReturnType<T>`, `Awaited<T>` |
+
+### 类型来源因子
+
+| 来源 | 抽象出的类型因子 | 示例 |
+|------|------------------|------|
+| **lambda 表达式** | 函数类型实例 | `let f: (x: int) => int = (x: int): int => x + 1` |
+| **函数声明** | 函数类型 / `Function` 超接口 | `function f(x: int): int { return x }` |
+| **方法声明/方法引用** | 方法签名对应的调用类型 | `obj.method(p)`、`this.method` |
+| **构造调用** | 类实例类型 | `let c: C = new C()` |
+| **对象字面量** | 目标 class/interface/Record 类型 | `let p: I = { name: "a" }` |
+| **数组/tuple 字面量** | `Array<T>`、`FixedArray<T>`、tuple 类型 | `[1, 2]`、`[1, "a"]` |
+| **枚举成员** | enum 类型或 enum 基础值上下文 | `let e: E = E.A` |
+| **泛型实例化** | 类型参数替换后的实例类型 | `Box<int>`、`Array<string>` |
+| **utility type 实例化** | utility 构造出的派生类型 | `Readonly<I>`、`Record<"a" \| "b", int>` |
+| **import/declare 实体** | 外部声明的 class/interface/type/enum/function 类型 | `import { I } from "./declare.d.ets"` |
+| **smart cast / instanceof / nullish check** | 控制流窄化后的 smart type | `if (x instanceof C) { x.method() }` |
 
 ⚠️ **重要：ArkTS 不支持的类型**
-- `any` - 不支持，必须使用具体类型
+- `any` - TypeScript 小写 `any` 不支持；ArkTS 支持的是大写预定义类型 `Any`
 - `unknown` - 不支持，必须使用具体类型
+- `T & U` - 交叉类型不支持，使用接口继承替代
+- `{ name: string }` - 内联对象类型声明不支持，使用 `interface` 或 `class` 显式声明
 
 ---
 
@@ -60,7 +87,7 @@ ArkTS 类型系统分为以下几类：
 | `long` | 64 位有符号整数 | 64 bits | -9,223,372,036,854,775,808 到 9,223,372,036,854,775,807 (-2^63 到 2^63-1) | `let l: long = 9000000000n` |
 | `float` | 32 位 IEEE 754 浮点数 | 32 bits | 约 ±3.4 × 10^38 | `let f: float = 3.14f` |
 | `double` | 64 位 IEEE 754 浮点数 | 64 bits | 约 ±1.8 × 10^308 | `let d: double = 3.14159` |
-| `number` | `double` 的类型别名 | 64 bits | 同 `double` | `let n: number = 3.14` |
+| `number` | 预定义数值类型，作为独立类型因子覆盖 | 64 bits | 按规范数值体系处理 | `let n: number = 3.14` |
 | `bigint` | 任意精度整数 | 无限制 | 无限制 | `let big: bigint = 9007199254740993n` |
 
 ### 数值类型特点
@@ -257,9 +284,9 @@ function assertNever(value: never): never {
 
 ---
 
-### ⚠️ 不支持的类型：any 和 unknown
+### ⚠️ 不支持的 TypeScript 类型：any 和 unknown
 
-**ArkTS 不支持 `any` 和 `unknown` 类型**，以下代码会导致编译错误：
+**ArkTS 不支持 TypeScript 小写 `any` 和 `unknown` 类型**，以下代码会导致编译错误：
 
 ```typescript
 // ❌ 错误：any 不支持
@@ -269,12 +296,16 @@ let anyValue: any = 42
 let unknownValue: unknown = 42
 ```
 
-必须使用具体类型替代：
+必须使用具体类型替代；如果确实需要表达“所有类型的超类型”，使用 ArkTS 预定义大写 `Any`，但 `Any` 没有字段和方法，不能按 TypeScript `any` 使用。
 
 ```typescript
 // ✅ 正确：使用具体类型
 let value: number = 42
 let text: string = "hello"
+
+// ✅ 正确：ArkTS 预定义大写 Any
+let anyLikeTop: Any = 42
+let anyLikeNull: Any = null
 ```
 
 ---
@@ -494,11 +525,20 @@ type U = string | string     // 归一化为: string
 
 ---
 
-### 交集类型 (Intersection Types)
+### 不支持：交叉类型 (Intersection Types)
 
-使用 `&` 组合多个类型
+ArkTS 静态不支持使用 `&` 组合多个类型。应使用接口继承、类继承或显式接口声明替代。
+
+WSL 环境实测命令：`es2panda --extension=ets --opt-level=2 intersection_type_probe.ets`
+
+实际报错：
+
+```text
+Syntax error ESY145527: Intersection types are not supported, use inheritance instead!
+```
 
 ```typescript
+// ❌ 编译失败：ArkTS 不支持交叉类型
 type Named = {
   name: string
 }
@@ -524,6 +564,59 @@ interface HasName {
 }
 
 type WithIdAndName = HasId & HasName
+```
+
+推荐改写：
+
+```typescript
+interface Named {
+  name: string
+}
+
+interface Aged {
+  age: number
+}
+
+interface Person extends Named, Aged {
+}
+
+let person: Person = {
+  name: "Alice",
+  age: 30
+}
+```
+
+### 不支持：内联对象类型声明
+
+ArkTS 静态不支持使用对象字面量形式在原地声明类型，例如 `type Named = { name: string }`。应使用 `interface` 或 `class` 显式声明类型。
+
+WSL 环境实测命令：`es2panda --extension=ets --opt-level=2 inline_object_type_probe.ets`
+
+实际报错：
+
+```text
+Syntax error ESY177354: Using object literals to declare types in place is not supported. Please declare types and interfaces explicitly!
+```
+
+```typescript
+// ❌ 编译失败：ArkTS 不支持内联对象类型声明
+type Named = { name: string }
+
+let named: Named = {
+  name: "Alice"
+}
+```
+
+推荐改写：
+
+```typescript
+interface Named {
+  name: string
+}
+
+let named: Named = {
+  name: "Alice"
+}
 ```
 
 ---
@@ -775,15 +868,18 @@ let obj: MyClass | null   // 初始化为 null
 | **函数** | 函数类型, `void`, `never` |
 | **集合** | `Array<T>`, `FixedArray<T>`, `Map<K,V>`, `Set<T>` |
 | **结构** | `class`, `interface`, `enum`, `type` |
-| **组合** | `T \| U`, `T & U`, `[T1, T2, ...]` |
-| **特殊** | `any`, `unknown` |
+| **组合** | `T \| U`, `[T1, T2, ...]`, `readonly [T1, T2]`, `keyof T`, 函数类型 |
+| **预定义引用/顶层** | `Any`, `Object`, `Function`, `Tuple` |
+| **工具类型** | `Awaited<T>`, `NonNullable<T>`, `Partial<T>`, `Required<T>`, `Readonly<T>`, `Record<K,V>`, `ReturnType<T>` |
+| **不支持** | `any`, `unknown`, `T & U`, `{ field: T }` 内联对象类型声明 |
 
 ### 按状态分类
 
 | 状态 | 类型 |
 |------|------|
-| **稳定** | `byte`, `short`, `int`, `long`, `float`, `double`, `number`, `bigint`, `boolean`, `string`, `void`, `null`, `undefined`, `never`, `any`, `unknown`, `Array<T>`, `Map<K,V>`, `Set<T>`, `Date`, `Promise<T>` |
+| **稳定** | `byte`, `short`, `int`, `long`, `float`, `double`, `number`, `bigint`, `boolean`, `string`, `Any`, `Object`, `Function`, `Tuple`, `void`, `null`, `undefined`, `never`, `Array<T>`, `Map<K,V>`, `Set<T>`, `Date`, `Promise<T>` |
 | **实验性** | `char`, `FixedArray<T>` |
+| **不支持** | TypeScript 小写 `any`, `unknown`, 交叉类型 `T & U`, 内联对象类型声明 `{ field: T }` |
 
 ---
 
@@ -799,7 +895,8 @@ let obj: MyClass | null   // 初始化为 null
 
 - 所有变量必须有明确的类型
 - 类型推断必须能确定具体类型
-- 禁止使用 `any`（除非特殊情况）
+- 禁止使用 TypeScript 小写 `any` 和 `unknown`
+- 如果需要表示所有类型的超类型，使用 ArkTS 预定义大写 `Any`，但 `Any` 没有字段和方法
 
 ### 3. 字符类型特殊语法
 
@@ -821,32 +918,22 @@ let obj: MyClass | null   // 初始化为 null
 
 ## 完整类型层次图
 
-```
-any (顶层类型)
-├── unknown
-│   ├── Object
-│   │   ├── class
-│   │   ├── interface
-│   │   ├── Array<T>
-│   │   ├── Map<K,V>
-│   │   ├── Set<T>
-│   │   ├── Date
-│   │   ├── Promise<T>
-│   │   └── char (实验性)
-│   └── string
-├── number
-│   ├── double
-│   │   └── float
-│   └── bigint
-│       ├── long
-│       ├── int
-│       ├── short
-│       └── byte
-├── boolean
-├── void
+```text
+Any (预定义 nullish 超类型)
+├── Object
+│   ├── class / interface / enum 实例相关类型
+│   ├── Array<T> / FixedArray<T>
+│   ├── Tuple / [T1, T2] / readonly [T1, T2]
+│   ├── Function / (params) => ReturnType
+│   ├── Map<K,V> / Set<T> / Date / Promise<T>
+│   └── string / char / bigint / boolean 等 Object 子类型
 ├── null
 ├── undefined
-└── never (底层类型)
+└── 其他值类型和用户定义类型
+
+never 是底层类型。
+
+注意：TypeScript 小写 any 和 unknown 不是 ArkTS 静态类型全集正向因子。
 ```
 
 ---

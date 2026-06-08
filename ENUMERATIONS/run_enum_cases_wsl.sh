@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set +e
 
-SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/ENUMERATIONS/ets_cases"
+SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/ENUMERATIONS/ets_cases/Enumerations"
 DST="/home/xhl/arkcompiler/test/enum_ets_cases"
 ROOT="/home/xhl/arkcompiler/test"
 SUMMARY="$DST/enum_run_summary.tsv"

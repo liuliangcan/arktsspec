@@ -1,5 +1,5 @@
 {
-  "root": "ets_cases",
+  "root": "ets_cases/CallableInstantiate",
   "counts": {
     "compile-pass": 11,
     "compile-fail": 13,

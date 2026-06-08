@@ -1,13 +1,12 @@
 # Classes ETS Cases
 
-Class feature cases are grouped by expected behavior:
+Class feature cases are grouped by spec subsection so that each requirement keeps its cases, test design, mindmap, and run report together.
 
-- `compile-pass/`: cases expected to compile and run successfully.
-- `compile-fail/`: cases expected to fail compilation.
-- `runtime/`: cases focused on runtime output.
-- `OverrideFields/`: cases for ArkTS override field rules, including same-type same-modifier constraints, explicit initialization, accessor conflicts, and runtime reference consistency.
+## Subsections
 
-Current supplemental coverage focuses on static member inheritance cutoff:
-static fields, static methods, and static accessors declared in a superclass are
-not inherited by subclasses. Subclasses must use the superclass name explicitly,
-or declare their own static member.
+- `StaticMemberInheritance/`: static member inheritance cutoff cases. Contains `compile-pass/`, `compile-fail/`, `runtime/`, manifest, test design, mindmap, and run report.
+- `OverrideFields/`: override field rule cases. Contains `compile-pass/`, `compile-fail/`, `runtime/`, README, mindmap, and run report.
+
+## Issue Reports
+
+- `Field_Override_Interface_Property_Issue_Report.md`: issue report for field override and interface property behavior.

@@ -2,7 +2,7 @@
 
 ## 验证环境
 
-- 用例目录：`Classes/ets_cases`
+- 用例目录：`Classes/ets_cases/StaticMemberInheritance`
 - WSL 拷贝目录：`/home/xhl/arkcompiler/test/static_member_ets_cases`
 - 执行脚本：`Classes/run_static_member_cases_wsl.sh`
 - 汇总文件：`/home/xhl/arkcompiler/test/static_member_ets_cases/static_member_run_summary.tsv`

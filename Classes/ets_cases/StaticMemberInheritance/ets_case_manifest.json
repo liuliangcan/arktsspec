@@ -1,5 +1,5 @@
 {
-  "root": "ets_cases",
+  "root": "ets_cases/StaticMemberInheritance",
   "counts": {
     "compile-pass": 8,
     "compile-fail": 9,

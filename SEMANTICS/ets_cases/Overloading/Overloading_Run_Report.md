@@ -1,56 +1,62 @@
-# ArkTS重载用例验证报告
+# ArkTS Overloading 用例验证报告
 
 ## 验证环境
 
-- WSL目录：`/home/xhl/arkcompiler/test/overloading_cases`
+- WSL 目录：`/home/xhl/arkcompiler/test/overloading_cases`
 - 编译器：`/home/xhl/arkcompiler/runtime_core/static_core/out/bin/es2panda`
+- 运行脚本：`/home/xhl/arkcompiler/test/run.sh`
 - 编译参数：`--opt-level=2 --extension=ets`
+- 本地验证路径：`/mnt/c/Users/Administrator/Desktop/arkts-spec/SEMANTICS/ets_cases/Overloading`
 
 ## 正向用例
 
-`compile-pass` 目录下 17 个 `.ets/.d.ets` 文件均编译通过。
+`compile-pass` 目录当前共 29 个 `.ets/.d.ets` 文件。
 
-本次补充并验证通过的正向用例：
+本轮新增的“主流静态语言预期”对照用例：
 
-- `OVERLOAD_PASS_013_different_arity_not_equivalent.ets`
-- `OVERLOAD_PASS_014_explicit_equivalent_signatures_allowed.ets`
-- `OVERLOAD_PASS_015_generic_plain_equivalent_textual_order.ets`
-- `OVERLOAD_PASS_016_generic_class_method_equivalent_textual_order.ets`
+- `OVERLOAD_PASS_026_declared_receiver_type_top_level.ets`：顶层语句中 `let b: Base = d` 后调用 `b.pick(int)`，按 receiver 声明类型 `Base` 形成 overload set，预期返回 `base-number`。WSL 编译运行通过。
+- `OVERLOAD_PASS_027_declared_receiver_type_function_body.ets`：函数体中同样 `let base: Base = derived` 后调用 `base.pick(int)`，按主流静态语言预期应返回 `base-number`。WSL 编译通过但运行失败，实际返回 `derived-int`，已在用例和本报告中标记 `KNOWN_ISSUE`。
 
-## 负向用例结果
+此前已验证通过的正向覆盖包括：
 
-以下负向用例已按 WSL 实际错误信息回填 `@expect-error`：
+- 基本函数、方法、构造器重载。
+- 显式 overload list 顺序、文本位置不影响 overload set 顺序。
+- generic 与 non-generic 等价时按文本顺序选择。
+- overload set warning，不可达分支输出 `W2323`。
+- 接口继承顺序、接口 override 去重。
+- 类实例方法当前类/父类/接口顺序、direct supertypes。
+- receiver function、overload + override、`super/static` 调用分派。
 
-- `OVERLOAD_FAIL_001_no_matching_function.ets`：`ESE0127 No matching call signature for overloadFail001Value(Boolean)`
-- `OVERLOAD_FAIL_002_overload_equivalent_return_ignored.ets`：`ESE0131 Function overloadFail002Value with this assembly signature already declared.`
-- `OVERLOAD_FAIL_003_return_type_not_used_for_resolution.ets`：`ESE0318 Type 'String' cannot be assigned to type 'Int'`
-- `OVERLOAD_FAIL_004_explicit_overload_missing_identifier.ets`：`ESE0143 Unresolved reference overloadFail004Missing`
-- `OVERLOAD_FAIL_005_explicit_overload_non_function.ets`：`ESE0384 overloaded name must refer to an accessible method.`
-- `OVERLOAD_FAIL_006_explicit_overload_implicit_name.ets`：`ESE0389 The overloaded name 'overloadFail006Value' can't refer to a function with overload signatures.`
-- `OVERLOAD_FAIL_007_overload_name_same_as_function_not_listed.ets`：`ESE0397 Method with the same name as overload declaration 'overloadFail007Call', overloadlist must list this medhod.`
-- `OVERLOAD_FAIL_008_export_overload_contains_unexported.ets`：`ESE0456 The overload function must be exported along because the overload alias is exported.`
-- `OVERLOAD_FAIL_009_public_overload_contains_protected.ets`：`ESE0386 Access modifier mismatch`
-- `OVERLOAD_FAIL_010_static_overload_non_static_method.ets`：`ESE0387 Overload alias and overloaded method name must have exactly the same modifiers (static, async).`
-- `OVERLOAD_FAIL_011_non_static_overload_static_method.ets`：`ESE0387 Overload alias and overloaded method name must have exactly the same modifiers (static, async).`
-- `OVERLOAD_FAIL_012_class_overload_missing_method.ets`：`ESE0384 overloaded name must refer to an accessible method.`
-- `OVERLOAD_FAIL_013_class_overload_implicit_method_name.ets`：`ESE0389 The overloaded name 'read' can't refer to a function with overload signatures.`
-- `OVERLOAD_FAIL_014_class_overload_same_name_method_not_listed.ets`：`ESE0397 Method with the same name as overload declaration 'read', overloadlist must list this medhod.`
-- `OVERLOAD_FAIL_015_constructor_no_matching.ets`：`ESE0127 No matching construct signature`
-- `OVERLOAD_FAIL_016_ambient_missing_overload_target.d.ets`：`ESE0143 Unresolved reference overloadFail016Missing`
-- `OVERLOAD_FAIL_017_union_common_member_overloaded.ets`：`ESE0391 Overload declaration cannot be called by union.`
-- `OVERLOAD_FAIL_018_receiver_overload_method_call.ets`：`ESE0087 Property 'overloadFail018Call' does not exist on type 'OverloadFail018Receiver'`
-- `OVERLOAD_FAIL_019_function_type_parameters_erased_equivalent.ets`：`ESE0131 Function overloadFail019Value with this assembly signature already declared.`
-- `OVERLOAD_FAIL_020_tuple_same_arity_erased_equivalent.ets`：`ESE0131 Function overloadFail020Value with this assembly signature already declared.`
-- `OVERLOAD_FAIL_021_method_array_type_args_erased_equivalent.ets`：`ESE0131 Function read with this assembly signature already declared.`
-- `OVERLOAD_FAIL_022_static_method_array_type_args_erased_equivalent.ets`：`ESE0131 Function read with this assembly signature already declared.`
-- `OVERLOAD_FAIL_023_constructor_array_type_args_erased_equivalent.ets`：`ESE0131 Function constructor with this assembly signature already declared.`
+## 负向用例
+
+`compile-fail` 目录当前共 27 个 `.ets/.d.ets` 文件。
+
+已覆盖：
+
+- 无匹配函数/构造器签名。
+- 非泛型隐式 overload-equivalent 重复签名。
+- 返回类型不参与 overload-equivalence 和 overload resolution。
+- `Array<T>`、function type、tuple、constructor 参数的 effective signature type 擦除等价。
+- explicit overload 引用不存在实体、非函数实体、隐式重载名、未列出同名函数/方法、访问修饰符不匹配、static/非 static 修饰符不匹配。
+- `main` 禁止重载：`ESE0373 Main overload is not enabled`。
+- union common member 中成员为 overload 时访问报错。
+- receiver explicit overload 不能使用 method-call 语法调用。
+- receiver function 与 public 实例方法同名冲突：`ESE0081`。
 
 ## KNOWN_ISSUE
 
-以下用例按 ArkTS 静态规范应编译失败，但当前 WSL 编译通过，已在用例中以 `KNOWN_ISSUE` 标记：
+以下用例按设计预期应失败或通过，但当前 ArkTS 实际行为与预期不一致，已标记待反馈：
 
-- `OVERLOAD_FAIL_024_ambient_function_array_type_args_erased_equivalent.d.ets`：规范说明 ambient overload function declaration 与普通显式 overload 语法和语义一致，`Array<string>` 与 `Array<int>` 的 effective signature type 等价时应报重复签名错误；当前编译器只输出 `W0022 Function overloadFail024Value with this assembly signature already declared.`，退出码为 0。
+- `OVERLOAD_FAIL_026_static_method_not_inherited_for_overload.ets`：按规范 class static method overload set 只考虑当前类直接定义的 static 方法；当前编译器对 `OverloadFail026Derived.select(26)` 回退解析到父类 static 方法，编译通过。
+- `OVERLOAD_PASS_027_declared_receiver_type_function_body.ets`：按主流静态语言预期，函数体内 `let base: Base = derived` 后 `base.pick(27)` 应按 `Base` overload set 选择 `pickNumber(number)` 并返回 `base-number`；当前 ArkTS 实际选择 `Derived` overload set 中的 `pickInt(int)`，返回 `derived-int`，运行断言失败。
+
+## Java/Swift 对照
+
+此前已将同类场景转为 Java 和 Swift 源码：
+
+- Java 实际运行结果：顶层风格和函数体风格均输出 `derived-int`、`base-number`。
+- Swift 源码已生成，但当前环境无 Swift 编译器，未实际运行；按 Swift 静态重载解析预期也应为 `derived-int`、`base-number`。
 
 ## 结论
 
-本轮新增重载专项中，正向用例全部编译通过；普通函数、函数类型参数、tuple、实例方法、静态方法、构造器的 overload-equivalent 负向用例均按规范失败。ambient function 等价签名当前仅产生 warning 并编译通过，已标记 `KNOWN_ISSUE`。
+按“不考虑 smart cast、采用主流静态语言 receiver 声明类型决定 overload set”的测试口径，顶层语句场景当前符合预期，函数体场景当前不符合预期。该差异已通过 `OVERLOAD_PASS_026_declared_receiver_type_top_level.ets` 与 `OVERLOAD_PASS_027_declared_receiver_type_function_body.ets` 成对用例固化。

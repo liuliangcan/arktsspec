@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set +e
 
-SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Generics/Generic_Constraints_5_2_3/ets_cases"
+SRC="/mnt/c/Users/Administrator/Desktop/arkts-spec/Generics/Generic_Constraints_5_2_3/ets_cases/GenericConstraints523"
 DST="/home/xhl/arkcompiler/test/generic_constraints_5_2_3_cases"
 ROOT="/home/xhl/arkcompiler/test"
 SUMMARY="$DST/generic_constraints_5_2_3_summary.tsv"
