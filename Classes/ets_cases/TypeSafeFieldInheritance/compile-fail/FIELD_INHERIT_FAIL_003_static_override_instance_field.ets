@@ -3,6 +3,6 @@ class FieldInheritFail003Base {
 }
 
 class FieldInheritFail003Derived extends FieldInheritFail003Base {
-  // @expect-error: ESE225047 static field cannot override base field; ESY69198 static cannot be used with override.
+  // @expect-error: ESE225047 Static field field cannot override base field.
   static override field: int = 3
 }

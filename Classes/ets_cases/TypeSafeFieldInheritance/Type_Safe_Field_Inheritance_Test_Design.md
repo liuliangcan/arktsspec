@@ -42,6 +42,8 @@ Verify the ArkTS static field inheritance model for class fields, field overridi
 | Generic instance | different generic instantiations are not same field type | mismatch fails |
 | Static field | static fields are not instance fields and cannot be override fields | compile fail |
 | Static/instance name boundary | superclass static and subclass instance same name are separate; same for inverse | compile pass without override |
+| Abstract field | exported abstract class field can be implemented by a concrete subclass and used through a subclass instance | compile pass |
+| Abstract field missing implementation | non-abstract subclass should not omit inherited abstract field implementation | known issue if accepted |
 | Runtime consistency | base, derived, and interface references must observe one field value | runtime pass |
 | Cast consistency | cast between base/derived/interface references must not split field storage | runtime pass |
 
@@ -49,10 +51,11 @@ Verify the ArkTS static field inheritance model for class fields, field overridi
 
 | Group | Count | Detail |
 |---|---:|---|
-| compile-pass | 27 | Positive compile-time and execution cases |
+| compile-pass | 28 | Positive compile-time and execution cases |
 | compile-fail | 33 | Negative compile-time diagnostics with `@expect-error` comments |
 | runtime | 6 | Polymorphic field access and initialization semantics |
-| total | 66 | Full case-to-test-point mapping is maintained in `Type_Safe_Field_Inheritance_Traceability_Matrix.md` |
+| known-issues | 6 | Implementation issue reproductions excluded from stable validation |
+| stable total | 67 | Full case-to-test-point mapping is maintained in `Type_Safe_Field_Inheritance_Traceability_Matrix.md` |
 
 ## Key Bug Guard
 

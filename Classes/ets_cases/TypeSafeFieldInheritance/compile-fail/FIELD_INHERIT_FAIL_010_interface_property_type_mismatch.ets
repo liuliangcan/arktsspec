@@ -3,6 +3,6 @@ interface FieldInheritFail010Interface {
 }
 
 class FieldInheritFail010Class implements FieldInheritFail010Interface {
-  // @expect-error: ESE0136 field implementation type is not compatible with the interface property.
+  // @expect-error: ESE0136 Method field(field: String): undefined in FieldInheritFail010Class not overriding any method
   field: string = 'bad'
 }

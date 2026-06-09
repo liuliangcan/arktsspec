@@ -8,10 +8,11 @@ Validation summary:
 
 | Group | Count | Expected | WSL Result |
 |---|---:|---|---|
-| compile-pass | 27 | compile/run success | 27 matched |
+| compile-pass | 28 | compile/run success | 28 matched |
 | compile-fail | 33 | compile failure | 33 matched |
 | runtime | 6 | compile/run success | 6 matched |
-| Total | 66 | - | 66 matched |
+| stable total | 67 | - | 67 matched |
+| known-issues | 6 | excluded from stable validation | tracked separately |
 
 ## Compile-Pass Cases
 
@@ -44,6 +45,7 @@ Validation summary:
 | `FIELD_INHERIT_PASS_025_normal_overrides_late_init_field.ets` | Normal field overrides late-init same-type field | late-init access behaves as `T` | PASS |
 | `FIELD_INHERIT_PASS_026_static_base_instance_child_same_name.ets` | Superclass static and subclass instance field share name | static members are not inherited as instance members | PASS |
 | `FIELD_INHERIT_PASS_027_instance_base_static_child_same_name.ets` | Superclass instance and subclass static field share name | static and instance member scopes are distinguishable | PASS |
+| `FIELD_INHERIT_PASS_028_export_abstract_field_child_instance.ets` | Exported abstract class abstract field implemented by concrete subclass and used through subclass instance | abstract field implementation and subclass instance access | PASS |
 
 ## Compile-Fail Cases
 
@@ -96,5 +98,11 @@ Validation summary:
 
 ## Known Issues
 
-No implementation mismatch was found in the current WSL validation.
-
+| Case | Test Point | Current Result | Expected/Concern |
+|---|---|---|---|
+| `FIELD_INHERIT_KNOWN_ISSUE_001_generic_concrete_implicit_override_split_storage.ets` | Generic base field override after concrete instantiation | implementation mismatch | overridden field should behave as one field |
+| `FIELD_INHERIT_KNOWN_ISSUE_002_generic_concrete_explicit_override_crash.ets` | Explicit override after generic instantiation | compiler crash | should report/compile deterministically |
+| `FIELD_INHERIT_KNOWN_ISSUE_003_override_field_lambda_pseudo_initialization.ets` | Constructor initialization hidden in lambda | accepted | overridden field should require actually executed initialization |
+| `FIELD_INHERIT_KNOWN_ISSUE_004_override_field_dead_branch_pseudo_initialization.ets` | Constructor initialization hidden in dead branch | accepted | overridden field should require actually executed initialization |
+| `FIELD_INHERIT_KNOWN_ISSUE_005_override_field_after_return_pseudo_initialization.ets` | Constructor initialization after return | accepted | overridden field should require actually executed initialization |
+| `FIELD_INHERIT_KNOWN_ISSUE_006_abstract_field_missing_implementation.ets` | Non-abstract subclass omits inherited abstract field implementation | accepted and reads implicit default value | should be reviewed against abstract class field implementation requirement |

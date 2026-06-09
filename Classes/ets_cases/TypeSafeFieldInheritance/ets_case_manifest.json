@@ -4,7 +4,7 @@
   "groups": {
     "compile-pass": "Positive compile-time cases",
     "compile-fail": "Negative compile-time cases",
-    "runtime": "Runtime semantic cases"
+    "runtime": "Runtime semantic cases",
+    "known-issues": "Implementation issues kept outside stable regression validation"
   }
 }
-

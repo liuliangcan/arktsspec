@@ -17,10 +17,10 @@ Normal regression status for `TypeSafeFieldInheritance`:
 
 | Group | Count | Result |
 |---|---:|---|
-| compile-pass | 27 | PASS |
+| compile-pass | 28 | PASS |
 | compile-fail | 33 | PASS |
 | runtime | 6 | PASS |
-| Total | 66 | PASS |
+| Total | 67 | PASS |
 
 Additional issue reproductions are stored in:
 
@@ -42,6 +42,7 @@ cd /home/xhl/arkcompiler/test
 | `FIELD_INHERIT_KNOWN_ISSUE_003_override_field_lambda_pseudo_initialization.ets` | Compile success, runtime assertion failed: value remains `1` |
 | `FIELD_INHERIT_KNOWN_ISSUE_004_override_field_dead_branch_pseudo_initialization.ets` | Compile success, runtime assertion failed: value remains `1` |
 | `FIELD_INHERIT_KNOWN_ISSUE_005_override_field_after_return_pseudo_initialization.ets` | Compile success with unreachable warning, runtime assertion failed: value remains `1` |
+| `FIELD_INHERIT_KNOWN_ISSUE_006_abstract_field_missing_implementation.ets` | Compile success, runtime reads implicit default value `0` although non-abstract subclass omits inherited abstract field implementation |
 
 ## Issue 1: Generic Base Field Concrete Instantiation Is Not Bound As Override
 
@@ -266,3 +267,44 @@ must not be skipped for a valid override.
 - overridden field assignment inside lambda;
 - overridden field assignment inside `if (false)`;
 - overridden field assignment after `return`.
+
+## Issue 4: Non-Abstract Subclass Can Omit Abstract Field Implementation
+
+### Reproduction Case
+
+`known-issues/FIELD_INHERIT_KNOWN_ISSUE_006_abstract_field_missing_implementation.ets`
+
+```ts
+export abstract class FieldInheritKnownIssue006Base {
+  abstract field: int
+}
+
+class FieldInheritKnownIssue006Child extends FieldInheritKnownIssue006Base {
+}
+
+function main(): void {
+  let child: FieldInheritKnownIssue006Child = new FieldInheritKnownIssue006Child()
+  arktest.assertEQ(child.field, 0)
+}
+```
+
+### Expected
+
+The non-abstract subclass should explicitly implement the inherited abstract field, or the compiler should reject the class.
+
+### Actual
+
+WSL validation:
+
+```text
+compile success
+runtime success, child.field reads implicit default value 0
+```
+
+### Spec Basis / Concern
+
+`classes.md / Abstract Classes` describes abstract classes as blueprints that define common fields and methods that subclasses must implement. Current implementation accepts the missing field implementation and materializes an implicit default field value instead.
+
+### Suggested Fix Direction
+
+Add an abstract-field implementation check for non-abstract subclasses, similar to inherited abstract method checks, or clarify the spec if `abstract field` is intended to behave differently from abstract methods.

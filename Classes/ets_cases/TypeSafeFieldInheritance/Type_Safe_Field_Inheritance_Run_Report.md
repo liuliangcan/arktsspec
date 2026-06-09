@@ -2,7 +2,7 @@
 
 ## Environment
 
-- Date: 2026-06-08
+- Date: 2026-06-09
 - Windows source: `C:\Users\Administrator\Desktop\arkts-spec\Classes\ets_cases\TypeSafeFieldInheritance`
 - WSL target: `/home/xhl/arkcompiler/test/type_safe_field_inheritance_cases`
 - Runner: `/home/xhl/arkcompiler/test/run.sh`
@@ -13,12 +13,12 @@
 
 | Group | Total | Expected | Actual | Match |
 |---|---:|---|---|---:|
-| compile-pass | 27 | success | success | 27 |
+| compile-pass | 28 | success | success | 28 |
 | compile-fail | 33 | failure | failure | 33 |
 | runtime | 6 | success | success | 6 |
-| Total | 66 | - | - | 66 |
+| Total | 67 | - | - | 67 |
 
-Result: all cases matched expectations. No `KNOWN_ISSUE` was found in this validation round.
+Result: all stable cases matched expectations. `known-issues/` cases are excluded from the stable regression summary and tracked separately.
 
 ## Runtime Guard Results
 
@@ -81,4 +81,4 @@ The following boundary cases were initially considered negative, but WSL validat
 
 The generated cases cover the type-safe field inheritance model across direct inheritance, explicit and implicit field override, interface property implementation, readonly/getter-only/setter-only/optional interface properties, generic substitution, optional and union exact type matching, nullish/literal/array/tuple/generic-instance exact type boundaries, accessor conflicts, readonly constraints, static and instance name boundaries, late-init field boundaries, multilevel inheritance, cast-based access, and polymorphic read/write consistency.
 
-All 66 cases matched the current expected results in WSL validation.
+All 67 stable cases matched the current expected results in WSL validation. Known issue cases remain outside the stable groups for developer feedback and follow-up validation.

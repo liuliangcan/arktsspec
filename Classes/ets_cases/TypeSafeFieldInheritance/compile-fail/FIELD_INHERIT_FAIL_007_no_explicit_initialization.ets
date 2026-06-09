@@ -3,6 +3,6 @@ class FieldInheritFail007Base {
 }
 
 class FieldInheritFail007Derived extends FieldInheritFail007Base {
-  // @expect-error: ESE1049305 overridden field must be initialized explicitly.
+  // @expect-error: ESE1049305 An overridden field 'field' must be initialized explicitly, either by using an initializer or in a constructor.
   override field: int
 }

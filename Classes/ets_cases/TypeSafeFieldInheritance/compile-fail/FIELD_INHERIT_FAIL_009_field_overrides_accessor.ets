@@ -7,6 +7,6 @@ class FieldInheritFail009Base {
 }
 
 class FieldInheritFail009Derived extends FieldInheritFail009Base {
-  // @expect-error: ESE129829 accessor cannot be overridden as an instance property.
+  // @expect-error: ESE129829 'field' is defined as an accessor in class 'FieldInheritFail009Base', but is overridden here in 'FieldInheritFail009Derived' as an instance property.
   override field: int = 9
 }

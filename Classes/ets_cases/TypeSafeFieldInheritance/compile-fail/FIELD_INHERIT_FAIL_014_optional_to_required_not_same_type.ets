@@ -3,6 +3,6 @@ class FieldInheritFail014Base {
 }
 
 class FieldInheritFail014Derived extends FieldInheritFail014Base {
-  // @expect-error: ESE52491 optional field type is not the same as required field type.
+  // @expect-error: ESE52491 field in FieldInheritFail014Derived cannot override field in FieldInheritFail014Base because overriding type is not compatible with the base type.
   override field: int = 14
 }

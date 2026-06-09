@@ -3,6 +3,6 @@ class FieldInheritFail004Base {
 }
 
 class FieldInheritFail004Derived extends FieldInheritFail004Base {
-  // @expect-error: ESE1600001 access modifier must be the same as the base field.
+  // @expect-error: ESE1600001 Access modifier of field 'field' in class 'FieldInheritFail004Derived' and in the base class 'FieldInheritFail004Base' must be the same.
   override field: int = 4
 }

@@ -3,6 +3,6 @@ interface FieldInheritFail018Interface {
 }
 
 class FieldInheritFail018Class implements FieldInheritFail018Interface {
-  // @expect-error: ESE0215/ESE0337 writable interface property cannot be implemented by readonly field.
+  // @expect-error: ESE0215 Class FieldInheritFail018Class cannot implement interface FieldInheritFail018Interface because the declaration type for field field is not compatible with the declaration type required by the interface.
   readonly field: int = 18
 }

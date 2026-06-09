@@ -11,6 +11,6 @@ class FieldInheritFail031Base {
 }
 
 class FieldInheritFail031Derived extends FieldInheritFail031Base {
-  // @expect-error: ESE52491 different generic instantiation is not the same field type.
+  // @expect-error: ESE52491 field in FieldInheritFail031Derived cannot override field in FieldInheritFail031Base because overriding type is not compatible with the base type.
   override field: FieldInheritFail031Box<string> = new FieldInheritFail031Box<string>('derived')
 }

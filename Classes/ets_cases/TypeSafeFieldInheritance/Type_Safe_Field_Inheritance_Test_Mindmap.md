@@ -46,6 +46,11 @@ TypeSafeFieldInheritance
 |   |-- inherited static access must be explicitly qualified
 |   |-- superclass static and subclass instance same name
 |   |-- superclass instance and subclass static same name
+|-- Abstract Field Boundary
+|   |-- exported abstract class declares abstract field
+|   |-- concrete subclass implements abstract field
+|   |-- subclass instance reads and writes implemented field
+|   |-- missing implementation in non-abstract subclass is tracked as known issue
 |-- Generic Boundary
 |   |-- B<T>.field overridden by D<U> extends B<U>
 |   |-- wrong type parameter rejected

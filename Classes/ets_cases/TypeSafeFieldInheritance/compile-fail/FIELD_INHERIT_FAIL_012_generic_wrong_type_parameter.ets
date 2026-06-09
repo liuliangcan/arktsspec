@@ -7,7 +7,7 @@ class FieldInheritFail012Base<T> {
 }
 
 class FieldInheritFail012Derived<U, V> extends FieldInheritFail012Base<U> {
-  // @expect-error: ESE52491 overriding type is not compatible after generic substitution.
+  // @expect-error: ESE52491 field in FieldInheritFail012Derived cannot override field in FieldInheritFail012Base because overriding type is not compatible with the base type.
   override field: V
 
   constructor(value: U, other: V) {

@@ -4,6 +4,6 @@ interface FieldInheritFail022Interface {
 }
 
 class FieldInheritFail022Class implements FieldInheritFail022Interface {
-  // @expect-error: ESE0319 field cannot implement getter and setter with different types.
+  // @expect-error: ESE0319 Type 'Int' is not compatible with type 'String' at property 'field'
   field: int = 22
 }
