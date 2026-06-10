@@ -1,0 +1,72 @@
+# source binary: SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.abc
+
+.language eTS
+
+.record SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1301, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.main() <static, access.function=public> {
+	movi v1, 0x1
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v1
+	call.acc.short <static> SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005One:(Y), v0, 0x0
+	sta.obj v2
+	lda.str "one"
+	mov.null v3
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v2, v3, v0, 0x1
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v1
+	sta.obj v2
+	lda.str "a"
+	call.acc.short <static> SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005Two:(Y,Y), v2, 0x1
+	sta.obj v2
+	lda.str "two"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v2, v3, v0, 0x1
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v1
+	sta.obj v1
+	lda.str "a"
+	sta.obj v2
+	movi v4, 0x3
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v4
+	call.acc <static> SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005Three:(Y,Y,Y), v1, v2, v0, 0x2
+	sta.obj v0
+	lda.str "three"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v3, v0, 0x1
+	return.void
+}
+
+.function std.core.String SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005One(Y a0) <static, access.function=public> {
+	lda.str "one"
+	return.obj
+}
+
+.function std.core.String SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005Three(Y a0, Y a1, Y a2) <static, access.function=public> {
+	lda.str "three"
+	return.obj
+}
+
+.function std.core.String SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ETSGLOBAL.overloadPass005Two(Y a0, Y a1) <static, access.function=public> {
+	lda.str "two"
+	return.obj
+}
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function void std.core.Int._ctor_(std.core.Int a0, i32 a1) <ctor, external, access.function=public>
+

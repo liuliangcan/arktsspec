@@ -1,0 +1,28 @@
+# source binary: SEM_15_07_016_RT_inferred_return_value.abc
+
+.language eTS
+
+.record SEM_15_07_016_RT_inferred_return_value.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_601, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_07_016_RT_inferred_return_value.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_07_016_RT_inferred_return_value.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function std.core.String SEM_15_07_016_RT_inferred_return_value.ETSGLOBAL.sem_15_07_rt_001_inferred_return_value() <static, access.function=public> {
+	lda.str "PASS"
+	return.obj
+}
+

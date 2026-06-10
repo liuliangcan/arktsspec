@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_027_FAIL_ARCHIVE_static_overload_non_static_method.ets...
+[SEM_15_10_027_FAIL_ARCHIVE_static_overload_non_static_method.ets:19:35] Semantic error ESE0387: Overload alias and overloaded method name must have exactly the same modifiers (static, async).
+[SEM_15_10_027_FAIL_ARCHIVE_static_overload_non_static_method.ets:19:35] Semantic error ESE0145: Property 'readString' must be accessed through 'this'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_027_FAIL_ARCHIVE_static_overload_non_static_method.ets 失败，退出。

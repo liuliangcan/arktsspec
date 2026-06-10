@@ -1,0 +1,25 @@
+# source binary: SEM_15_04_019_PASS_local_smart_assign.abc
+
+.language eTS
+
+.record SEM_15_04_019_PASS_local_smart_assign.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_559, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_04_019_PASS_local_smart_assign.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_04_019_PASS_local_smart_assign.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_04_019_PASS_local_smart_assign.ETSGLOBAL.sem_15_04_pass_023_local_smart_assign() <static, access.function=public> {
+	return.void
+}
+

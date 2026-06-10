@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_08_smart_casts/compile-fail/SEM_15_08_009_FAIL_FUNC_outside_branch.ets...
+[SEM_15_08_009_FAIL_FUNC_outside_branch.ets:10:23] Semantic error ESE0318: Type 'Int' cannot be assigned to type 'String'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_08_smart_casts/compile-fail/SEM_15_08_009_FAIL_FUNC_outside_branch.ets 失败，退出。

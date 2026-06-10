@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_13_static_initialization/compile-fail/SEM_15_13_018_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets...
+[SEM_15_13_018_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets:17:37] Semantic error ESE0087: Property 'onlyDerived' does not exist on type 'SmartBase'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_13_static_initialization/compile-fail/SEM_15_13_018_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets 失败，退出。

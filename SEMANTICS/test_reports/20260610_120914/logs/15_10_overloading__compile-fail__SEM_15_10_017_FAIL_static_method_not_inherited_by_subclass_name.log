@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_017_FAIL_static_method_not_inherited_by_subclass_name.ets...
+[SEM_15_10_017_FAIL_static_method_not_inherited_by_subclass_name.ets:22:31] Semantic error ESE854298: Class static member select must be accessed with the class name Base qualification only.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_017_FAIL_static_method_not_inherited_by_subclass_name.ets 失败，退出。

@@ -1,0 +1,79 @@
+# source binary: SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.abc
+
+.language eTS
+
+.record SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1803, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+	SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived globalDerived <static, access.field=public>
+	SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase globalBase <static, access.field=public>
+	std.core.String globalResult <static, access.field=public>
+}
+
+.record SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase <ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived <ets.extends=SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase, access.record=public> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL._cctor_() <cctor, static> {
+	initobj.short SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived._ctor_:(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived)
+	ststatic.obj SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL.globalDerived
+	ets.nullcheck
+	ststatic.obj SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL.globalBase
+	fmovi.64 v1, 0x4022000000000000
+	call.virt.acc.short SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase.pickNumber:(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase,f64), v1, 0x0
+	ststatic.obj SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL.globalResult
+	return.void
+}
+
+.function void SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL.main() <static, access.function=public> {
+	ldstatic.obj SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ETSGLOBAL.globalResult
+	sta.obj v0
+	lda.obj v0
+	ets.nullcheck
+	lda.str "base-number"
+	mov.null v1
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v1, v0, 0x1
+	return.void
+}
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function void SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase._ctor_(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function std.core.String SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase.pickNumber(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase a0, f64 a1) <access.function=public> {
+	lda.str "base-number"
+	return.obj
+}
+
+.function std.core.String SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase.pickString(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase a0, std.core.String a1) <access.function=public> {
+	lda.str "base-string"
+	return.obj
+}
+
+.function void SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived._ctor_(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived a0) <ctor, access.function=public> {
+	call.short SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase._ctor_:(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverBase), a0
+	return.void
+}
+
+.function std.core.String SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived.pickInt(SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.OverDerived a0, i32 a1) <access.function=public> {
+	lda.str "derived-int"
+	return.obj
+}
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

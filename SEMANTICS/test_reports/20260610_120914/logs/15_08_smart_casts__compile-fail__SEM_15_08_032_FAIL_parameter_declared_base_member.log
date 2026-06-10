@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_08_smart_casts/compile-fail/SEM_15_08_032_FAIL_parameter_declared_base_member.ets...
+[SEM_15_08_032_FAIL_parameter_declared_base_member.ets:16:12] Semantic error ESE0087: Property 'onlyDerived' does not exist on type 'Base'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_08_smart_casts/compile-fail/SEM_15_08_032_FAIL_parameter_declared_base_member.ets 失败，退出。

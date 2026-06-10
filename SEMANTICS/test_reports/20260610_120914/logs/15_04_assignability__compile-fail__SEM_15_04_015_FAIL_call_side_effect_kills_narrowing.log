@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_04_assignability/compile-fail/SEM_15_04_015_FAIL_call_side_effect_kills_narrowing.ets...
+[SEM_15_04_015_FAIL_call_side_effect_kills_narrowing.ets:10:23] Semantic error ESE0318: Type 'Int' cannot be assigned to type 'String'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_04_assignability/compile-fail/SEM_15_04_015_FAIL_call_side_effect_kills_narrowing.ets 失败，退出。

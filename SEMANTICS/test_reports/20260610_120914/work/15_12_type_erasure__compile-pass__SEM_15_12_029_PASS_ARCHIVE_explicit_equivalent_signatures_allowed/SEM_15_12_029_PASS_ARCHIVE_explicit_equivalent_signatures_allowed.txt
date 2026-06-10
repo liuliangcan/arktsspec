@@ -1,0 +1,120 @@
+# source binary: SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.abc
+
+.language eTS
+
+.record SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1827, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Array <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL.main() <static, access.function=public> {
+	movi v0, 0x0
+	movi v1, 0x1
+	newarr v2, v1, std.core.String[]
+	lda.str "ark"
+	sta.obj v3
+	starr.obj v2, v0
+	lenarr v2
+	sta v4
+	call.short <static> std.core.Array.create:(i32,Y), v4, v3
+	sta.obj v3
+	checkcast std.core.Array
+	mov v6, v1
+jump_label_1:
+	lda v6
+	jge v4, jump_label_0
+	lda v6
+	ldarr.obj v2
+	call.virt.acc std.core.Array.$_set:(std.core.Array,i32,Y), v3, v6, v0, 0x2
+	inci v6, 0x1
+	jmp jump_label_1
+jump_label_0:
+	newarr v2, v1, i32[]
+	movi v4, 0xe
+	lda v4
+	starr v2, v0
+	lenarr v2
+	sta v0
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v4
+	call.acc.short <static> std.core.Array.create:(i32,Y), v0, 0x1
+	sta.obj v4
+	checkcast std.core.Array
+jump_label_3:
+	lda v1
+	jge v0, jump_label_2
+	lda v1
+	ldarr v2
+	sta v5
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v5
+	call.virt.acc std.core.Array.$_set:(std.core.Array,i32,Y), v4, v1, v0, 0x2
+	inci v1, 0x1
+	jmp jump_label_3
+jump_label_2:
+	call.short <static> SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL.overloadPass014StringArray:(std.core.Array), v3
+	sta.obj v0
+	lda.str "string:ark"
+	mov.null v1
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v1, v0, 0x1
+	call.short <static> SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL.overloadPass014IntArray:(std.core.Array), v4
+	sta.obj v0
+	lda.str "int:14"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v1, v0, 0x1
+	return.void
+}
+
+.function std.core.String SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL.overloadPass014IntArray(std.core.Array a0) <static, access.function=public> {
+	lda.str "int:"
+	sta.obj v0
+	ldai 0x0
+	call.virt.acc.short std.core.Array.$_get:(std.core.Array,i32), a0, 0x1
+	checkcast.nonnull std.core.Int
+	call.acc.short std.core.Int.toInt:(std.core.Int), v0, 0x0
+	call.acc.short <static> std.core.Int.toString:(i32), v0, 0x0
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), v0, 0x1
+	return.obj
+}
+
+.function std.core.String SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ETSGLOBAL.overloadPass014StringArray(std.core.Array a0) <static, access.function=public> {
+	lda.str "string:"
+	sta.obj v0
+	ldai 0x0
+	call.virt.acc.short std.core.Array.$_get:(std.core.Array,i32), a0, 0x1
+	checkcast.nonnull std.core.String
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), v0, 0x1
+	return.obj
+}
+
+.function std.core.Array std.core.Array.create(i32 a0, Y a1) <external, static, access.function=public>
+
+.function std.core.String std.core.Int.toString(i32 a0) <external, static, access.function=public>
+
+.function std.core.String std.core.StringBuilder.concatStrings(std.core.String a0, std.core.String a1) <external, static, access.function=public>
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function Y std.core.Array.$_get(std.core.Array a0, i32 a1) <native, external, access.function=public>
+
+.function void std.core.Array.$_set(std.core.Array a0, i32 a1, Y a2) <native, external, access.function=public>
+
+.function void std.core.Int._ctor_(std.core.Int a0, i32 a1) <ctor, external, access.function=public>
+
+.function i32 std.core.Int.toInt(std.core.Int a0) <external, access.function=public>
+

@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_02_subtyping/compile-fail/SEM_15_02_025_FAIL_FUNC_return_wrong_direction.ets...
+[SEM_15_02_025_FAIL_FUNC_return_wrong_direction.ets:10:23] Semantic error ESE0318: Type 'Int' cannot be assigned to type 'String'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_02_subtyping/compile-fail/SEM_15_02_025_FAIL_FUNC_return_wrong_direction.ets 失败，退出。

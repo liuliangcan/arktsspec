@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_033_FAIL_ARCHIVE_main_overload_prohibited.ets...
+[SEM_15_10_033_FAIL_ARCHIVE_main_overload_prohibited.ets:12:10] Semantic error ESE0373: Main overload is not enabled
+[SEM_15_10_033_FAIL_ARCHIVE_main_overload_prohibited.ets:12:15] Semantic error ESE0135: Only 'FixedArray<string>' type argument is allowed.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_033_FAIL_ARCHIVE_main_overload_prohibited.ets 失败，退出。

@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_021_FAIL_ARCHIVE_overload_equivalent_return_ignored.ets...
+[SEM_15_12_021_FAIL_ARCHIVE_overload_equivalent_return_ignored.ets:14:1] Semantic error ESE0131: Function overloadFail002Value with this assembly signature already declared.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_021_FAIL_ARCHIVE_overload_equivalent_return_ignored.ets 失败，退出。

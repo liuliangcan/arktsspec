@@ -1,0 +1,108 @@
+# source binary: SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.abc
+
+.language eTS
+
+.record SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1450, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Array <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL.main() <static, access.function=public> {
+	mov.null v0
+	movi v1, 0x0
+	movi v2, 0x1
+	movi v3, 0x2
+	call.short <static> SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL.overloadPass004Two:(i32,i32), v2, v3
+	sta v4
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v4
+	sta.obj v4
+	movi v6, 0x3
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v6
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v4, v0, v0, 0x1
+	newarr v4, v6, std.core.Int[]
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v2
+	starr.obj v4, v1
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v3
+	starr.obj v4, v2
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v6
+	starr.obj v4, v3
+	lenarr v4
+	sta v2
+	call.short <static> std.core.Array.create:(i32,Y), v2, v0
+	sta.obj v3
+jump_label_1:
+	lda v1
+	jge v2, jump_label_0
+	lda v1
+	ldarr.obj v4
+	call.acc.short std.core.Int.toInt:(std.core.Int), v0, 0x0
+	sta v6
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v6
+	call.virt.acc std.core.Array.$_set:(std.core.Array,i32,Y), v3, v1, v0, 0x2
+	inci v1, 0x1
+	jmp jump_label_1
+jump_label_0:
+	call.short <static> SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL.overloadPass004Many:(std.core.Array), v3
+	sta v1
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v1
+	sta.obj v1
+	movi v2, 0x6
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v2
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v1, v0, v0, 0x1
+	return.void
+}
+
+.function i32 SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL.overloadPass004Many(std.core.Array a0) <varargs, static, access.function=public> {
+	movi v0, 0x0
+	mov v1, v0
+jump_label_1:
+	call.virt.short std.core.Array.%%get-length:(std.core.Array), a0
+	jle v1, jump_label_0
+	call.virt.short std.core.Array.$_get:(std.core.Array,i32), a0, v1
+	checkcast.nonnull std.core.Int
+	call.acc.short std.core.Int.toInt:(std.core.Int), v0, 0x0
+	add2v v0, v0
+	inci v1, 0x1
+	jmp jump_label_1
+jump_label_0:
+	lda v0
+	return
+}
+
+.function i32 SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ETSGLOBAL.overloadPass004Two(i32 a0, i32 a1) <static, access.function=public> {
+	add a1, a0
+	return
+}
+
+.function std.core.Array std.core.Array.create(i32 a0, Y a1) <external, static, access.function=public>
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function Y std.core.Array.$_get(std.core.Array a0, i32 a1) <native, external, access.function=public>
+
+.function void std.core.Array.$_set(std.core.Array a0, i32 a1, Y a2) <native, external, access.function=public>
+
+.function i32 std.core.Array.%%get-length(std.core.Array a0) <external, access.function=public>
+
+.function void std.core.Int._ctor_(std.core.Int a0, i32 a1) <ctor, external, access.function=public>
+
+.function i32 std.core.Int.toInt(std.core.Int a0) <external, access.function=public>
+

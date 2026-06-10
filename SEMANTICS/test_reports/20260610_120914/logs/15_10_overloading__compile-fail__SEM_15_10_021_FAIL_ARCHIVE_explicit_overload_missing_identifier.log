@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_021_FAIL_ARCHIVE_explicit_overload_missing_identifier.ets...
+[SEM_15_10_021_FAIL_ARCHIVE_explicit_overload_missing_identifier.ets:14:54] Semantic error ESE0143: Unresolved reference overloadFail004Missing
+[SEM_15_10_021_FAIL_ARCHIVE_explicit_overload_missing_identifier.ets:14:54] Semantic error ESE0384: overloaded name must refer to an accessible method.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_021_FAIL_ARCHIVE_explicit_overload_missing_identifier.ets 失败，退出。

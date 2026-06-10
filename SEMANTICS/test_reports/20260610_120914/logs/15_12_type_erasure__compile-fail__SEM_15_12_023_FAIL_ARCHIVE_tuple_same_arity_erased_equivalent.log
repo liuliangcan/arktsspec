@@ -1,0 +1,5 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets...
+[SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets:10:10] Warning W670214: This cast can be excessive because it always succeeds
+[SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets:14:1] Semantic error ESE0131: Function overloadFail020Value with this assembly signature already declared.
+[SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets:15:10] Warning W670214: This cast can be excessive because it always succeeds
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets 失败，退出。

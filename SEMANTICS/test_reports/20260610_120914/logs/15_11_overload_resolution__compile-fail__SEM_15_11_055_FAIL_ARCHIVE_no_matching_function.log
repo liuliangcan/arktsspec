@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_055_FAIL_ARCHIVE_no_matching_function.ets...
+[SEM_15_11_055_FAIL_ARCHIVE_no_matching_function.ets:18:34] Semantic error ESE0127: No matching call signature for overloadFail001Value(Boolean)
+[SEM_15_11_055_FAIL_ARCHIVE_no_matching_function.ets:18:55] Semantic error ESE0046: Type 'Boolean' is not compatible with type 'String' at index 1
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_055_FAIL_ARCHIVE_no_matching_function.ets 失败，退出。

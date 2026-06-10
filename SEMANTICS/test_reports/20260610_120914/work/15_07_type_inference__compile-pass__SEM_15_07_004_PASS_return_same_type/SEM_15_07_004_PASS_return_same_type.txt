@@ -1,0 +1,25 @@
+# source binary: SEM_15_07_004_PASS_return_same_type.abc
+
+.language eTS
+
+.record SEM_15_07_004_PASS_return_same_type.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_553, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_07_004_PASS_return_same_type.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_07_004_PASS_return_same_type.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_07_004_PASS_return_same_type.ETSGLOBAL.sem_15_07_pass_004_return_same_type() <static, access.function=public> {
+	return.void
+}
+

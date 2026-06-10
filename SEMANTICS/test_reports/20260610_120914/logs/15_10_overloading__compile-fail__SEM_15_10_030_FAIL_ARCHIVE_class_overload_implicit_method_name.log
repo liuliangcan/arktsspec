@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_030_FAIL_ARCHIVE_class_overload_implicit_method_name.ets...
+[SEM_15_10_030_FAIL_ARCHIVE_class_overload_implicit_method_name.ets:23:19] Semantic error ESE0389: The overloaded name 'read' can't refer to a function with overload signatures.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_030_FAIL_ARCHIVE_class_overload_implicit_method_name.ets 失败，退出。

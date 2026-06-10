@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_059_FAIL_ARCHIVE_receiver_overload_method_call.ets...
+[SEM_15_11_059_FAIL_ARCHIVE_receiver_overload_method_call.ets:24:58] Semantic error ESE0087: Property 'overloadFail018Call' does not exist on type 'OverloadFail018Receiver'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_059_FAIL_ARCHIVE_receiver_overload_method_call.ets 失败，退出。

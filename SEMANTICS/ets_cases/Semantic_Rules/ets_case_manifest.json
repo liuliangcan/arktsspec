@@ -1,0 +1,603 @@
+﻿{
+    "root":  "ets_cases/Semantic_Rules",
+    "layout":  "section/result-bucket",
+    "total":  421,
+    "total_counts":  {
+                         "compile-pass":  183,
+                         "compile-fail":  143,
+                         "compile-warn":  3,
+                         "runtime":  92
+                     },
+    "section_totals":  {
+                           "15_01_semantic_essentials":  23,
+                           "15_02_subtyping":  42,
+                           "15_03_type_identity":  16,
+                           "15_04_assignability":  22,
+                           "15_05_variance":  16,
+                           "15_06_call_arguments":  25,
+                           "15_07_type_inference":  25,
+                           "15_08_smart_casts":  39,
+                           "15_09_overriding":  22,
+                           "15_10_overloading":  44,
+                           "15_11_overload_resolution":  73,
+                           "15_12_type_erasure":  31,
+                           "15_13_static_initialization":  19,
+                           "15_14_compatibility_features":  24
+                       },
+    "sections":  {
+                     "15_01_semantic_essentials":  {
+                                                       "compile-pass":  [
+                                                                            "compile-pass/SEM_15_01_001_PASS_standalone_int_literal.ets",
+                                                                            "compile-pass/SEM_15_01_002_PASS_target_double_literal.ets",
+                                                                            "compile-pass/SEM_15_01_003_PASS_array_literal_target_double.ets",
+                                                                            "compile-pass/SEM_15_01_004_PASS_function_arg_target_type.ets",
+                                                                            "compile-pass/SEM_15_01_005_PASS_string_plus_int.ets",
+                                                                            "compile-pass/SEM_15_01_006_PASS_string_plus_boolean.ets",
+                                                                            "compile-pass/SEM_15_01_007_PASS_byte_increment.ets",
+                                                                            "compile-pass/SEM_15_01_008_PASS_short_compound_assignment.ets",
+                                                                            "compile-pass/SEM_15_01_009_PASS_explicit_generic_number.ets",
+                                                                            "compile-pass/SEM_15_01_016_PASS_standalone_numeric_array.ets",
+                                                                            "compile-pass/SEM_15_01_017_PASS_call_arg_target_double.ets",
+                                                                            "compile-pass/SEM_15_01_018_PASS_int_division_result.ets",
+                                                                            "compile-pass/SEM_15_01_019_PASS_string_plus_nullish.ets",
+                                                                            "compile-pass/SEM_15_01_020_PASS_explicit_T_number.ets",
+                                                                            "compile-pass/SEM_15_01_021_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                        ],
+                                                       "compile-fail":  [
+                                                                            "compile-fail/SEM_15_01_010_FAIL_standalone_object_literal.ets",
+                                                                            "compile-fail/SEM_15_01_011_FAIL_incompatible_assignment_like_rhs.ets",
+                                                                            "compile-fail/SEM_15_01_012_FAIL_generic_target_no_extra_inference.ets",
+                                                                            "compile-fail/SEM_15_01_013_FAIL_string_minus_int.ets",
+                                                                            "compile-fail/SEM_15_01_014_FAIL_boolean_numeric_operator.ets",
+                                                                            "compile-fail/SEM_15_01_015_FAIL_implicit_numeric_narrowing.ets",
+                                                                            "compile-fail/SEM_15_01_022_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                        ],
+                                                       "compile-warn":  [
+
+                                                                        ],
+                                                       "runtime":  [
+                                                                       "runtime/SEM_15_01_023_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                                   ]
+                                                   },
+                     "15_02_subtyping":  {
+                                             "compile-pass":  [
+                                                                  "compile-pass/SEM_15_02_001_PASS_CLASS_extends_class.ets",
+                                                                  "compile-pass/SEM_15_02_002_PASS_CLASS_class_to_object.ets",
+                                                                  "compile-pass/SEM_15_02_003_PASS_CLASS_implements_interface.ets",
+                                                                  "compile-pass/SEM_15_02_004_PASS_CLASS_interface_extends.ets",
+                                                                  "compile-pass/SEM_15_02_009_PASS_GEN_exact_generic_super.ets",
+                                                                  "compile-pass/SEM_15_02_010_PASS_GEN_generic_interface_extends.ets",
+                                                                  "compile-pass/SEM_15_02_011_PASS_GEN_variance_compatible.ets",
+                                                                  "compile-pass/SEM_15_02_015_PASS_LIT_string_literal_to_string.ets",
+                                                                  "compile-pass/SEM_15_02_017_PASS_TUPLE_tuple_to_tuple_base.ets",
+                                                                  "compile-pass/SEM_15_02_018_PASS_TUPLE_longer_to_shorter.ets",
+                                                                  "compile-pass/SEM_15_02_020_PASS_UNION_member_to_union.ets",
+                                                                  "compile-pass/SEM_15_02_021_PASS_UNION_smaller_to_larger_union.ets",
+                                                                  "compile-pass/SEM_15_02_023_PASS_FUNC_return_covariance.ets",
+                                                                  "compile-pass/SEM_15_02_024_PASS_FUNC_parameter_contravariance.ets",
+                                                                  "compile-pass/SEM_15_02_027_PASS_FIXED_ref_element_covariance.ets",
+                                                                  "compile-pass/SEM_15_02_030_PASS_INTER_intersection_to_component.ets",
+                                                                  "compile-pass/SEM_15_02_032_PASS_DIFF_disjoint_difference.ets",
+                                                                  "compile-pass/SEM_15_02_034_PASS_CLASS_declared_implements.ets",
+                                                                  "compile-pass/SEM_15_02_035_PASS_GEN_out_covariant_assignment.ets",
+                                                                  "compile-pass/SEM_15_02_036_PASS_LIT_literal_union_to_string.ets",
+                                                                  "compile-pass/SEM_15_02_037_PASS_TUPLE_prefix_longer_to_shorter.ets",
+                                                                  "compile-pass/SEM_15_02_038_PASS_UNION_union_to_common_base.ets",
+                                                                  "compile-pass/SEM_15_02_039_PASS_FUNC_param_contravariance.ets",
+                                                                  "compile-pass/SEM_15_02_040_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                              ],
+                                             "compile-fail":  [
+                                                                  "compile-fail/SEM_15_02_005_FAIL_CLASS_base_to_derived.ets",
+                                                                  "compile-fail/SEM_15_02_006_FAIL_CLASS_unrelated_classes.ets",
+                                                                  "compile-fail/SEM_15_02_007_FAIL_CLASS_not_implemented_interface.ets",
+                                                                  "compile-fail/SEM_15_02_008_FAIL_CLASS_sibling_interfaces.ets",
+                                                                  "compile-fail/SEM_15_02_012_FAIL_GEN_invariant_mismatch.ets",
+                                                                  "compile-fail/SEM_15_02_013_FAIL_GEN_wrong_arg_count.ets",
+                                                                  "compile-fail/SEM_15_02_014_FAIL_GEN_variance_wrong_direction.ets",
+                                                                  "compile-fail/SEM_15_02_016_FAIL_LIT_string_to_literal.ets",
+                                                                  "compile-fail/SEM_15_02_019_FAIL_TUPLE_shorter_to_longer.ets",
+                                                                  "compile-fail/SEM_15_02_022_FAIL_UNION_larger_to_smaller_union.ets",
+                                                                  "compile-fail/SEM_15_02_025_FAIL_FUNC_return_wrong_direction.ets",
+                                                                  "compile-fail/SEM_15_02_026_FAIL_FUNC_parameter_wrong_direction.ets",
+                                                                  "compile-fail/SEM_15_02_028_FAIL_FIXED_wrong_direction.ets",
+                                                                  "compile-fail/SEM_15_02_029_FAIL_FIXED_fixed_resizable_mix.ets",
+                                                                  "compile-fail/SEM_15_02_031_FAIL_INTER_component_to_intersection.ets",
+                                                                  "compile-fail/SEM_15_02_033_FAIL_DIFF_overlap_difference.ets",
+                                                                  "compile-fail/SEM_15_02_041_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                              ],
+                                             "compile-warn":  [
+
+                                                              ],
+                                             "runtime":  [
+                                                             "runtime/SEM_15_02_042_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                         ]
+                                         },
+                     "15_03_type_identity":  {
+                                                 "compile-pass":  [
+                                                                      "compile-pass/SEM_15_03_001_PASS_same_primitive.ets",
+                                                                      "compile-pass/SEM_15_03_002_PASS_same_class.ets",
+                                                                      "compile-pass/SEM_15_03_003_PASS_same_tuple.ets",
+                                                                      "compile-pass/SEM_15_03_004_PASS_mutual_subtyping_identity.ets",
+                                                                      "compile-pass/SEM_15_03_005_PASS_same_function_signature.ets",
+                                                                      "compile-pass/SEM_15_03_011_PASS_same_named_class.ets",
+                                                                      "compile-pass/SEM_15_03_012_PASS_same_tuple_and_function.ets",
+                                                                      "compile-pass/SEM_15_03_013_PASS_effective_literal_string.ets",
+                                                                      "compile-pass/SEM_15_03_014_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                  ],
+                                                 "compile-fail":  [
+                                                                      "compile-fail/SEM_15_03_006_FAIL_tuple_length_differs.ets",
+                                                                      "compile-fail/SEM_15_03_007_FAIL_tuple_element_differs.ets",
+                                                                      "compile-fail/SEM_15_03_008_FAIL_generic_arg_differs.ets",
+                                                                      "compile-fail/SEM_15_03_009_FAIL_array_base_vs_derived.ets",
+                                                                      "compile-fail/SEM_15_03_010_FAIL_return_type_only_overload_identity.ets",
+                                                                      "compile-fail/SEM_15_03_015_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                  ],
+                                                 "compile-warn":  [
+
+                                                                  ],
+                                                 "runtime":  [
+                                                                 "runtime/SEM_15_03_016_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                             ]
+                                             },
+                     "15_04_assignability":  {
+                                                 "compile-pass":  [
+                                                                      "compile-pass/SEM_15_04_001_PASS_subtype_assignment.ets",
+                                                                      "compile-pass/SEM_15_04_002_PASS_numeric_widening.ets",
+                                                                      "compile-pass/SEM_15_04_003_PASS_literal_to_base.ets",
+                                                                      "compile-pass/SEM_15_04_004_PASS_member_to_union.ets",
+                                                                      "compile-pass/SEM_15_04_005_PASS_explicit_cast_assignment.ets",
+                                                                      "compile-pass/SEM_15_04_006_PASS_function_scope_narrowed_assign.ets",
+                                                                      "compile-pass/SEM_15_04_007_PASS_local_copy_then_narrow.ets",
+                                                                      "compile-pass/SEM_15_04_016_PASS_declared_subtype_assignment.ets",
+                                                                      "compile-pass/SEM_15_04_017_PASS_valid_numeric_widening.ets",
+                                                                      "compile-pass/SEM_15_04_018_PASS_undefined_to_nullish_union.ets",
+                                                                      "compile-pass/SEM_15_04_019_PASS_local_smart_assign.ets",
+                                                                      "compile-pass/SEM_15_04_020_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                  ],
+                                                 "compile-fail":  [
+                                                                      "compile-fail/SEM_15_04_008_FAIL_super_to_sub.ets",
+                                                                      "compile-fail/SEM_15_04_009_FAIL_numeric_narrowing.ets",
+                                                                      "compile-fail/SEM_15_04_010_FAIL_unrelated_assignment.ets",
+                                                                      "compile-fail/SEM_15_04_011_FAIL_nullish_to_object.ets",
+                                                                      "compile-fail/SEM_15_04_012_FAIL_union_missing_member.ets",
+                                                                      "compile-fail/SEM_15_04_013_FAIL_global_narrowing_assumed.ets",
+                                                                      "compile-fail/SEM_15_04_014_FAIL_reassignment_kills_narrowing.ets",
+                                                                      "compile-fail/SEM_15_04_015_FAIL_call_side_effect_kills_narrowing.ets",
+                                                                      "compile-fail/SEM_15_04_021_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                  ],
+                                                 "compile-warn":  [
+
+                                                                  ],
+                                                 "runtime":  [
+                                                                 "runtime/SEM_15_04_022_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                             ]
+                                             },
+                     "15_05_variance":  {
+                                            "compile-pass":  [
+                                                                 "compile-pass/SEM_15_05_001_PASS_return_covariance.ets",
+                                                                 "compile-pass/SEM_15_05_002_PASS_parameter_contravariance.ets",
+                                                                 "compile-pass/SEM_15_05_003_PASS_override_return_covariant.ets",
+                                                                 "compile-pass/SEM_15_05_004_PASS_override_param_contravariant.ets",
+                                                                 "compile-pass/SEM_15_05_005_PASS_declared_generic_variance.ets",
+                                                                 "compile-pass/SEM_15_05_011_PASS_out_T_covariant.ets",
+                                                                 "compile-pass/SEM_15_05_012_PASS_param_contravariant_function.ets",
+                                                                 "compile-pass/SEM_15_05_013_PASS_override_param_supertype.ets",
+                                                                 "compile-pass/SEM_15_05_014_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                             ],
+                                            "compile-fail":  [
+                                                                 "compile-fail/SEM_15_05_006_FAIL_return_contravariant.ets",
+                                                                 "compile-fail/SEM_15_05_007_FAIL_parameter_covariant.ets",
+                                                                 "compile-fail/SEM_15_05_008_FAIL_invariant_as_covariant.ets",
+                                                                 "compile-fail/SEM_15_05_009_FAIL_invariant_as_contravariant.ets",
+                                                                 "compile-fail/SEM_15_05_010_FAIL_constraint_variance_wrong.ets",
+                                                                 "compile-fail/SEM_15_05_015_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                             ],
+                                            "compile-warn":  [
+
+                                                             ],
+                                            "runtime":  [
+                                                            "runtime/SEM_15_05_016_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                        ]
+                                        },
+                     "15_06_call_arguments":  {
+                                                  "compile-pass":  [
+                                                                       "compile-pass/SEM_15_06_001_PASS_exact_arguments.ets",
+                                                                       "compile-pass/SEM_15_06_002_PASS_optional_omitted.ets",
+                                                                       "compile-pass/SEM_15_06_003_PASS_rest_arguments.ets",
+                                                                       "compile-pass/SEM_15_06_004_PASS_spread_tuple.ets",
+                                                                       "compile-pass/SEM_15_06_005_PASS_spread_array_literal.ets",
+                                                                       "compile-pass/SEM_15_06_006_PASS_function_scope_smart_arg.ets",
+                                                                       "compile-pass/SEM_15_06_007_PASS_local_copy_smart_arg.ets",
+                                                                       "compile-pass/SEM_15_06_019_PASS_optional_omitted.ets",
+                                                                       "compile-pass/SEM_15_06_020_PASS_spread_array_literal_linearized.ets",
+                                                                       "compile-pass/SEM_15_06_022_PASS_local_smart_arg.ets",
+                                                                       "compile-pass/SEM_15_06_023_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                   ],
+                                                  "compile-fail":  [
+                                                                       "compile-fail/SEM_15_06_008_FAIL_missing_required.ets",
+                                                                       "compile-fail/SEM_15_06_009_FAIL_excess_argument.ets",
+                                                                       "compile-fail/SEM_15_06_010_FAIL_arg_not_assignable.ets",
+                                                                       "compile-fail/SEM_15_06_011_FAIL_spread_element_mismatch.ets",
+                                                                       "compile-fail/SEM_15_06_012_FAIL_rest_type_mismatch.ets",
+                                                                       "compile-fail/SEM_15_06_013_FAIL_branch_outside_no_smart_arg.ets",
+                                                                       "compile-fail/SEM_15_06_014_FAIL_global_scope_narrowed_arg.ets",
+                                                                       "compile-fail/SEM_15_06_015_FAIL_reassigned_before_call.ets",
+                                                                       "compile-fail/SEM_15_06_024_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                   ],
+                                                  "compile-warn":  [
+
+                                                                   ],
+                                                  "runtime":  [
+                                                                  "runtime/SEM_15_06_016_RT_rest_argument_values.ets",
+                                                                  "runtime/SEM_15_06_017_RT_spread_tuple_values.ets",
+                                                                  "runtime/SEM_15_06_018_RT_smart_arg_branch.ets",
+                                                                  "runtime/SEM_15_06_021_RT_rest_order_preserved.ets",
+                                                                  "runtime/SEM_15_06_025_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                              ]
+                                              },
+                     "15_07_type_inference":  {
+                                                  "compile-pass":  [
+                                                                       "compile-pass/SEM_15_07_001_PASS_infer_int_initializer.ets",
+                                                                       "compile-pass/SEM_15_07_002_PASS_target_numeric_initializer.ets",
+                                                                       "compile-pass/SEM_15_07_003_PASS_array_literal_inference.ets",
+                                                                       "compile-pass/SEM_15_07_004_PASS_return_same_type.ets",
+                                                                       "compile-pass/SEM_15_07_005_PASS_return_common_supertype.ets",
+                                                                       "compile-pass/SEM_15_07_006_PASS_lambda_return_inference.ets",
+                                                                       "compile-pass/SEM_15_07_007_PASS_function_smart_return_expressible.ets",
+                                                                       "compile-pass/SEM_15_07_008_PASS_explicit_return_avoids_smart_issue.ets",
+                                                                       "compile-pass/SEM_15_07_019_PASS_byte_target_127.ets",
+                                                                       "compile-pass/SEM_15_07_020_PASS_int_or_double_target.ets",
+                                                                       "compile-pass/SEM_15_07_021_PASS_all_paths_common_supertype.ets",
+                                                                       "compile-pass/SEM_15_07_022_PASS_object_literal_with_class_target.ets",
+                                                                       "compile-pass/SEM_15_07_023_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                   ],
+                                                  "compile-fail":  [
+                                                                       "compile-fail/SEM_15_07_009_FAIL_native_missing_return_type.ets",
+                                                                       "compile-fail/SEM_15_07_010_FAIL_missing_return_path.ets",
+                                                                       "compile-fail/SEM_15_07_011_FAIL_unexpressible_smart_return.ets",
+                                                                       "compile-fail/SEM_15_07_012_FAIL_standalone_object_literal.ets",
+                                                                       "compile-fail/SEM_15_07_013_FAIL_incompatible_return_branches.ets",
+                                                                       "compile-fail/SEM_15_07_014_FAIL_global_condition_initializer.ets",
+                                                                       "compile-fail/SEM_15_07_015_FAIL_reassignment_before_return.ets",
+                                                                       "compile-fail/SEM_15_07_024_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                   ],
+                                                  "compile-warn":  [
+
+                                                                   ],
+                                                  "runtime":  [
+                                                                  "runtime/SEM_15_07_016_RT_inferred_return_value.ets",
+                                                                  "runtime/SEM_15_07_017_RT_lambda_inferred_return_value.ets",
+                                                                  "runtime/SEM_15_07_018_RT_smart_branch_return.ets",
+                                                                  "runtime/SEM_15_07_025_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                              ]
+                                              },
+                     "15_08_smart_casts":  {
+                                               "compile-pass":  [
+                                                                    "compile-pass/SEM_15_08_001_PASS_FUNC_instanceof_class.ets",
+                                                                    "compile-pass/SEM_15_08_002_PASS_FUNC_instanceof_interface.ets",
+                                                                    "compile-pass/SEM_15_08_003_PASS_FUNC_nullish_check.ets",
+                                                                    "compile-pass/SEM_15_08_004_PASS_FUNC_else_difference.ets",
+                                                                    "compile-pass/SEM_15_08_005_PASS_FUNC_nested_narrowing.ets",
+                                                                    "compile-pass/SEM_15_08_006_PASS_FUNC_return_guard_narrowing.ets",
+                                                                    "compile-pass/SEM_15_08_007_PASS_FUNC_local_copy_of_field.ets",
+                                                                    "compile-pass/SEM_15_08_008_PASS_FUNC_local_copy_of_global.ets",
+                                                                    "compile-pass/SEM_15_08_015_PASS_GLOBAL_function_reads_global_then_local_copy.ets",
+                                                                    "compile-pass/SEM_15_08_017_PASS_FIELD_local_copy_this_field.ets",
+                                                                    "compile-pass/SEM_15_08_023_PASS_instanceof_intersection.ets",
+                                                                    "compile-pass/SEM_15_08_024_PASS_guard_return_narrows_after.ets",
+                                                                    "compile-pass/SEM_15_08_025_PASS_nullish_removed_local.ets",
+                                                                    "compile-pass/SEM_15_08_026_PASS_copy_field_to_local.ets",
+                                                                    "compile-pass/SEM_15_08_027_PASS_no_side_effect_between_check_and_use.ets",
+                                                                    "compile-pass/SEM_15_08_033_PASS_function_declared_base_instanceof_member.ets",
+                                                                    "compile-pass/SEM_15_08_034_PASS_function_declared_base_reassigned_base.ets",
+                                                                    "compile-pass/SEM_15_08_036_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                ],
+                                               "compile-fail":  [
+                                                                    "compile-fail/SEM_15_08_009_FAIL_FUNC_outside_branch.ets",
+                                                                    "compile-fail/SEM_15_08_010_FAIL_FUNC_reassignment_kills.ets",
+                                                                    "compile-fail/SEM_15_08_011_FAIL_FUNC_write_uses_declared_type.ets",
+                                                                    "compile-fail/SEM_15_08_012_FAIL_FUNC_loop_leak.ets",
+                                                                    "compile-fail/SEM_15_08_013_FAIL_FUNC_closure_mutation.ets",
+                                                                    "compile-fail/SEM_15_08_014_FAIL_FUNC_unexpressible_return.ets",
+                                                                    "compile-fail/SEM_15_08_016_FAIL_GLOBAL_top_level_instanceof_then_member.ets",
+                                                                    "compile-fail/SEM_15_08_018_FAIL_FIELD_this_field_after_method_call.ets",
+                                                                    "compile-fail/SEM_15_08_019_FAIL_FIELD_getter_not_stable.ets",
+                                                                    "compile-fail/SEM_15_08_028_FAIL_function_declared_base_init_derived_member.ets",
+                                                                    "compile-fail/SEM_15_08_029_FAIL_function_declared_base_init_derived_assign.ets",
+                                                                    "compile-fail/SEM_15_08_030_FAIL_function_declared_base_from_derived_var_member.ets",
+                                                                    "compile-fail/SEM_15_08_031_FAIL_top_level_declared_base_init_derived_member.ets",
+                                                                    "compile-fail/SEM_15_08_032_FAIL_parameter_declared_base_member.ets",
+                                                                    "compile-fail/SEM_15_08_035_FAIL_function_declared_base_after_call_member.ets",
+                                                                    "compile-fail/SEM_15_08_037_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets",
+                                                                    "compile-fail/SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.ets"
+                                                                ],
+                                               "compile-warn":  [
+
+                                                                ],
+                                               "runtime":  [
+                                                               "runtime/SEM_15_08_020_RT_true_branch.ets",
+                                                               "runtime/SEM_15_08_021_RT_false_branch.ets",
+                                                               "runtime/SEM_15_08_022_RT_smart_overload.ets",
+                                                               "runtime/SEM_15_08_039_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                           ]
+                                           },
+                     "15_09_overriding":  {
+                                              "compile-pass":  [
+                                                                   "compile-pass/SEM_15_09_001_PASS_exact_override.ets",
+                                                                   "compile-pass/SEM_15_09_002_PASS_return_covariance.ets",
+                                                                   "compile-pass/SEM_15_09_003_PASS_parameter_contravariance.ets",
+                                                                   "compile-pass/SEM_15_09_004_PASS_protected_to_public.ets",
+                                                                   "compile-pass/SEM_15_09_005_PASS_interface_override.ets",
+                                                                   "compile-pass/SEM_15_09_006_PASS_one_method_overrides_multiple.ets",
+                                                                   "compile-pass/SEM_15_09_016_PASS_exact_class_override.ets",
+                                                                   "compile-pass/SEM_15_09_017_PASS_subinterface_compatible_override.ets",
+                                                                   "compile-pass/SEM_15_09_018_PASS_param_contravariant_override.ets",
+                                                                   "compile-pass/SEM_15_09_019_PASS_one_method_overrides_multiple.ets",
+                                                                   "compile-pass/SEM_15_09_020_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                               ],
+                                              "compile-fail":  [
+                                                                   "compile-fail/SEM_15_09_007_FAIL_param_count_mismatch.ets",
+                                                                   "compile-fail/SEM_15_09_008_FAIL_param_wrong_direction.ets",
+                                                                   "compile-fail/SEM_15_09_009_FAIL_return_wrong_direction.ets",
+                                                                   "compile-fail/SEM_15_09_010_FAIL_access_reduction.ets",
+                                                                   "compile-fail/SEM_15_09_011_FAIL_private_override.ets",
+                                                                   "compile-fail/SEM_15_09_012_FAIL_erased_signature_conflict.ets",
+                                                                   "compile-fail/SEM_15_09_021_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                               ],
+                                              "compile-warn":  [
+
+                                                               ],
+                                              "runtime":  [
+                                                              "runtime/SEM_15_09_013_RT_dynamic_override.ets",
+                                                              "runtime/SEM_15_09_014_RT_overload_plus_override.ets",
+                                                              "runtime/SEM_15_09_015_RT_unoverridden_overload.ets",
+                                                              "runtime/SEM_15_09_022_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                          ]
+                                          },
+                     "15_10_overloading":  {
+                                               "compile-pass":  [
+                                                                    "compile-pass/SEM_15_10_001_PASS_implicit_function.ets",
+                                                                    "compile-pass/SEM_15_10_002_PASS_implicit_method.ets",
+                                                                    "compile-pass/SEM_15_10_003_PASS_implicit_constructor.ets",
+                                                                    "compile-pass/SEM_15_10_004_PASS_generic_and_nongeneric_equivalent.ets",
+                                                                    "compile-pass/SEM_15_10_005_PASS_static_method_overload.ets",
+                                                                    "compile-pass/SEM_15_10_013_PASS_function_overload_by_param.ets",
+                                                                    "compile-pass/SEM_15_10_014_PASS_static_and_instance_overloads.ets",
+                                                                    "compile-pass/SEM_15_10_015_PASS_constructor_overload.ets",
+                                                                    "compile-pass/SEM_15_10_016_PASS_single_main.ets",
+                                                                    "compile-pass/SEM_15_10_018_PASS_SMART_FUNC_instanceof_narrowing.ets",
+                                                                    "compile-pass/SEM_15_10_034_PASS_ARCHIVE_implicit_function_by_type.ets",
+                                                                    "compile-pass/SEM_15_10_035_PASS_ARCHIVE_implicit_function_by_arity.ets",
+                                                                    "compile-pass/SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ets",
+                                                                    "compile-pass/SEM_15_10_037_PASS_ARCHIVE_explicit_function_rest.ets",
+                                                                    "compile-pass/SEM_15_10_038_PASS_ARCHIVE_generic_explicit_type_arguments.ets",
+                                                                    "compile-pass/SEM_15_10_039_PASS_ARCHIVE_class_explicit_method.ets",
+                                                                    "compile-pass/SEM_15_10_040_PASS_ARCHIVE_class_static_method.ets",
+                                                                    "compile-pass/SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.ets",
+                                                                    "compile-pass/SEM_15_10_042_PASS_ARCHIVE_constructor_overload.ets",
+                                                                    "compile-pass/SEM_15_10_043_PASS_ARCHIVE_ambient_overload_combined.ets",
+                                                                    "compile-pass/SEM_15_10_044_PASS_ARCHIVE_explicit_overload_list_order_over_text_order.ets"
+                                                                ],
+                                               "compile-fail":  [
+                                                                    "compile-fail/SEM_15_10_006_FAIL_nongeneric_equivalent.ets",
+                                                                    "compile-fail/SEM_15_10_007_FAIL_overload_main.ets",
+                                                                    "compile-fail/SEM_15_10_008_FAIL_return_only_difference.ets",
+                                                                    "compile-fail/SEM_15_10_009_FAIL_erasure_equivalent_conflict.ets",
+                                                                    "compile-fail/SEM_15_10_017_FAIL_static_method_not_inherited_by_subclass_name.ets",
+                                                                    "compile-fail/SEM_15_10_019_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets",
+                                                                    "compile-fail/SEM_15_10_021_FAIL_ARCHIVE_explicit_overload_missing_identifier.ets",
+                                                                    "compile-fail/SEM_15_10_022_FAIL_ARCHIVE_explicit_overload_non_function.ets",
+                                                                    "compile-fail/SEM_15_10_023_FAIL_ARCHIVE_explicit_overload_implicit_name.ets",
+                                                                    "compile-fail/SEM_15_10_024_FAIL_ARCHIVE_overload_name_same_as_function_not_listed.ets",
+                                                                    "compile-fail/SEM_15_10_025_FAIL_ARCHIVE_export_overload_contains_unexported.ets",
+                                                                    "compile-fail/SEM_15_10_026_FAIL_ARCHIVE_public_overload_contains_protected.ets",
+                                                                    "compile-fail/SEM_15_10_027_FAIL_ARCHIVE_static_overload_non_static_method.ets",
+                                                                    "compile-fail/SEM_15_10_028_FAIL_ARCHIVE_non_static_overload_static_method.ets",
+                                                                    "compile-fail/SEM_15_10_029_FAIL_ARCHIVE_class_overload_missing_method.ets",
+                                                                    "compile-fail/SEM_15_10_030_FAIL_ARCHIVE_class_overload_implicit_method_name.ets",
+                                                                    "compile-fail/SEM_15_10_031_FAIL_ARCHIVE_class_overload_same_name_method_not_listed.ets",
+                                                                    "compile-fail/SEM_15_10_032_FAIL_ARCHIVE_ambient_missing_overload_target.ets",
+                                                                    "compile-fail/SEM_15_10_033_FAIL_ARCHIVE_main_overload_prohibited.ets"
+                                                                ],
+                                               "compile-warn":  [
+
+                                                                ],
+                                               "runtime":  [
+                                                               "runtime/SEM_15_10_010_RT_function_overload_value.ets",
+                                                               "runtime/SEM_15_10_011_RT_method_overload_value.ets",
+                                                               "runtime/SEM_15_10_012_RT_constructor_overload_value.ets",
+                                                               "runtime/SEM_15_10_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                           ]
+                                           },
+                     "15_11_overload_resolution":  {
+                                                       "compile-pass":  [
+                                                                            "compile-pass/SEM_15_11_037_PASS_SMART_FUNC_instanceof_narrowing.ets",
+                                                                            "compile-pass/SEM_15_11_043_PASS_ARCHIVE_null_selects_inherited_generic_method.ets",
+                                                                            "compile-pass/SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.ets",
+                                                                            "compile-pass/SEM_15_11_045_PASS_ARCHIVE_explicit_null_generic_selects_parent.ets",
+                                                                            "compile-pass/SEM_15_11_046_PASS_ARCHIVE_object_selects_child_overload.ets",
+                                                                            "compile-pass/SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.ets",
+                                                                            "compile-pass/SEM_15_11_048_PASS_ARCHIVE_parent_static_type_null_keeps_parent_generic.ets",
+                                                                            "compile-pass/SEM_15_11_062_PASS_ARCHIVE_subclass_reorders_explicit_overload.ets",
+                                                                            "compile-pass/SEM_15_11_063_PASS_ARCHIVE_receiver_function_overload_as_function.ets",
+                                                                            "compile-pass/SEM_15_11_064_PASS_ARCHIVE_overload_set_warning_unreachable.ets",
+                                                                            "compile-pass/SEM_15_11_065_PASS_ARCHIVE_interface_extends_order.ets",
+                                                                            "compile-pass/SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.ets",
+                                                                            "compile-pass/SEM_15_11_067_PASS_ARCHIVE_class_parent_before_interface.ets",
+                                                                            "compile-pass/SEM_15_11_068_PASS_ARCHIVE_receiver_instance_method_priority_combined.ets",
+                                                                            "compile-pass/SEM_15_11_069_PASS_ARCHIVE_overload_resolution_then_override_dispatch.ets",
+                                                                            "compile-pass/SEM_15_11_070_PASS_ARCHIVE_super_static_no_override_dispatch.ets",
+                                                                            "compile-pass/SEM_15_11_071_PASS_ARCHIVE_direct_supertypes_only.ets",
+                                                                            "compile-pass/SEM_15_11_072_PASS_ARCHIVE_declared_receiver_type_top_level.ets",
+                                                                            "compile-pass/SEM_15_11_073_PASS_ARCHIVE_declared_receiver_type_function_body.ets"
+                                                                        ],
+                                                       "compile-fail":  [
+                                                                            "compile-fail/SEM_15_11_011_FAIL_no_valid_overload.ets",
+                                                                            "compile-fail/SEM_15_11_012_FAIL_missing_required_all.ets",
+                                                                            "compile-fail/SEM_15_11_013_FAIL_excess_arg_all.ets",
+                                                                            "compile-fail/SEM_15_11_014_FAIL_not_assignable_all.ets",
+                                                                            "compile-fail/SEM_15_11_019_FAIL_global_not_narrowed_for_overload.ets",
+                                                                            "compile-fail/SEM_15_11_038_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets",
+                                                                            "compile-fail/SEM_15_11_041_FAIL_ARCHIVE_object_method_reject_null.ets",
+                                                                            "compile-fail/SEM_15_11_042_FAIL_ARCHIVE_object_method_reject_undefined.ets",
+                                                                            "compile-fail/SEM_15_11_055_FAIL_ARCHIVE_no_matching_function.ets",
+                                                                            "compile-fail/SEM_15_11_056_FAIL_ARCHIVE_return_type_not_used_for_resolution.ets",
+                                                                            "compile-fail/SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.ets",
+                                                                            "compile-fail/SEM_15_11_058_FAIL_ARCHIVE_union_common_member_overloaded.ets",
+                                                                            "compile-fail/SEM_15_11_059_FAIL_ARCHIVE_receiver_overload_method_call.ets",
+                                                                            "compile-fail/SEM_15_11_060_FAIL_ARCHIVE_static_method_not_inherited_for_overload.ets",
+                                                                            "compile-fail/SEM_15_11_061_FAIL_ARCHIVE_receiver_same_name_instance_method.ets"
+                                                                        ],
+                                                       "compile-warn":  [
+                                                                            "compile-warn/SEM_15_11_015_WARN_unreachable_entity.ets",
+                                                                            "compile-warn/SEM_15_11_016_WARN_broad_hides_narrow.ets",
+                                                                            "compile-warn/SEM_15_11_023_WARN_broad_hides_narrow.ets"
+                                                                        ],
+                                                       "runtime":  [
+                                                                       "runtime/SEM_15_11_001_RT_broad_before_narrow.ets",
+                                                                       "runtime/SEM_15_11_002_RT_narrow_before_broad.ets",
+                                                                       "runtime/SEM_15_11_003_RT_generic_before_nongeneric.ets",
+                                                                       "runtime/SEM_15_11_004_RT_nongeneric_before_generic.ets",
+                                                                       "runtime/SEM_15_11_005_RT_interface_super_order.ets",
+                                                                       "runtime/SEM_15_11_006_RT_class_instance_order.ets",
+                                                                       "runtime/SEM_15_11_007_RT_static_method_order.ets",
+                                                                       "runtime/SEM_15_11_008_RT_constructor_order.ets",
+                                                                       "runtime/SEM_15_11_009_RT_receiver_vs_method.ets",
+                                                                       "runtime/SEM_15_11_010_RT_overload_override_dynamic.ets",
+                                                                       "runtime/SEM_15_11_017_RT_function_smart_selects_subtype.ets",
+                                                                       "runtime/SEM_15_11_018_RT_declared_type_selects_base.ets",
+                                                                       "runtime/SEM_15_11_020_RT_reassignment_changes_selection.ets",
+                                                                       "runtime/SEM_15_11_021_RT_class_instance_order.ets",
+                                                                       "runtime/SEM_15_11_022_RT_broad_before_narrow_selects_broad.ets",
+                                                                       "runtime/SEM_15_11_024_RT_static_select_dynamic_dispatch.ets",
+                                                                       "runtime/SEM_15_11_025_RT_receiver_declared_base_function_scope.ets",
+                                                                       "runtime/SEM_15_11_026_RT_receiver_declared_base_top_level.ets",
+                                                                       "runtime/SEM_15_11_027_RT_receiver_declared_base_direct_new_function.ets",
+                                                                       "runtime/SEM_15_11_028_RT_receiver_declared_base_parameter_function.ets",
+                                                                       "runtime/SEM_15_11_029_RT_receiver_declared_base_from_return_function.ets",
+                                                                       "runtime/SEM_15_11_030_RT_receiver_declared_base_field_access.ets",
+                                                                       "runtime/SEM_15_11_031_RT_receiver_declared_base_local_copy_global.ets",
+                                                                       "runtime/SEM_15_11_032_RT_receiver_declared_base_after_reassignment.ets",
+                                                                       "runtime/SEM_15_11_033_RT_receiver_declared_base_after_side_effect_call.ets",
+                                                                       "runtime/SEM_15_11_034_RT_receiver_declared_base_explicit_cast.ets",
+                                                                       "runtime/SEM_15_11_035_RT_receiver_declared_derived_still_derived.ets",
+                                                                       "runtime/SEM_15_11_036_RT_receiver_smart_instanceof_selects_derived.ets",
+                                                                       "runtime/SEM_15_11_039_RT_SMART_GLOBAL_overload_declared_base_top_level.ets",
+                                                                       "runtime/SEM_15_11_040_RT_SMART_FUNC_overload_declared_base_function.ets",
+                                                                       "runtime/SEM_15_11_049_RT_ARCHIVE_null_selects_inherited_generic_method.ets",
+                                                                       "runtime/SEM_15_11_050_RT_ARCHIVE_undefined_selects_inherited_generic_method.ets",
+                                                                       "runtime/SEM_15_11_051_RT_ARCHIVE_explicit_null_generic_selects_parent.ets",
+                                                                       "runtime/SEM_15_11_052_RT_ARCHIVE_object_selects_child_overload.ets",
+                                                                       "runtime/SEM_15_11_053_RT_ARCHIVE_parent_static_type_keeps_parent_generic.ets",
+                                                                       "runtime/SEM_15_11_054_RT_ARCHIVE_parent_static_type_null_keeps_parent_generic.ets"
+                                                                   ]
+                                                   },
+                     "15_12_type_erasure":  {
+                                                "compile-pass":  [
+                                                                     "compile-pass/SEM_15_12_001_PASS_string_literal_effective_string.ets",
+                                                                     "compile-pass/SEM_15_12_002_PASS_type_parameter_constraint.ets",
+                                                                     "compile-pass/SEM_15_12_003_PASS_union_effective.ets",
+                                                                     "compile-pass/SEM_15_12_004_PASS_array_effective_array.ets",
+                                                                     "compile-pass/SEM_15_12_005_PASS_fixed_array_preserved.ets",
+                                                                     "compile-pass/SEM_15_12_006_PASS_nonnullish_effective.ets",
+                                                                     "compile-pass/SEM_15_12_015_PASS_literal_effective_string.ets",
+                                                                     "compile-pass/SEM_15_12_016_PASS_non_conflicting_effective_signatures.ets",
+                                                                     "compile-pass/SEM_15_12_018_PASS_SMART_FUNC_instanceof_narrowing.ets",
+                                                                     "compile-pass/SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ets",
+                                                                     "compile-pass/SEM_15_12_029_PASS_ARCHIVE_explicit_equivalent_signatures_allowed.ets",
+                                                                     "compile-pass/SEM_15_12_030_PASS_ARCHIVE_generic_plain_equivalent_textual_order.ets",
+                                                                     "compile-pass/SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.ets"
+                                                                 ],
+                                                "compile-fail":  [
+                                                                     "compile-fail/SEM_15_12_007_FAIL_erased_signature_conflict.ets",
+                                                                     "compile-fail/SEM_15_12_008_FAIL_default_any_object_member.ets",
+                                                                     "compile-fail/SEM_15_12_009_FAIL_tuple_effective_mismatch.ets",
+                                                                     "compile-fail/SEM_15_12_010_FAIL_function_effective_mismatch.ets",
+                                                                     "compile-fail/SEM_15_12_011_FAIL_never_wrong_context.ets",
+                                                                     "compile-fail/SEM_15_12_019_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets",
+                                                                     "compile-fail/SEM_15_12_021_FAIL_ARCHIVE_overload_equivalent_return_ignored.ets",
+                                                                     "compile-fail/SEM_15_12_022_FAIL_ARCHIVE_function_type_parameters_erased_equivalent.ets",
+                                                                     "compile-fail/SEM_15_12_023_FAIL_ARCHIVE_tuple_same_arity_erased_equivalent.ets",
+                                                                     "compile-fail/SEM_15_12_024_FAIL_ARCHIVE_method_array_type_args_erased_equivalent.ets",
+                                                                     "compile-fail/SEM_15_12_025_FAIL_ARCHIVE_static_method_array_type_args_erased_equivalent.ets",
+                                                                     "compile-fail/SEM_15_12_026_FAIL_ARCHIVE_constructor_array_type_args_erased_equivalent.ets",
+                                                                     "compile-fail/SEM_15_12_027_FAIL_ARCHIVE_ambient_function_array_type_args_erased_equivalent.ets"
+                                                                 ],
+                                                "compile-warn":  [
+
+                                                                 ],
+                                                "runtime":  [
+                                                                "runtime/SEM_15_12_012_RT_generic_cast_erased.ets",
+                                                                "runtime/SEM_15_12_013_RT_erased_generic_field_read.ets",
+                                                                "runtime/SEM_15_12_014_RT_literal_runtime_string.ets",
+                                                                "runtime/SEM_15_12_017_RT_generic_cast_effective_class.ets",
+                                                                "runtime/SEM_15_12_020_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                            ]
+                                            },
+                     "15_13_static_initialization":  {
+                                                         "compile-pass":  [
+                                                                              "compile-pass/SEM_15_13_007_PASS_ordered_static_fields.ets",
+                                                                              "compile-pass/SEM_15_13_008_PASS_function_local_init_logic.ets",
+                                                                              "compile-pass/SEM_15_13_015_PASS_ordered_static_fields.ets",
+                                                                              "compile-pass/SEM_15_13_016_PASS_initializer_uses_local_smart_function.ets",
+                                                                              "compile-pass/SEM_15_13_017_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                          ],
+                                                         "compile-fail":  [
+                                                                              "compile-fail/SEM_15_13_009_FAIL_static_forward_read.ets",
+                                                                              "compile-fail/SEM_15_13_010_FAIL_top_level_forward_read.ets",
+                                                                              "compile-fail/SEM_15_13_011_FAIL_static_block_uninitialized_read.ets",
+                                                                              "compile-fail/SEM_15_13_012_FAIL_global_init_smart_assumption.ets",
+                                                                              "compile-fail/SEM_15_13_018_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                          ],
+                                                         "compile-warn":  [
+
+                                                                          ],
+                                                         "runtime":  [
+                                                                         "runtime/SEM_15_13_001_RT_static_field_triggers.ets",
+                                                                         "runtime/SEM_15_13_002_RT_static_method_triggers.ets",
+                                                                         "runtime/SEM_15_13_003_RT_new_triggers.ets",
+                                                                         "runtime/SEM_15_13_004_RT_namespace_function_triggers.ets",
+                                                                         "runtime/SEM_15_13_005_RT_module_variable_triggers.ets",
+                                                                         "runtime/SEM_15_13_006_RT_static_init_calls_smart_function.ets",
+                                                                         "runtime/SEM_15_13_013_RT_static_method_trigger.ets",
+                                                                         "runtime/SEM_15_13_014_RT_namespace_member_trigger.ets",
+                                                                         "runtime/SEM_15_13_019_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                                     ]
+                                                     },
+                     "15_14_compatibility_features":  {
+                                                          "compile-pass":  [
+                                                                               "compile-pass/SEM_15_14_013_PASS_function_truthiness_nullish.ets",
+                                                                               "compile-pass/SEM_15_14_014_PASS_local_copy_truthiness.ets",
+                                                                               "compile-pass/SEM_15_14_022_PASS_SMART_FUNC_instanceof_narrowing.ets"
+                                                                           ],
+                                                          "compile-fail":  [
+                                                                               "compile-fail/SEM_15_14_015_FAIL_logical_result_wrong_assignment.ets",
+                                                                               "compile-fail/SEM_15_14_016_FAIL_union_truthiness_wrong_assumption.ets",
+                                                                               "compile-fail/SEM_15_14_017_FAIL_global_truthiness_narrowing.ets",
+                                                                               "compile-fail/SEM_15_14_018_FAIL_falsy_literal_wrong_branch_type.ets",
+                                                                               "compile-fail/SEM_15_14_023_FAIL_SMART_GLOBAL_global_base_member_without_narrow.ets"
+                                                                           ],
+                                                          "compile-warn":  [
+
+                                                                           ],
+                                                          "runtime":  [
+                                                                          "runtime/SEM_15_14_001_RT_empty_string_false.ets",
+                                                                          "runtime/SEM_15_14_002_RT_nonempty_string_true.ets",
+                                                                          "runtime/SEM_15_14_003_RT_zero_int_false.ets",
+                                                                          "runtime/SEM_15_14_004_RT_nonzero_int_true.ets",
+                                                                          "runtime/SEM_15_14_005_RT_nan_false.ets",
+                                                                          "runtime/SEM_15_14_006_RT_null_false.ets",
+                                                                          "runtime/SEM_15_14_007_RT_undefined_false.ets",
+                                                                          "runtime/SEM_15_14_008_RT_object_true.ets",
+                                                                          "runtime/SEM_15_14_009_RT_false_or_int.ets",
+                                                                          "runtime/SEM_15_14_010_RT_true_or_int.ets",
+                                                                          "runtime/SEM_15_14_011_RT_zero_and_string.ets",
+                                                                          "runtime/SEM_15_14_012_RT_one_and_string.ets",
+                                                                          "runtime/SEM_15_14_019_RT_empty_string_false.ets",
+                                                                          "runtime/SEM_15_14_020_RT_null_false.ets",
+                                                                          "runtime/SEM_15_14_021_RT_false_or_int.ets",
+                                                                          "runtime/SEM_15_14_024_RT_SMART_GLOBAL_overload_declared_base_top_level.ets"
+                                                                      ]
+                                                      }
+                 }
+}

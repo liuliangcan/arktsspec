@@ -1,0 +1,25 @@
+# source binary: SEM_15_06_020_PASS_spread_array_literal_linearized.abc
+
+.language eTS
+
+.record SEM_15_06_020_PASS_spread_array_literal_linearized.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_597, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_06_020_PASS_spread_array_literal_linearized.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_06_020_PASS_spread_array_literal_linearized.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_06_020_PASS_spread_array_literal_linearized.ETSGLOBAL.sem_15_06_pass_021_spread_array_literal_linearized() <static, access.function=public> {
+	return.void
+}
+

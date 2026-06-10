@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_061_FAIL_ARCHIVE_receiver_same_name_instance_method.ets...
+[SEM_15_11_061_FAIL_ARCHIVE_receiver_same_name_instance_method.ets:16:46] Semantic error ESE0081: The extension function 'hit' has the same name with public method in class OverloadFail027C
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_061_FAIL_ARCHIVE_receiver_same_name_instance_method.ets 失败，退出。

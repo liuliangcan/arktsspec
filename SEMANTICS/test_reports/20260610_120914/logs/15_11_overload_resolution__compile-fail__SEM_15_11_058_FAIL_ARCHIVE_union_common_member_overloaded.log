@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_058_FAIL_ARCHIVE_union_common_member_overloaded.ets...
+[SEM_15_11_058_FAIL_ARCHIVE_union_common_member_overloaded.ets:29:10] Semantic error ESE0244: Member type must be the same for all union objects.
+[SEM_15_11_058_FAIL_ARCHIVE_union_common_member_overloaded.ets:29:10] Semantic error ESE0391: Overload declaration cannot be called by union.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_058_FAIL_ARCHIVE_union_common_member_overloaded.ets 失败，退出。
