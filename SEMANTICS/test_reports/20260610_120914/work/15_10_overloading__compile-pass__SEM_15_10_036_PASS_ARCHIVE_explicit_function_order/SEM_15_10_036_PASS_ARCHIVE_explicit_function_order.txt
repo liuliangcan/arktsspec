@@ -1,0 +1,50 @@
+# source binary: SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.abc
+
+.language eTS
+
+.record SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1019, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL.main() <static, access.function=public> {
+	fldai.64 0x3ff0000000000000
+	call.acc.short <static> SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL.overloadPass003Number:(f64), v0, 0x0
+	sta.obj v0
+	lda.str "number"
+	mov.null v1
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v1, v0, 0x1
+	ldai 0x1
+	call.acc.short <static> SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL.overloadPass003Int:(i32), v0, 0x0
+	sta.obj v0
+	lda.str "int"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v1, v0, 0x1
+	return.void
+}
+
+.function std.core.String SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL.overloadPass003Int(i32 a0) <static, access.function=public> {
+	lda.str "int"
+	return.obj
+}
+
+.function std.core.String SEM_15_10_036_PASS_ARCHIVE_explicit_function_order.ETSGLOBAL.overloadPass003Number(f64 a0) <static, access.function=public> {
+	lda.str "number"
+	return.obj
+}
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+

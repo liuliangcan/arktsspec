@@ -1,0 +1,76 @@
+# source binary: SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.abc
+
+.language eTS
+
+.record SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1469, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box <ets.extends=std.core.Object, access.record=public> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.ETSGLOBAL.main() <static, access.function=public> {
+	initobj.short SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box._ctor_:(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box)
+	sta.obj v0
+	movi v2, 0x10
+	initobj.short std.core.Int._ctor_:(std.core.Int,i32), v2
+	call.acc.short SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.foo:(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box,Y), v0, 0x1
+	sta.obj v1
+	lda.str "generic"
+	mov.null v3
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v1, v3, v0, 0x1
+	call.short SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.bar:(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box,i32), v0, v2
+	sta.obj v0
+	lda.str "plain"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v3, v0, 0x1
+	return.void
+}
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function void SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box._ctor_(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function std.core.String SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.bar(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box a0, Y a1) <access.function=public> {
+	lda.str "generic"
+	return.obj
+}
+
+.function std.core.String SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.bar(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box a0, i32 a1) <access.function=public> {
+	lda.str "plain"
+	return.obj
+}
+
+.function std.core.String SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.foo(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box a0, Y a1) <access.function=public> {
+	lda.str "generic"
+	return.obj
+}
+
+.function std.core.String SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box.foo(SEM_15_12_031_PASS_ARCHIVE_generic_class_method_equivalent_textual_order.OverloadPass016Box a0, i32 a1) <access.function=public> {
+	lda.str "plain"
+	return.obj
+}
+
+.function void std.core.Int._ctor_(std.core.Int a0, i32 a1) <ctor, external, access.function=public>
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

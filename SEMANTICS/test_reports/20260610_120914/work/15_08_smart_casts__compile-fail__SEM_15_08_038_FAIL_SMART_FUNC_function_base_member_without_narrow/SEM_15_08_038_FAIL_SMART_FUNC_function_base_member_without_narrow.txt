@@ -1,0 +1,49 @@
+# source binary: SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.abc
+
+.language eTS
+
+.record SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1319, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase <ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived <ets.extends=SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase, access.record=public> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.ETSGLOBAL.main() <static, access.function=public> {
+	initobj.short SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived._ctor_:(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived)
+	checkcast SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived
+	call.acc.short SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived.onlyDerived:(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived), v0, 0x0
+	return.void
+}
+
+.function void SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase._ctor_(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function void SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived._ctor_(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived a0) <ctor, access.function=public> {
+	call.short SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase._ctor_:(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartBase), a0
+	return.void
+}
+
+.function std.core.String SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived.onlyDerived(SEM_15_08_038_FAIL_SMART_FUNC_function_base_member_without_narrow.SmartDerived a0) <access.function=public> {
+	lda.str "derived"
+	return.obj
+}
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

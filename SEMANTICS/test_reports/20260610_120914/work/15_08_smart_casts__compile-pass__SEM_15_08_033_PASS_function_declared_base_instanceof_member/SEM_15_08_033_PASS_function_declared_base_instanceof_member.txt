@@ -1,0 +1,55 @@
+# source binary: SEM_15_08_033_PASS_function_declared_base_instanceof_member.abc
+
+.language eTS
+
+.record SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base <ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived <ets.extends=SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base, access.record=public> {
+}
+
+.record SEM_15_08_033_PASS_function_declared_base_instanceof_member.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1239, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_08_033_PASS_function_declared_base_instanceof_member.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_08_033_PASS_function_declared_base_instanceof_member.ETSGLOBAL.main() <static, access.function=public> {
+	initobj.short SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived._ctor_:(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived)
+	sta.obj v1
+	checkcast SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived
+	isinstance SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived
+	jeqz jump_label_0
+	lda.obj v1
+	checkcast SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived
+	call.short SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived.onlyDerived:(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived), v1
+jump_label_0:
+	return.void
+}
+
+.function void SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base._ctor_(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function void SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived._ctor_(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived a0) <ctor, access.function=public> {
+	call.short SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base._ctor_:(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Base), a0
+	return.void
+}
+
+.function std.core.String SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived.onlyDerived(SEM_15_08_033_PASS_function_declared_base_instanceof_member.Derived a0) <access.function=public> {
+	lda.str "derived"
+	return.obj
+}
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

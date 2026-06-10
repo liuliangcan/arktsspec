@@ -1,0 +1,15 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-pass/SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.ets...
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-pass/SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.ets 成功。
+开始将 SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.abc 反汇编为 SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.txt...
+反汇编 SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.abc 成功。
+开始使用 ark 执行 SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.abc...
+expected true but was false
+Unhandled exception: std.core.AssertionError
+AssertionError: expected true but was false
+	at std.core.AssertionError.<ctor> (Errors.ets:37:0)
+	at std.testing.arktest.failingAssertion (arktest.ets:56:0)
+	at std.testing.arktest.assertCommon (arktest.ets:43:0)
+	at std.testing.arktest.assertTrue (arktest.ets:68:0)
+	at SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.ETSGLOBAL.main (SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.ets:29:0)
+
+执行 SEM_15_11_047_PASS_ARCHIVE_parent_static_type_keeps_parent_generic.abc 失败，退出。

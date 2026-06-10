@@ -1,0 +1,82 @@
+# source binary: SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.abc
+
+.language eTS
+
+.record SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1827, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I <ets.abstract, ets.interface, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl <ets.implements=SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.ETSGLOBAL.main() <static, access.function=public> {
+	initobj.short SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl._ctor_:(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl)
+	sta.obj v1
+	checkcast SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl
+	ldai 0x8
+	call.acc.short SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl.readInt:(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl,i32), v1, 0x1
+	sta.obj v2
+	lda.str "int:8"
+	mov.null v3
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v2, v3, v0, 0x1
+	lda.obj v1
+	checkcast SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl
+	lda.str "ark"
+	call.acc.short SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl.readString:(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl,std.core.String), v1, 0x1
+	sta.obj v0
+	lda.str "string:ark"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v3, v0, 0x1
+	return.void
+}
+
+.function std.core.String std.core.Int.toString(i32 a0) <external, static, access.function=public>
+
+.function std.core.String std.core.StringBuilder.concatStrings(std.core.String a0, std.core.String a1) <external, static, access.function=public>
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function std.core.String SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I.readInt(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I a0, i32 a1) <ets.abstract, noimpl, access.function=public>
+
+.function std.core.String SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I.readString(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008I a0, std.core.String a1) <ets.abstract, noimpl, access.function=public>
+
+.function void SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl._ctor_(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function std.core.String SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl.readInt(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl a0, i32 a1) <access.function=public> {
+	lda.str "int:"
+	sta.obj v0
+	call.short <static> std.core.Int.toString:(i32), a1
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), v0, 0x1
+	return.obj
+}
+
+.function std.core.String SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl.readString(SEM_15_10_041_PASS_ARCHIVE_interface_overload_inherited_by_class.OverloadPass008Impl a0, std.core.String a1) <access.function=public> {
+	lda.str "string:"
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), a1, 0x0
+	return.obj
+}
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

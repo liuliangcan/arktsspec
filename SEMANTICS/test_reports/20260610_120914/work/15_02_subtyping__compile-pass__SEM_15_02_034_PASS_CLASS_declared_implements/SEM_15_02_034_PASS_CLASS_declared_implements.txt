@@ -1,0 +1,25 @@
+# source binary: SEM_15_02_034_PASS_CLASS_declared_implements.abc
+
+.language eTS
+
+.record SEM_15_02_034_PASS_CLASS_declared_implements.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_579, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_02_034_PASS_CLASS_declared_implements.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_02_034_PASS_CLASS_declared_implements.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_02_034_PASS_CLASS_declared_implements.ETSGLOBAL.sem_15_02_class_pass_010_declared_implements() <static, access.function=public> {
+	return.void
+}
+

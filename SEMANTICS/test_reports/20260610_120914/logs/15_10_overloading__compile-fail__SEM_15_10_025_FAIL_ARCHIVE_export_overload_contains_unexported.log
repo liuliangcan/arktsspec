@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_025_FAIL_ARCHIVE_export_overload_contains_unexported.ets...
+[SEM_15_10_025_FAIL_ARCHIVE_export_overload_contains_unexported.ets:18:64] Semantic error ESE0456: The overload function must be exported along because the overload alias is exported.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_025_FAIL_ARCHIVE_export_overload_contains_unexported.ets 失败，退出。

@@ -1,0 +1,25 @@
+# source binary: SEM_15_01_005_PASS_string_plus_int.abc
+
+.language eTS
+
+.record SEM_15_01_005_PASS_string_plus_int.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_549, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_01_005_PASS_string_plus_int.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_01_005_PASS_string_plus_int.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_01_005_PASS_string_plus_int.ETSGLOBAL.sem_15_01_pass_005_string_plus_int() <static, access.function=public> {
+	return.void
+}
+

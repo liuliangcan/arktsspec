@@ -1,0 +1,25 @@
+# source binary: SEM_15_12_002_PASS_type_parameter_constraint.abc
+
+.language eTS
+
+.record SEM_15_12_002_PASS_type_parameter_constraint.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_579, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_12_002_PASS_type_parameter_constraint.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_12_002_PASS_type_parameter_constraint.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_12_002_PASS_type_parameter_constraint.ETSGLOBAL.sem_15_12_pass_002_type_parameter_constraint() <static, access.function=public> {
+	return.void
+}
+

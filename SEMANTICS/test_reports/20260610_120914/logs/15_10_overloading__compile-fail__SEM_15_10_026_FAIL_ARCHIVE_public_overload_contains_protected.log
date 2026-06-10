@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_026_FAIL_ARCHIVE_public_overload_contains_protected.ets...
+[SEM_15_10_026_FAIL_ARCHIVE_public_overload_contains_protected.ets:19:26] Semantic error ESE0386: Access modifier mismatch: a 'public' overload requires all methods to be 'public'; a 'protected' overload cannot have 'private' methods.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_026_FAIL_ARCHIVE_public_overload_contains_protected.ets 失败，退出。

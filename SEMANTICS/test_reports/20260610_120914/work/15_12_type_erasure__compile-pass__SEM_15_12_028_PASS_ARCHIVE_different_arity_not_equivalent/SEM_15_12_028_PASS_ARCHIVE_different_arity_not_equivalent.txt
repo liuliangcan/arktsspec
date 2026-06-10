@@ -1,0 +1,63 @@
+# source binary: SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.abc
+
+.language eTS
+
+.record SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1273, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Int <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL.main() <static, access.function=public> {
+	movi v0, 0x1
+	call.short <static> SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL.overloadPass013Value:(i32), v0
+	sta.obj v1
+	lda.str "one:1"
+	mov.null v2
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v1, v2, v0, 0x1
+	ldai 0x2
+	call.acc.short <static> SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL.overloadPass013Value:(i32,i32), v0, 0x1
+	sta.obj v0
+	lda.str "two:3"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v2, v0, 0x1
+	return.void
+}
+
+.function std.core.String SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL.overloadPass013Value(i32 a0) <static, access.function=public> {
+	lda.str "one:"
+	sta.obj v0
+	call.short <static> std.core.Int.toString:(i32), a0
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), v0, 0x1
+	return.obj
+}
+
+.function std.core.String SEM_15_12_028_PASS_ARCHIVE_different_arity_not_equivalent.ETSGLOBAL.overloadPass013Value(i32 a0, i32 a1) <static, access.function=public> {
+	lda.str "two:"
+	sta.obj v0
+	add a1, a0
+	call.acc.short <static> std.core.Int.toString:(i32), v0, 0x0
+	call.acc.short <static> std.core.StringBuilder.concatStrings:(std.core.String,std.core.String), v0, 0x1
+	return.obj
+}
+
+.function std.core.String std.core.Int.toString(i32 a0) <external, static, access.function=public>
+
+.function std.core.String std.core.StringBuilder.concatStrings(std.core.String a0, std.core.String a1) <external, static, access.function=public>
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+

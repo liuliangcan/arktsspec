@@ -1,0 +1,3 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_025_FAIL_ARCHIVE_static_method_array_type_args_erased_equivalent.ets...
+[SEM_15_12_025_FAIL_ARCHIVE_static_method_array_type_args_erased_equivalent.ets:15:10] Semantic error ESE0131: Function read with this assembly signature already declared.
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_12_type_erasure/compile-fail/SEM_15_12_025_FAIL_ARCHIVE_static_method_array_type_args_erased_equivalent.ets 失败，退出。

@@ -1,0 +1,25 @@
+# source binary: SEM_15_02_011_PASS_GEN_variance_compatible.abc
+
+.language eTS
+
+.record SEM_15_02_011_PASS_GEN_variance_compatible.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_573, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_02_011_PASS_GEN_variance_compatible.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_02_011_PASS_GEN_variance_compatible.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function void SEM_15_02_011_PASS_GEN_variance_compatible.ETSGLOBAL.sem_15_02_gen_pass_003_variance_compatible() <static, access.function=public> {
+	return.void
+}
+

@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.ets...
+[SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.ets:16:48] Semantic error ESE0127: No matching construct signature for SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.OverloadFail015Box("ark")
+[SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.ets:16:71] Semantic error ESE0046: Type '"ark"' is not compatible with type 'Int' at index 1
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_057_FAIL_ARCHIVE_constructor_no_matching.ets 失败，退出。

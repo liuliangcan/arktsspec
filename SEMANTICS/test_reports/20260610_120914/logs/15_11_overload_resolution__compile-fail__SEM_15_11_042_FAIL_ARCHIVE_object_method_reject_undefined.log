@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_042_FAIL_ARCHIVE_object_method_reject_undefined.ets...
+[SEM_15_11_042_FAIL_ARCHIVE_object_method_reject_undefined.ets:16:3] Semantic error ESE0127: No matching call signature for testedMethod(undefined)
+[SEM_15_11_042_FAIL_ARCHIVE_object_method_reject_undefined.ets:16:18] Semantic error ESE0046: Type 'undefined' is not compatible with type 'Object' at index 1
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_11_overload_resolution/compile-fail/SEM_15_11_042_FAIL_ARCHIVE_object_method_reject_undefined.ets 失败，退出。

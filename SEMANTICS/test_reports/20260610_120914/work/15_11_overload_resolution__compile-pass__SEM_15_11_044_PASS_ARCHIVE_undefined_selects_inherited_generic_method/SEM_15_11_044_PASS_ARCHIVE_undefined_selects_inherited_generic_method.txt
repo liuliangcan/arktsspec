@@ -1,0 +1,75 @@
+# source binary: SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.abc
+
+.language eTS
+
+.record SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1639, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child <ets.extends=SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent, access.record=public> {
+}
+
+.record SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent <ets.extends=std.core.Object, access.record=public> {
+	i32 res = 0 <access.field=public>
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.ETSGLOBAL.main() <static, access.function=public> {
+	mov.null v0
+	movi v1, 0x0
+	movi v2, 0x1
+	initobj.short SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child._ctor_:(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child)
+	sta.obj v3
+	call.virt.short SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.testedMethod:(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent,Y), v3, v0
+	ldobj v3, SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.res
+	jeq v2, jump_label_0
+	mov v2, v1
+jump_label_0:
+	call.short <static> std.testing.arktest.assertTrue:(u1,std.core.String), v2, v0
+	return.void
+}
+
+.function void std.testing.arktest.assertTrue(u1 a0, std.core.String a1) <external, static, access.function=public>
+
+.function void SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child._ctor_(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child a0) <ctor, access.function=public> {
+	call.short SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent._ctor_:(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent), a0
+	return.void
+}
+
+.function SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child.testedMethod(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child a0, std.core.Object a1) <access.function=public> {
+	ldai 0x2
+	stobj a0, SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.res
+	initobj.short SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child._ctor_:(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Child)
+	return.obj
+}
+
+.function void SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent._ctor_(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	ldai 0x0
+	stobj a0, SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.res
+	return.void
+}
+
+.function SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.testedMethod(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent a0, Y a1) <access.function=public> {
+	ldai 0x1
+	stobj a0, SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent.res
+	initobj.short SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent._ctor_:(SEM_15_11_044_PASS_ARCHIVE_undefined_selects_inherited_generic_method.SemPass002Parent)
+	return.obj
+}
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+

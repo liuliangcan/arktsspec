@@ -1,0 +1,28 @@
+# source binary: SEM_15_12_014_RT_literal_runtime_string.abc
+
+.language eTS
+
+.record SEM_15_12_014_RT_literal_runtime_string.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_605, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.function void SEM_15_12_014_RT_literal_runtime_string.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_12_014_RT_literal_runtime_string.ETSGLOBAL.main() <static, access.function=public> {
+	return.void
+}
+
+.function std.core.String SEM_15_12_014_RT_literal_runtime_string.ETSGLOBAL.sem_15_12_rt_003_literal_runtime_string() <static, access.function=public> {
+	lda.str "PASS"
+	return.obj
+}
+

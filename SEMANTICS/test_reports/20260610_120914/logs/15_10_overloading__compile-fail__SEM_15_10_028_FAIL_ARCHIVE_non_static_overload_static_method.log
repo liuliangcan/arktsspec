@@ -1,0 +1,4 @@
+开始使用 es2panda 编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_028_FAIL_ARCHIVE_non_static_overload_static_method.ets...
+[SEM_15_10_028_FAIL_ARCHIVE_non_static_overload_static_method.ets:19:19] Semantic error ESE0387: Overload alias and overloaded method name must have exactly the same modifiers (static, async).
+[SEM_15_10_028_FAIL_ARCHIVE_non_static_overload_static_method.ets:19:19] Semantic error ESE0173: Static property 'readInt' must be accessed through it's class 'OverloadFail011Class'
+编译 /mnt/d/work/spec/semantics15/ets_cases/Semantic_Rules/15_10_overloading/compile-fail/SEM_15_10_028_FAIL_ARCHIVE_non_static_overload_static_method.ets 失败，退出。

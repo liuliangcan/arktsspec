@@ -1,6 +1,5 @@
-# Semantics ETS Cases
+﻿# Semantic Rules ETS Cases
 
-Semantic cases are grouped by requirement.
+Cases are grouped by Chapter 15 test-design section first, then by expected result.
 
-- `NullishOverloadResolution/`: null/undefined overload resolution and inherited generic method cases, including manifest and case groups.
-- `Overloading/`: overload semantics cases, including test mindmap, run report, and compile groups.
+- Semantic_Rules/: ArkTS Chapter 15 semantic-rule cases, including section folders, manifest, and README.

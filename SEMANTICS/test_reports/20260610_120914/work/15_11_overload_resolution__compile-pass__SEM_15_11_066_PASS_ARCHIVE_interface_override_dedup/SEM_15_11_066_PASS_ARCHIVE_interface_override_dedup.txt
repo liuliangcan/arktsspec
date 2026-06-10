@@ -1,0 +1,94 @@
+# source binary: SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.abc
+
+.language eTS
+
+.record SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.ETSGLOBAL <ets.abstract, ets.extends=std.core.Object, access.record=public, ets.annotation.type=class, ets.annotation.class=arkruntime.annotation.Module, ets.annotation.id=id_1821, ets.annotation.element.name=exported, ets.annotation.element.type=array, ets.annotation.element.value=> {
+}
+
+.record SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I1 <ets.abstract, ets.interface, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2 <ets.abstract, ets.interface, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl <ets.implements=SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020K, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020K <ets.abstract, ets.interface, ets.implements=SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I1, ets.implements=SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2, ets.extends=std.core.Object, access.record=public> {
+}
+
+.record Y <external>
+
+.record arkruntime.annotation.Module <external>
+
+.record std.core.Object <external>
+
+.record std.core.String <external>
+
+.record std.core.StringBuilder <external>
+
+.record std.testing.arktest <external>
+
+.function void SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.ETSGLOBAL._cctor_() <cctor, static> {
+	return.void
+}
+
+.function void SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.ETSGLOBAL.main() <static, access.function=public> {
+	initobj.short SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl._ctor_:(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl)
+	sta.obj v1
+	checkcast SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl
+	lda.str "ark"
+	call.acc.short SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select:(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl,std.core.String), v1, 0x1
+	sta.obj v2
+	lda.str "string"
+	mov.null v3
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v2, v3, v0, 0x1
+	lda.obj v1
+	checkcast SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl
+	fldai.64 0x4034000000000000
+	call.acc.short SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select:(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl,f64), v1, 0x1
+	sta.obj v2
+	lda.str "number"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v2, v3, v0, 0x1
+	lda.obj v1
+	checkcast SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl
+	ldai 0x1
+	call.acc.short SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select:(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl,u1), v1, 0x1
+	sta.obj v0
+	lda.str "boolean"
+	call.acc <static> std.testing.arktest.assertEQ:(Y,Y,std.core.String), v0, v3, v0, 0x1
+	return.void
+}
+
+.function void std.testing.arktest.assertEQ(Y a0, Y a1, std.core.String a2) <external, static, access.function=public>
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I1.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I1 a0, f64 a1) <ets.abstract, noimpl, access.function=public>
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2 a0, std.core.String a1) <ets.abstract, noimpl, access.function=public>
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020I2 a0, u1 a1) <ets.abstract, noimpl, access.function=public>
+
+.function void SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl._ctor_(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl a0) <ctor, access.function=public> {
+	call.short std.core.Object._ctor_:(std.core.Object), a0
+	return.void
+}
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl a0, f64 a1) <access.function=public> {
+	lda.str "number"
+	return.obj
+}
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl a0, std.core.String a1) <access.function=public> {
+	lda.str "string"
+	return.obj
+}
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020Impl a0, u1 a1) <access.function=public> {
+	lda.str "boolean"
+	return.obj
+}
+
+.function std.core.String SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020K.select(SEM_15_11_066_PASS_ARCHIVE_interface_override_dedup.OverloadPass020K a0, std.core.String a1) <ets.abstract, noimpl, access.function=public>
+
+.function void std.core.Object._ctor_(std.core.Object a0) <ctor, external, access.function=public>
+
