@@ -1,0 +1,67 @@
+{
+  "feature": "DeclarationContextResolution",
+  "spec": [
+    "spec/modules.md",
+    "spec/semantics.md",
+    "spec/classes.md",
+    "spec/annotations.md",
+    "spec/generics.md"
+  ],
+  "compile_pass": [
+    "compile-pass/DCR_PASS_001_function_default_enum_private_import.ets",
+    "compile-pass/DCR_PASS_002_function_default_const_private_import.ets",
+    "compile-pass/DCR_PASS_003_constructor_default_enum_private_import.ets",
+    "compile-pass/DCR_PASS_004_super_constructor_default_enum_private_import.ets",
+    "compile-pass/DCR_PASS_005_field_initializer_enum_private_import.ets",
+    "compile-pass/DCR_PASS_006_method_default_enum_private_import.ets",
+    "compile-pass/DCR_PASS_007_overload_signature_enum_private_import.ets",
+    "compile-pass/DCR_PASS_008_annotation_enum_default_private_import.ets",
+    "compile-pass/DCR_PASS_010_annotation_enum_array_default_private_import.ets",
+    "compile-pass/DCR_PASS_011_method_inherited_default_via_base_type.ets",
+    "compile-pass/DCR_PASS_012_method_override_own_default_private_import.ets",
+    "compile-pass/DCR_PASS_013_namespace_import_function_default.ets",
+    "compile-pass/DCR_PASS_014_rename_import_function_default.ets",
+    "compile-pass/DCR_PASS_015_type_alias_public_union_without_import_members.ets",
+    "compile-pass/DCR_PASS_016_generic_default_public_type_without_import.ets",
+    "compile-pass/DCR_PASS_017_ambient_annotation_default_enum_import.ets"
+  ],
+  "compile_fail": [
+    "compile-fail/DCR_FAIL_001_function_explicit_enum_without_import.ets",
+    "compile-fail/DCR_FAIL_002_constructor_explicit_enum_without_import.ets",
+    "compile-fail/DCR_FAIL_003_method_explicit_enum_without_import.ets",
+    "compile-fail/DCR_FAIL_004_use_site_field_initializer_without_import.ets",
+    "compile-fail/DCR_FAIL_005_overload_explicit_enum_without_import.ets",
+    "compile-fail/DCR_FAIL_006_annotation_explicit_enum_without_import.ets",
+    "compile-fail/DCR_FAIL_007_function_explicit_const_without_import.ets",
+    "compile-fail/DCR_FAIL_008_use_site_class_type_without_import.ets",
+    "compile-fail/DCR_FAIL_009_use_site_interface_type_without_import.ets",
+    "compile-fail/DCR_FAIL_010_use_site_type_alias_without_import.ets",
+    "compile-fail/DCR_FAIL_011_generic_explicit_private_type_without_import.ets",
+    "compile-fail/DCR_FAIL_012_type_alias_export_private_type.ets",
+    "compile-fail/DCR_FAIL_013_generic_default_private_type_export.ets"
+  ],
+  "ambient": [
+    "ambient/dcr_ambient_enum.ets",
+    "ambient/dcr_ambient_annotation.d.ets",
+    "ambient/dcr_ambient_annotation.ets",
+    "ambient/dcr_ambient_annotation_mismatch.d.ets",
+    "ambient/dcr_ambient_annotation_mismatch.ets",
+    "ambient/DCR_AMBIENT_BOUNDARY_001_annotation_mismatch_default_use.ets"
+  ],
+  "known_issues": [
+    "known-issues/DCR_KNOWN_ISSUE_001_annotation_const_default_rejected.ets"
+  ],
+  "modules": [
+    "modules/dcr_annotation_defaults.ets",
+    "modules/dcr_class_defaults.ets",
+    "modules/dcr_const.ets",
+    "modules/dcr_enum.ets",
+    "modules/dcr_function_defaults.ets",
+    "modules/dcr_generic_bad_private_default.ets",
+    "modules/dcr_generic_defaults.ets",
+    "modules/dcr_overload_defaults.ets",
+    "modules/dcr_type_alias_bad_private_export.ets",
+    "modules/dcr_type_alias_defaults.ets"
+  ]
+}
+
