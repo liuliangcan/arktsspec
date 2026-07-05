@@ -1,183 +1,158 @@
-# ArkTS 静态语言规范文档库
+# ArkTS Static Spec Guard
 
-## 概述
+`arkts-static` 是一个基于 **ArkTS 静态语言规范** 建设的看护测试工程，主要用于沉淀 ArkTS 静态语言特性的规范整理、测试设计、示例代码、正向/负向编译用例以及问题记录。
 
-本目录收录了 **ArkTS（Ark Static Language）** 静态语言的完整规范文档与测试设计资料。ArkTS 是一种严格遵循静态类型系统的编程语言，专为 HarmonyOS 应用开发设计，提供强大的类型安全性和编译期检查。
-
----
-
-## 目录结构
-
-### 核心语言特性
-
-| 目录 | 描述 | 关键内容 |
-|------|------|---------|
-| **[Types/](./Types/)** | 类型系统 | 数值类型、布尔类型、字符串类型、字符类型、特殊类型、数组类型、联合类型、交集类型、枚举类型、接口类型、类类型、类型别名、泛型类型、类型转换、类型推断 |
-| **[Functions/](./Functions/)** | 函数定义 | 函数声明语法、参数类型、返回值类型、同步/异步函数、泛型函数、函数重载、箭头函数、类方法、静态方法、抽象方法、构造函数、Getters/Setters、原生函数 |
-| **[Classes/](./Classes/)** | 类定义 | 类声明、字段、方法、继承、访问控制、抽象类、构造函数 |
-| **[Interfaces/](./Interfaces/)** | 接口定义 | 接口声明、成员、接口继承、接口实现 |
-| **[Expressions/](./Expressions/)** | 表达式 | 运算符、条件表达式、逻辑表达式、关系表达式、算术表达式 |
-| **[Statements/](./Statements/)** | 语句 | 控制流语句、循环语句、分支语句、异常处理 |
-
-### 作用域与模块
-
-| 目录 | 描述 | 关键内容 |
-|------|------|---------|
-| **[Names_Declarations_Scopes/](./Names_Declarations_Scopes/)** | 名称、声明与作用域 | 词法作用域、限定名访问、可见性规则、作用域遮蔽、模块作用域、命名空间作用域、类作用域、函数作用域、块级作用域 |
-| **[Namespaces_Modules/](./Namespaces_Modules/)** | 命名空间与模块 | 命名空间声明、模块导出/导入、模块作用域 |
-
-### 高级特性
-
-| 目录 | 描述 | 关键内容 |
-|------|------|---------|
-| **[Generics/](./Generics/)** | 泛型 | 泛型函数、泛型类、泛型接口、类型参数约束、类型参数默认值 |
-| **[Contexts_Conversions/](./Contexts_Conversions/)** | 上下文与转换 | 类型转换上下文、隐式转换、显式转换、类型归一化 |
+本仓库面向 ArkTS 静态语言测试场景，目标是为后续语言特性验证、编译器行为看护、规范回归测试和测试用例补充提供可持续维护的测试资产。
 
 ---
 
-## 核心特性
+## 项目目标
 
-### 1. 静态类型系统
+- 基于 ArkTS 静态语言规范整理测试点。
+- 按语言特性沉淀正向、负向、边界和组合用例。
+- 验证 Parser、Checker、编译、运行时等阶段的规范符合性。
+- 记录规范预期与实际实现之间的差异。
+- 为后续新增 ArkTS 静态语言需求提供可复用的测试工程基础。
 
-ArkTS 强制执行严格的静态类型检查：
+---
 
-- **预定义数值类型**：`byte`、`short`、`int`、`long`、`float`、`double`、`number`、`bigint`
-- **布尔类型**：`boolean`
-- **字符串类型**：`string`
-- **特殊类型**：`void`、`null`、`undefined`、`never`
-- **集合类型**：`Array<T>`、`FixedArray<T>`（实验性）、`Map<K,V>`、`Set<T>`
+## 覆盖范围
 
-**注意**：ArkTS **不支持** `any` 和 `unknown` 类型，必须使用具体类型。
+当前仓库主要覆盖以下 ArkTS 静态语言特性：
 
-### 2. 严格词法作用域
+- 类型系统
+- 名称、声明与作用域
+- 命名空间与模块
+- 类
+- 接口
+- 枚举
+- 泛型
+- 表达式
+- 语句
+- 错误处理
+- 上下文与类型转换
+- 语义规则
+- JSON 相关行为
+- 注解
+- 实验性特性
+- ArkTS 静态示例代码
 
-ArkTS 采用严格词法作用域（Lexical Scope）规则：
+---
 
-- 类成员必须使用限定名访问（`this.member`、`obj.member`、`ClassName.member`）
-- 命名空间内声明的实体必须通过 `NamespaceName.X` 访问
-- 不允许隐式作用域查找
+## 仓库结构
 
-### 3. 名义类型系统
-
-ArkTS 使用名义类型（Nominal Typing），而非结构化类型：
-
-```typescript
-// ❌ 错误：T 和 U 不兼容
-class T { name: string = "" }
-class U { name: string = "" }
-let u: U = new T()
-
-// ✅ 正确：使用接口
-interface Nameable { name: string }
-class V implements Nameable { name: string = "" }
-let v: Nameable = new V()
-```
-
-### 4. 数值语义差异
-
-与 TypeScript 不同，ArkTS 的整数除法采用整数语义：
-
-```typescript
-let n = 1
-console.log(n / 2)
-// TypeScript: 输出 0.5（浮点除法）
-// ArkTS: 输出 0（整数除法）
-```
-
-### 5. 字符类型（实验性）
-
-ArkTS 支持字符类型 `char`，使用特殊语法 `c'...'`：
-
-```typescript
-// ✅ 正确
-let ch: char = c'A'
-
-// ❌ 错误 - 编译错误
-let ch: char = 'A'
+```text
+arkts-static/
+├── ArktsStaticCode/              # ArkTS 静态语言示例代码
+├── Types/                        # 类型系统相关内容
+├── Classes/                      # 类相关内容
+├── Interfaces/                   # 接口相关内容
+├── Generics/                     # 泛型相关内容
+├── ENUMERATIONS/                 # 枚举相关内容
+├── Expressions/                  # 表达式相关内容
+├── Statements/                   # 语句相关内容
+├── Names_Declarations_Scopes/    # 名称、声明与作用域
+├── Namespaces_Modules/           # 命名空间与模块
+├── Contexts_Conversions/         # 上下文与类型转换
+├── Error_Handling/               # 错误处理
+├── SEMANTICS/                    # 语义相关专项
+├── JSON/                         # JSON 相关专项
+├── EXPERIMENTTAL/                # 实验性特性
+├── Annotations/                  # 注解相关内容
+├── AI辅助发现问题汇总表.md        # 问题汇总记录
+├── 快速查询指南.md               # 仓库内容快速查询
+└── 测试因子checklist.md          # 测试因子检查清单
 ```
 
 ---
 
-## 实验性特性
+## 内容类型
 
-以下特性目前处于实验性阶段，可能会在未来版本中更改：
+仓库中通常包含以下内容：
 
-| 特性 | 状态 | 说明 |
-|------|------|------|
-| `char` 类型 | 实验性 | 32 位 Unicode 码点 |
-| `FixedArray<T>` | 实验性 | 固定大小数组，性能优化 |
-| 函数重载 | 部分实现 | `frontend_status: Partly` |
-
----
-
-## 不支持的特性
-
-与 TypeScript 相比，ArkTS 不支持以下特性：
-
-| 特性 | 替代方案 |
-|------|---------|
-| `any` / `unknown` 类型 | 使用具体类型或联合类型 |
-| 调用签名类型 | 使用类 |
-| 构造签名类型 | 使用接口 |
-| `in` 运算符 | 使用 `instanceof` |
-| 解构变量声明 | 先声明再赋值 |
-| 对象解构 | 手动提取属性 |
-| 私有 `#` 标识符 | 使用 `private` 关键字 |
-| `Symbol()` API | 使用类成员 |
-| 非标识符属性名 | 使用类或 Map |
+- 测试设计文档：记录测试目标、测试因子、覆盖矩阵和边界分析。
+- 测试脑图：按语言特性整理测试点，便于补充和回溯。
+- 正向用例：验证符合规范的 ArkTS 静态代码应编译或运行成功。
+- 负向用例：验证违反规范的代码应在编译阶段报错。
+- 边界用例：覆盖跨模块、继承、泛型、重载、类型归一化等组合场景。
+- 问题记录：记录规范预期、实际结果、疑似缺陷和待确认项。
 
 ---
 
-## 文档格式
+## 使用方式
 
-本目录包含以下格式的文档：
-
-- **`.md`** - Markdown 规范文档
-- **.ets`** - ArkTS 示例代码文件
-- `*-test-mindmap.md` - 测试设计思维导图
-
----
-
-## 使用说明
-
-### 阅读规范
-
-1. 从核心语言特性开始了解（类型、函数、类、接口）
-2. 深入作用域与模块规则
-3. 掌握高级特性（泛型、上下文转换）
-
-### 编写代码
-
-1. 确保所有变量都有明确的类型注解
-2. 使用限定名访问类成员和命名空间实体
-3. 避免使用不支持的特性
-4. 遵循 ArkTS 名义类型系统规则
-
-### 生成测试用例
-
-使用目录中的思维导图（`*-test-mindmap.md`）作为测试设计参考，覆盖所有规范规则。
+1. 按语言特性进入对应目录。
+2. 优先阅读测试设计、测试脑图和 README。
+3. 根据 `compile-pass`、`compile-fail`、`runtime`、`known-issues` 等目录查看用例。
+4. 在 WSL 或本地 ArkTS 静态编译环境中使用 `es2panda`、`arklink` 或已有脚本验证。
+5. 若发现实际结果与预期不一致，补充日志、问题说明和复现用例。
 
 ---
 
-## 相关资源
+## 新增测试点流程
 
-- **ArkTS 语言规范**：原始规范文档位于 `D:\arkcompiler\runtime_core\static_core\plugins\ets\doc\spec\`
-- **TypeScript 迁移指南**：`D:\arkcompiler\runtime_core\static_core\plugins\ets\doc\cookbook\`
-- **HarmonyOS 开发者文档**：https://developer.huawei.com/consumer/cn/harmonyos/
-
----
-
-## 版本说明
-
-本文档库基于 ArkTS 静态语言规范编写，涵盖规范第 4.3 节（Scopes）及后续相关章节。
+1. 阅读 ArkTS 静态语言规范，明确规则来源。
+2. 抽象测试因子，设计正向、负向、边界和组合场景。
+3. 在对应语言特性目录下补充测试设计和用例。
+4. 在 WSL 编译环境中执行验证，记录实际结果。
+5. 对确认问题放入 `known-issues` 或问题汇总文档。
+6. 更新测试设计、脑图、运行报告和用例清单。
 
 ---
 
-## 更新日志
+## 用例组织建议
 
-| 日期 | 更新内容 |
-|------|---------|
-| 2024-01 | 初始化文档库 |
-| 2024-01 | 添加类型系统完整参考 |
-| 2024-01 | 添加函数定义完整参考 |
-| 2024-01 | 添加作用域测试设计脑图 |
+建议按语言特性和预期结果组织：
+
+```text
+ets_cases/
+├── compile-pass/     # 预期编译通过
+├── compile-fail/     # 预期编译失败
+├── runtime/          # 需要运行验证
+├── modules/          # 跨文件 helper 或导入导出场景
+├── ambient/          # .d.ets 声明文件相关场景
+└── known-issues/     # 已确认或待确认的问题用例
+```
+
+跨模块用例建议将 helper 文件放在 `modules/` 或专项目录中，并在测试报告中说明依赖关系。
+
+---
+
+## 用例命名建议
+
+建议使用稳定、可检索的命名方式：
+
+```text
+<FEATURE>_PASS_<编号>_<场景描述>.ets
+<FEATURE>_FAIL_<编号>_<场景描述>.ets
+<FEATURE>_KNOWN_ISSUE_<编号>_<问题描述>.ets
+```
+
+示例：
+
+```text
+DCR_PASS_001_function_default_enum_private_import.ets
+DCR_FAIL_001_function_explicit_enum_without_import.ets
+DCR_KNOWN_ISSUE_001_annotation_const_default_rejected.ets
+```
+
+---
+
+## 适用对象
+
+- ArkTS 静态语言测试工程师
+- 编译器 Parser / Checker / 语义分析开发人员
+- 语言规范验证人员
+- 需求测试设计与回归看护人员
+- XTS 或编译器用例转化维护人员
+
+---
+
+## 后续规划
+
+- 持续补充 ArkTS 静态语言规范覆盖用例。
+- 完善跨模块、声明文件、泛型、重载、类型系统等组合场景。
+- 将已确认问题沉淀为稳定回归用例。
+- 完善 WSL 编译验证、运行验证和链接验证流程。
+- 持续维护问题汇总表和测试因子 checklist。
+
