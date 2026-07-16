@@ -73,3 +73,9 @@
 | AI-ARKTS-XXX | 模块 | 关联用例/报告 | 问题现象 | 预期 | 实际 | 问题性质 | 状态 |
 ```
 
+
+## 追加记录
+
+| ID | 模块 | 关联用例/报告 | 问题现象 | 预期 | 实际 | 问题性质 | 状态 |
+|---|---|---|---|---|---|---|---|
+| AI-ARKTS-020 | Classes / Static Initialization Block | `Classes/ets_cases/StaticInitializationBlock/known-issues/STATIC_BLOCK_KNOWN_ISSUE_001_bare_return_in_static_block_compiles.ets` | static initialization block 中裸 `return` 编译通过 | 应编译失败；`return` 语句上下文应限制在 function/method/constructor/lambda | `es2panda` 编译成功；`return 1` 可被拒绝但裸 `return` 未拒绝 | static block 控制流检查漏检 | 待反馈开发 |

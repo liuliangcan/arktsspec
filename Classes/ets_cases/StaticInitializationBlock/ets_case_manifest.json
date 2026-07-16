@@ -1,0 +1,11 @@
+{
+  "feature": "StaticInitializationBlock",
+  "root": "Classes/ets_cases/StaticInitializationBlock",
+  "groups": {
+    "compile-pass": "Positive compile-time cases",
+    "compile-fail": "Negative compile-time cases",
+    "runtime": "Runtime semantic cases",
+    "modules": "Helper files for cross-module verification",
+    "known-issues": "Confirmed or suspected implementation issues"
+  }
+}

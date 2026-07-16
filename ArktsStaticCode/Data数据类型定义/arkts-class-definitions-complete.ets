@@ -338,9 +338,32 @@ class ClassDefCompleteStaticAccessor {
 
 class ClassDefCompleteStaticBlock {
   static value: int = 1
+  static readonly readonlyValue: int
+  private static seed: int = 10
 
   static {
     ClassDefCompleteStaticBlock.value = 2
+    ClassDefCompleteStaticBlock.readonlyValue = ClassDefCompleteStaticBlock.buildReadonlyValue()
+  }
+
+  private static buildReadonlyValue(): int {
+    return ClassDefCompleteStaticBlock.seed + 5
+  }
+}
+
+class ClassDefCompleteStaticBlockBase {
+  static baseValue: int = 0
+
+  static {
+    ClassDefCompleteStaticBlockBase.baseValue = 100
+  }
+}
+
+class ClassDefCompleteStaticBlockChild extends ClassDefCompleteStaticBlockBase {
+  static childValue: int = 0
+
+  static {
+    ClassDefCompleteStaticBlockChild.childValue = 200
   }
 }
 
@@ -415,7 +438,10 @@ export function arktsClassDefinitionCompleteSmoke(): boolean {
     ClassDefCompleteStaticOverload.choose(1) == 'int' &&
     ClassDefCompleteStaticOverload.choose('text') == 'text' &&
     ClassDefCompleteStaticAccessor.value == 8 &&
-    ClassDefCompleteStaticBlock.value == 2
+    ClassDefCompleteStaticBlock.value == 2 &&
+    ClassDefCompleteStaticBlock.readonlyValue == 15 &&
+    ClassDefCompleteStaticBlockBase.baseValue == 100 &&
+    ClassDefCompleteStaticBlockChild.childValue == 200
 }
 
 function main(): void {
