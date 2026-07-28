@@ -1,0 +1,33 @@
+{
+  "root": "ets_cases/CallableInheritance",
+  "counts": {
+    "compile-pass": 5,
+    "compile-fail": 8,
+    "runtime": 4
+  },
+  "groups": {
+    "compile-pass": [
+      "compile-pass/CALLABLE_INHERIT_PASS_001_child_own_invoke_same_signature.ets",
+      "compile-pass/CALLABLE_INHERIT_PASS_002_child_own_invoke_different_signature.ets",
+      "compile-pass/CALLABLE_INHERIT_PASS_003_base_invoke_child_instantiate.ets",
+      "compile-pass/CALLABLE_INHERIT_PASS_004_base_instantiate_child_invoke.ets",
+      "compile-pass/CALLABLE_INHERIT_PASS_005_leaf_declares_own_invoke.ets"
+    ],
+    "compile-fail": [
+      "compile-fail/CALLABLE_INHERIT_FAIL_001_child_does_not_inherit_invoke_type_call.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_002_child_does_not_inherit_invoke_explicit_call.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_003_child_invoke_no_base_signature_fallback.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_004_static_override_invoke_forbidden.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_005_static_override_instantiate_forbidden.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_006_leaf_does_not_inherit_root_invoke.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_007_child_does_not_inherit_instantiate_explicit_call.ets",
+      "compile-fail/CALLABLE_INHERIT_FAIL_008_child_instantiate_no_base_signature_fallback.ets"
+    ],
+    "runtime": [
+      "runtime/CALLABLE_INHERIT_RT_001_base_child_own_invoke.ets",
+      "runtime/CALLABLE_INHERIT_RT_002_base_invoke_child_instantiate.ets",
+      "runtime/CALLABLE_INHERIT_RT_003_base_instantiate_child_invoke.ets",
+      "runtime/CALLABLE_INHERIT_RT_004_base_child_own_instantiate.ets"
+    ]
+  }
+}

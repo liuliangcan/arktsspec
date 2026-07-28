@@ -13,7 +13,7 @@
 | 注解使用语法 | `@Anno`、`@Anno()`、对象字面量赋值、字段顺序无关、省略默认字段 | 缺少 `@`、`@` 后有空白、缺少必填字段、非常量赋值 |
 | 单字段注解 | 简写 `@Anno("x")`、对象字面量等价写法 | 字段值类型错误 |
 | 使用目标 | 顶层声明、类/接口成员、类型使用位置、参数、lambda、变量 | 错误目标、重复同一注解、覆盖字段上使用注解 |
-| 导入导出 | 命名导入、命名空间导入 | `import type`、默认导入/导出、重命名导入/导出 |
+| 导入导出 | 命名导入、命名空间导入、导入后作为元注解修饰注解声明 | `import type`、默认导入/导出、重命名导入/导出、未导出元注解 |
 | Ambient 注解 | `declare` 注解、导入 ambient 注解、实现完全一致 | ambient 声明与实现字段/默认值不一致 |
 | 标准元注解 | `@Retention`、`@Target`、目标限制 | 非法保留策略、重复 target、元注解用于非注解声明 |
 | 运行时访问 | Runtime 保留注解生成抽象类形态 | `readonly` 字段修改应失败 |
@@ -31,6 +31,9 @@
 | ANNO_PASS_007 | compile-pass | `@Target` 限制注解只能用于允许上下文 |
 | ANNO_IMPORT_PASS_001 | compile-pass | 命名导入注解 |
 | ANNO_IMPORT_PASS_002 | compile-pass | 命名空间导入注解 |
+| ANNO_IMPORT_PASS_008 | compile-pass | 命名导入注解后修饰另一个注解声明 |
+| ANNO_IMPORT_PASS_009 | compile-pass | namespace 导入注解后修饰另一个注解声明 |
+| ANNO_IMPORT_PASS_010 | compile-pass | namespace 导入无字段 marker 注解后修饰另一个注解声明 |
 | ANNO_AMBIENT_PASS_001 | compile-pass | ambient 注解导入与使用 |
 | ANNO_FAIL_001 | compile-fail | 注解不能在非顶层声明 |
 | ANNO_FAIL_002 | compile-fail | 注解名与其他实体重名 |
@@ -48,6 +51,9 @@
 | ANNO_FAIL_014 | compile-fail | 注解使用位置超出 `@Target` 限制 |
 | ANNO_IMPORT_FAIL_001 | compile-fail | 使用 `import type` 导入注解 |
 | ANNO_IMPORT_FAIL_002 | compile-fail | 重命名导入注解 |
+| ANNO_IMPORT_FAIL_005 | compile-fail | 导入元注解修饰注解声明时缺少必填字段 |
+| ANNO_IMPORT_FAIL_006 | compile-fail | 同一注解声明重复使用同一个导入元注解 |
+| ANNO_IMPORT_FAIL_007 | compile-fail | 导入并使用未导出的元注解 |
 | ANNO_AMBIENT_BOUNDARY_001 | link/semantic boundary | ambient 注解声明与实现不一致。单文件编译可能无法发现，需要多文件 link 验证。 |
 
 ## 验证说明

@@ -136,14 +136,19 @@
   - ambient 中 public API 是否要求显式类型
   - ambient 声明与 import/export、namespace 嵌套组合
 
-### experimental callable `$_instantiate`
-- 已发现 `$_instantiate` factory 形态、optional factory、static 继承边界存在问题，需要集中覆盖。
+### experimental callable `$_invoke` / `$_instantiate`
+- 已发现 factory 形态、optional factory、static 继承边界存在问题，需要集中覆盖。
 - 组合场景包括但不限于：
+  - `$_invoke` type call、显式调用、多签名、父子同名独立声明
   - `$_instantiate` 无参、有参、可选参数、默认参数
   - 第一参数是否为无参 factory function
   - 类有无无参构造器
   - optional factory 有默认实现/无默认实现
   - 父类声明 `$_instantiate`，子类不声明/重声明/重载
+  - 父类声明 `$_invoke`，子类不声明/同名声明/不同签名声明
+  - 子类候选集不得回退父类 `$_invoke` / `$_instantiate` 签名
+  - `static override $_invoke` / `static override $_instantiate` 必须失败
+  - 父类与子类分别采用 `$_invoke` / `$_instantiate` 的交叉组合
   - `new` 表达式与显式 `obj.$_instantiate()` 调用区分
   - 返回类型为当前类、子类、无关类型、primitive
 

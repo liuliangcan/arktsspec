@@ -13,3 +13,9 @@
 ## 规范来源
 
 `spec/annotations.md`
+
+## 专项补充
+
+- 导入注解修饰注解声明：`modules/ANNO_IMPORT_PASS_008` 至 `PASS_010`、
+  `ANNO_IMPORT_FAIL_005` 至 `FAIL_007`。
+- 验证报告：`Imported_Meta_Annotation_Run_Report_20260728.md`。

@@ -197,6 +197,15 @@
 - `$_instantiate` 不能为泛型类型声明
 - `$_invoke` 可声明但类型调用不能使用类型参数
 
+### 7.6 继承链与 override
+- 父类 static `$_invoke` / `$_instantiate` 不被子类继承
+- 子类未直接声明 callable 方法时，子类 type call 与显式 special method call 均失败
+- 子类直接声明同名 special static 方法属于新声明，不是 override
+- 子类 callable 候选签名不得回退到父类
+- `static override $_invoke` / `static override $_instantiate` → 编译时错误
+- 父类和子类可分别采用不同 callable 机制，不触发同一类互斥规则
+- 多级继承同样执行 static member inheritance cutoff
+
 ---
 
 ## 8. For-of Explicit Type Annotation
